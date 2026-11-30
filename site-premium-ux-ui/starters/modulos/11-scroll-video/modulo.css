@@ -1,0 +1,16 @@
+/* Vídeo ligado à rolagem. --sv-telas = quanto de rolagem a cena dura. Todos os capítulos com o MESMO tratamento: texto claro e sombra suave atrás. */
+.sv { --sv-telas: 4.2; --sv-texto: #fff; --sv-sombra: 8 12 14; position: relative; height: calc(var(--sv-telas) * 100vh); }
+.sv-palco { position: sticky; top: 0; height: 100svh; overflow: hidden; background: #050505; }
+.sv-poster, .sv-video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.sv-video { opacity: 0; transition: opacity .3s; }
+.sv-pronto .sv-video { opacity: 1; }
+.sv-capitulo { position: absolute; left: clamp(1rem, 4vw, 4rem); top: clamp(6rem, 18vh, 11rem); max-width: min(34rem, 82vw); color: var(--sv-texto); isolation: isolate; }
+.sv-capitulo::before { content: ""; position: absolute; inset: -5rem -9rem; z-index: -1; pointer-events: none;
+  background: radial-gradient(closest-side, rgb(var(--sv-sombra) / .72), rgb(var(--sv-sombra) / .5) 55%, transparent); }
+.sv-capitulo[data-de]:not([data-de="0"]) { visibility: hidden; opacity: 0; }
+
+@media (prefers-reduced-motion: reduce) {
+  .sv { height: auto; }
+  .sv-palco { position: relative; height: auto; min-height: 100svh; padding: 6rem 0 3rem; }
+  .sv-capitulo[data-de] { position: relative; top: auto; visibility: visible; opacity: 1; margin: 0 1.5rem 4rem; }
+}

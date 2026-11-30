@@ -21,6 +21,7 @@ const args = {}; const pos = [];
 for (let i = 0; i < resto.length; i++) { if (resto[i].startsWith('--')) { const p = resto[i + 1]; args[resto[i].slice(2)] = p !== undefined && !p.startsWith('--') ? resto[++i] : true; } else pos.push(resto[i]); }
 const url = pos[0];
 if (!url) { console.error('Uso: node scripts/juiz.mjs <url> [--saida ./juiz] [--telas 7] [--espera 4000] [--palco "<seletor-inicial>" passo:N|tecla:Nome|seletor ...]'); process.exit(1); }
+if (args.direcao && !fs.existsSync(path.resolve(String(args.direcao)))) { console.error(`--direcao: arquivo não encontrado: ${path.resolve(String(args.direcao))} (escreva design/DIRECAO.md antes)`); process.exit(1); }
 const saida = path.resolve(args.saida || './juiz');
 const pastaTelas = path.join(saida, 'telas');
 fs.rmSync(pastaTelas, { recursive: true, force: true }); fs.mkdirSync(pastaTelas, { recursive: true });
@@ -192,7 +193,7 @@ Material (não abra o código do site):
 - Folha única: ${path.join(saida, 'folha.jpg')}
 - Telas em tamanho real, para conferir detalhe: ${pastaTelas}/ (d-* desktop 1440x900, m-* celular 390x844)
 - Fatos medidos: ${path.join(saida, 'fatos.md')}
-${args.direcao ? `- Direção criativa declarada: ${path.resolve(args.direcao)}\n` : ''}Devolva exatamente o formato de saída do juiz.md (tabela de notas, média ponderada, veredito e correções ordenadas por impacto).
+${args.direcao && fs.existsSync(path.resolve(args.direcao)) ? `- Direção criativa declarada: ${path.resolve(args.direcao)}\n` : ''}Devolva exatamente o formato de saída do juiz.md (tabela de notas, média ponderada, veredito e correções ordenadas por impacto).
 `;
 fs.writeFileSync(path.join(saida, 'PEDIDO-AO-JUIZ.md'), pedido);
 console.log(`Juiz: ${telas.length} telas em ${pastaTelas}\nFolha: ${path.join(saida, 'folha.jpg')}\nFatos: ${path.join(saida, 'fatos.md')}\nPedido pronto para o subagente: ${path.join(saida, 'PEDIDO-AO-JUIZ.md')}`);

@@ -46,6 +46,15 @@ if (escura) tokens += `\n/* seção escura de contraste (paleta escura da skill)
 const VAR = { fundo: '--bg', superficie: '--surface', texto: '--text', acento: '--accent', textoMudo: '--text-muted', linha: '--line' };
 if (args.cores) {
   for (const par of String(args.cores).split(',')) { const [k, v] = par.split('=').map(x => x.trim()); if (VAR[k] && /^#[0-9a-f]{3,8}$/i.test(v || '')) tokens = tokens.replace(new RegExp(`${VAR[k]}:\\s*[^;]+;`), `${VAR[k]}: ${v};`); else console.log(`   (cor ignorada: ${par})`); }
+  // o que não veio em --cores sai de fundo + texto: sem isso, paleta escura herdava cinzas do tema claro (teste cego, 2026-11-30)
+  const dada = k => (String(args.cores).match(new RegExp('(?:^|,)\\s*' + k + '=(#[0-9a-f]{6})', 'i')) || [])[1];
+  const bgNovo = dada('fundo'), txNovo = dada('texto');
+  if (bgNovo && txNovo) {
+    const rgb = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16));
+    const mix = p => '#' + rgb(bgNovo).map((v, i) => Math.round(v + (rgb(txNovo)[i] - v) * p).toString(16).padStart(2, '0')).join('');
+    for (const [k, v, p] of [['superficie', '--surface', .04], [null, '--surface-2', .08], ['linha', '--line', .2], ['textoMudo', '--text-muted', .74]]) if (!k || !dada(k)) tokens = tokens.replace(new RegExp(v + ':\\s*[^;]+;'), v + ': ' + mix(p) + ';');
+    tokens = tokens.replace(/\/\* cor \([^)]*\) \*\//, '/* cor (paleta escolhida em --cores; derivadas de fundo e texto) */');
+  }
   const acento = (String(args.cores).match(/acento=(#[0-9a-f]{6})/i) || [])[1];
   if (acento) {
     tokens = tokens.replace(/--accent-soft:\s*[^;]+;/, `--accent-soft: color-mix(in oklab, ${acento} 18%, var(--bg));`);
@@ -61,6 +70,8 @@ if (args.cores) {
   fs.writeFileSync(path.join(pastaDesign, 'tokens.css'), tokens); // design/ e public/ ficam com a mesma paleta (teste cego, rodada 4)
   console.log('   paleta escolhida gravada em tokens.css: ' + args.cores + ' (confira o contraste no verificador)');
 } else console.log('   AVISO: tokens.css ficou com a paleta GERADA para o tema. Se a escolhida foi outra (ex.: a de origem do estilo, recomendada pelo opcoes.mjs), rode de novo com --cores "fundo=#..,superficie=#..,texto=#..,acento=#..".');
+
+if (!fs.existsSync(path.join(pastaDesign, 'DIRECAO.md'))) console.log('   AVISO: falta design/DIRECAO.md (passo 2 do SKILL.md). Direção e identidade vêm ANTES do código.');
 
 console.log('3/5 Fontes locais (woff2 latin, sem Google em produção)');
 const titulo = brief.tipografia?.titulo || 'Instrument Serif', corpo = brief.tipografia?.corpo || 'Inter';
@@ -83,7 +94,7 @@ const subs = { NOME: args.nome, TEMA: args.tema, DESCRICAO: descricao, COR_FUNDO
 const trocar = arq => { if (!fs.existsSync(arq)) return; let s = fs.readFileSync(arq, 'utf8'); for (const [k, v] of Object.entries(subs)) s = s.split(`{{${k}}}`).join(v); fs.writeFileSync(arq, s); };
 const tokensDestino = stack === 'next' ? path.join(saida, 'app', 'tokens.css') : path.join(saida, 'public', 'tokens.css');
 fs.writeFileSync(tokensDestino, tokens);
-const alvos = stack === 'next' ? ['app/layout.js', 'app/page.js', 'package.json'] : ['public/index.html', 'package.json', 'servir.mjs'];
+const alvos = stack === 'next' ? ['app/layout.js', 'app/page.js', 'components/Abertura.js', 'package.json'] : ['public/index.html', 'package.json', 'servir.mjs'];
 alvos.forEach(a => trocar(path.join(saida, a)));
 const pkg = path.join(saida, 'package.json'); let pj = fs.readFileSync(pkg, 'utf8'); fs.writeFileSync(pkg, pj.replace('"name": "projeto-base"', `"name": "${String(args.nome).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'site'}"`));
 

@@ -1,6 +1,6 @@
 # Roteiro obrigatório: carga → transição surreal → scroll imersivo
 
-Todo site feito **ou reajustado** com esta skill segue este roteiro. É o que os 13 sites imersivos analisados em 2026-11 têm em comum: ninguém abre direto num hero parado. O verificador reprova o site que não tem os atos 1, 2 e 4 (`sem-abertura`, `sem-scroll-imersivo`).
+Todo site feito **ou reajustado** com esta skill segue este roteiro. É o que os 13 sites imersivos analisados em 2026-11 têm em comum: ninguém abre direto num hero parado. O verificador **reprova** o site sem o ato 1 (`sem-abertura`, `sem-barra`) ou sem o ato 4 (`sem-scroll-imersivo`) e só **avisa** quando falta a mídia do ato 2 (`sem-transicao`): ele não julga se a transição é surreal. Isso é seu, na [revisão final](revisao-final.md).
 
 | Ato | O que acontece | Duração | Peça pronta |
 |---|---|---|---|
@@ -47,8 +47,13 @@ Sem orçamento de vídeo: a transição pode ser uma **sequência curta de 2–3
 ## Ato 4: o scroll imersivo
 - A rolagem **conduz** a página: ao menos uma cena presa (pin) em que o scroll muda a imagem, o vídeo, a câmera ou o 3D. Revelar blocos com fade-up não conta.
 - Padrões, em ordem de preferência para os 13 sites: vídeo ligado ao scroll (8 de 13), cenas encadeadas com capítulos, sequência de quadros em canvas, 3D em tempo real (1 de 13).
-- Inicie o ScrollTrigger **depois** do evento `abertura:fim` (ou chame `ScrollTrigger.refresh()` nele): durante a abertura a rolagem está travada e as medidas mudam.
+- Para o vídeo ligado à rolagem use o [módulo 11-scroll-video](../starters/modulos/11-scroll-video/) (ritmo constante pronto).
+- Inicie o ScrollTrigger **depois** de `pronto` ou do evento `abertura:fim`: durante a abertura a rolagem está travada e as medidas mudam.
 - Marque a cena com `data-scroll-cena` (o verificador procura isso, ScrollTrigger com `scrub`/`pin` ou `animation-timeline`).
+
+**Sem gerador nenhum** (nem imagem): use fotos reais do cliente ou de licença aberta, com crédito. A entrega fica **abaixo do nível imersivo**: diga isso ao usuário com essas palavras, deixe os prompts em `design/VIDEOS.md` e não declare o roteiro cumprido.
+
+**Produto real ou artesanal** (relógio, móvel, joia, prato da casa): quadros-chave e vídeos partem de **fotos reais do produto**. Um objeto inventado pela IA mostraria o que o cliente não faz. Peça as fotos no bloco 1; elas valem mais que o vídeo.
 
 ## Exceções
 - Pedido explícito do usuário ("sem abertura", "site simples"): respeite e registre em `design/DECISOES.md`. Rode o verificador com `--sem-roteiro`.

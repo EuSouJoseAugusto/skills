@@ -143,6 +143,23 @@ Com foto real a nota subiu em relação à rodada 4 (6,85 a 7,35), mas parou no 
 | 3 | Busca de fotos traz lugar errado, marca d'água, baixa resolução; sem receita de conversão (agente, juiz) | Regra 11 | `construcao.md` §4 |
 | 4 | `movimento-reduzido` sem dizer o elemento; cabeçalho "3 FAIL" listando 1 (agente) | Mensagem lista os elementos; o cabeçalho conta tipos e ocorrências | `scripts/verificar-site.mjs` |
 
+## Rodada 6: relojoaria artesanal, só com a skill publicada, sem gerador de vídeo (2026-11-30)
+Agente limpo, cópia clonada do GitHub (commit 919d224), mesma máquina. Condições: sem usuário, custo zero, parar antes do vídeo de IA. Medição repetida por quem não construiu: **verificador 0 FAIL, 2 WARN** (`sem-transicao`, `poucas-imagens`). Lighthouse (agente, CPU lenta): desempenho 58 desktop e 63 celular, demais 100. Juiz não rodado.
+
+**Leitura:** saiu um site editorial coerente, com identidade própria e sem a cara de IA (escapou do preto com dourado no tema de luxo). **Não chegou ao nível imersivo:** sem vídeo, sem transição surreal, uma foto só. O verificador aprovou assim mesmo: ele não julga o ato 2. Também aprovou uma versão a 1 fps.
+
+| # | Falha | Correção |
+|---|---|---|
+| 1 | `--cores` com tema escuro mantinha cinzas claros; `--fontes` com 2 famílias trazia uma terceira | cores derivadas de fundo e texto; sem terceira fonte |
+| 2 | CSS da abertura depois do CSS do site | ordem trocada nos starters |
+| 3 | `pronto` resolvia 700 ms depois da saída (hero pulava) | resolve na liberação da página |
+| 4 | `data-scroll-cena` sozinho passava; sombra gigante sem aviso | exige cena com rolagem e palco preso; `efeito-caro` vê sombra gigante |
+| 5 | abertura.md dizia reprovar o ato 2; sem plano para quem não tem gerador; produto artesanal inventado por IA | texto corrigido; plano "sem gerador" que declara o nível menor; produto real parte de foto real |
+| 6 | Caminhos presos a uma instalação; juiz aceitava direção inexistente; título repetido no opcoes | corrigidos |
+| 7 | Direção escrita depois do código | criar-projeto avisa quando falta design/DIRECAO.md |
+
+Ficou sem correção: a busca de fotos abertas traz pouco material útil; o verificador não mede fluidez, sincronia entre texto e imagem nem imagem errada no celular (estão na [revisão final](revisao-final.md)); componentes das plataformas externas foram ignorados.
+
 ## Pendências (para a sessão E e depois)
 - Sem o acervo local, o bloco 2 (sites de referência) depende de pesquisa ao vivo, e o Awwwards recusou a conexão em 3 das 4 rodadas. O `opcoes.mjs` avisa e segue, mas o resultado é uma referência só.
 - O juiz só vê o plano B (sem GPU). O `?gpu=1` é convenção do site, não do `juiz.mjs`.

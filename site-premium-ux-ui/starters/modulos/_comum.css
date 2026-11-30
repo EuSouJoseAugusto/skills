@@ -10,3 +10,7 @@ h1, h2, p { margin: 0; } img, canvas { display: block; max-width: 100%; }
 .intro p, .fecho p { max-width: 46ch; font-size: 1.15rem; }
 .fecho h2 { font: 700 clamp(1.8rem, 4vw, 3.4rem)/1.05 var(--f); }
 @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
+/* só dos exemplos: barra fixa (navegação à vista no meio da página) e título grande no celular, que o verificador cobra de qualquer página */
+.barra { position: fixed; top: .8rem; right: .8rem; z-index: 90; }
+.barra a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 1.1rem; border-radius: 999px; background: var(--cor-escura); color: var(--cor-claro); text-decoration: none; font-weight: 600; }
+main h1 { font-size: clamp(3rem, 9vw, 6rem) !important; line-height: 1; }

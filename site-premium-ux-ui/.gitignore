@@ -1,2 +1,4 @@
 ferramentas/
+# registro de identidades dos SEUS sites: é de cada máquina (o verificador cria na primeira entrega)
+registro/identidades.json
 node_modules/

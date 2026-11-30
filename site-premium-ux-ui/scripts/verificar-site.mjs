@@ -112,6 +112,7 @@ function medir() {
       const s = getComputedStyle(el);
       if (s.mixBlendMode !== 'normal' && (el.matches('video, canvas') || el.querySelector('video, canvas'))) caros.push(`mix-blend-mode no vídeo/canvas (${nomeEl(el)}): ponha o blend no elemento pequeno por cima`);
       if (el.matches('video, canvas') && s.filter !== 'none') { const r = el.getBoundingClientRect(); if (r.width * r.height > vp * 0.3) caros.push(`filter em vídeo/canvas grande (${nomeEl(el)})`); }
+      if (s.boxShadow !== 'none' && [...s.boxShadow.matchAll(/(-?[\d.]+)px\s+(-?[\d.]+)px\s+([\d.]+)px(?:\s+(-?[\d.]+)px)?/g)].some(m => +m[3] >= 600 || Math.abs(+(m[4] || 0)) >= 600)) caros.push(`box-shadow gigante (${nomeEl(el)}): trava a rolagem; use um elemento com gradiente`);
       for (const ps of ['::before', '::after']) { const p = getComputedStyle(el, ps); if (p.content !== 'none' && p.display !== 'none' && p.position === 'fixed' && (p.backgroundImage !== 'none' || p.backdropFilter !== 'none') && parseFloat(p.width) * parseFloat(p.height) > vp * 0.6) caros.push(`camada fixa em tela cheia com imagem/filtro (${nomeEl(el)}${ps}), ex.: textura de ruído`); }
       if (s.position === 'fixed' && (s.backgroundImage.includes('url(') || s.backdropFilter !== 'none')) { const r = el.getBoundingClientRect(); if (r.width * r.height > vp * 0.6 && !el.matches('header, nav, [role=banner]')) caros.push(`camada fixa em tela cheia com imagem/filtro (${nomeEl(el)})`); }
     }
@@ -124,7 +125,8 @@ function medir() {
   const timeline = [...document.querySelectorAll('body *')].some(e => { const t = getComputedStyle(e).animationTimeline; return t && t !== 'auto' && t !== 'none'; });
   const st = window.ScrollTrigger?.getAll?.().some(t => t.vars?.scrub || t.vars?.pin);
   out.roteiro = { abertura: !!ab, barra: !!ab?.querySelector('[role=progressbar]'), transicao: !!ab?.querySelector('video, canvas, img, picture'),
-    scroll: !!(document.querySelector('[data-scroll-cena], .pin-spacer') || st || timeline), alturaTelas: +(document.documentElement.scrollHeight / innerHeight).toFixed(1) };
+    // a marca data-scroll-cena sozinha não basta (teste cego, 2026-11-30): a cena precisa ter rolagem própria e um palco preso, ou ser pin/scrub/timeline
+    scroll: !!(document.querySelector('.pin-spacer') || st || timeline || [...document.querySelectorAll('[data-scroll-cena]')].some(c => c.getBoundingClientRect().height >= innerHeight * 1.8 && [c, ...c.querySelectorAll('*')].some(e => /sticky|fixed/.test(getComputedStyle(e).position)))), alturaTelas: +(document.documentElement.scrollHeight / innerHeight).toFixed(1) };
 
   // ---- "cara de IA" (references/anti-cliches.md, pesquisa 2026-11): sinais medidos ----
   const hsl = c => { const r = c.r / 255, g = c.g / 255, b = c.b / 255, mx = Math.max(r, g, b), mn = Math.min(r, g, b), l = (mx + mn) / 2, d = mx - mn; if (!d) return { h: 0, s: 0, l }; const s = d / (1 - Math.abs(2 * l - 1)); let h = mx === r ? ((g - b) / d) % 6 : mx === g ? (b - r) / d + 2 : (r - g) / d + 4; h = (h * 60 + 360) % 360; return { h, s, l }; };
@@ -279,11 +281,18 @@ const REGISTRO = path.join(path.dirname(fileURLToPath(import.meta.url)), '..', '
 // ---- Lighthouse (opcional) ----
 const lh = {};
 if (args.lighthouse) {
-  const chrome = acharChrome(); const npx = process.platform === 'win32' ? 'npx.cmd' : 'npx';
+  const chrome = acharChrome();
   for (const modo of ['desktop', 'mobile']) {
     const arq = path.join(saida, `lighthouse-${modo}.json`);
     try {
-      execFileSync(npx, ['--yes', 'lighthouse@latest', url, `--chrome-path=${chrome}`, '--chrome-flags=--headless=new --no-sandbox', ...(modo === 'desktop' ? ['--preset=desktop'] : []), '--only-categories=performance,accessibility,best-practices,seo', '--output=json', `--output-path=${arq}`, '--quiet'], { stdio: 'ignore', shell: process.platform === 'win32', timeout: 600000 });
+      const opcoes = ['--yes', 'lighthouse@latest', url, `--chrome-path=${chrome}`, '--chrome-flags=--headless=new --no-sandbox', ...(modo === 'desktop' ? ['--preset=desktop'] : []), '--only-categories=performance,accessibility,best-practices,seo', '--output=json', `--output-path=${arq}`, '--quiet'];
+      // no Windows, rodar o npx-cli.js pelo próprio node: com shell, caminho com espaço ("Program Files") quebra o comando
+      const cli = path.join(path.dirname(process.execPath), 'node_modules', 'npm', 'bin', 'npx-cli.js');
+      fs.rmSync(arq, { force: true });
+      try {
+        if (fs.existsSync(cli)) execFileSync(process.execPath, [cli, ...opcoes], { stdio: 'ignore', timeout: 600000 });
+        else execFileSync('npx', opcoes, { stdio: 'ignore', timeout: 600000 });
+      } catch (e) { if (!fs.existsSync(arq)) throw e; /* no Windows o Lighthouse pode falhar só ao apagar o perfil temporário, com o relatório já gravado */ }
       const j = JSON.parse(fs.readFileSync(arq, 'utf8')); const c = j.categories, a = j.audits;
       lh[modo] = { desempenho: Math.round(c.performance.score * 100), acessibilidade: Math.round(c.accessibility.score * 100), boasPraticas: Math.round(c['best-practices'].score * 100), seo: Math.round(c.seo.score * 100), lcp: a['largest-contentful-paint'].displayValue, tbt: a['total-blocking-time'].displayValue, cls: a['cumulative-layout-shift'].displayValue, cpu: Math.round(j.environment?.benchmarkIndex || 0) };
       // CPU lenta (índice < 1000, a própria Lighthouse avisa) derruba a nota sem culpa do site: TBT de 460 a 2170 ms na mesma página (BRASA, índice 525–751)

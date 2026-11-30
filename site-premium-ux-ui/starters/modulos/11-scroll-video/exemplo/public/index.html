@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Módulo 11 · Vídeo no scroll</title>
+<meta name="description" content="Exemplo mínimo do módulo de vídeo ligado à rolagem, com ritmo constante e capítulos.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='12' fill='%23ff6a1a'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="app.css">
+<style>/* só do exemplo */
+.barra { position: fixed; top: .8rem; right: .8rem; z-index: 10; } .barra a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 1.1rem; border-radius: 999px; background: #14201a; color: #f4f1ea; text-decoration: none; font-weight: 600; }
+.sv-capitulo h1 { font-size: clamp(3rem, 8vw, 6rem); line-height: .95; margin: 0; }
+.texto { padding: 14vh 6vw; max-width: 60ch; }</style>
+<script type="module" src="app.js"></script>
+</head>
+<body>
+<a class="pular" href="#conteudo">Pular para o conteúdo</a>
+<header class="barra"><nav aria-label="Atalhos"><a href="#conteudo">Topo</a></nav></header>
+<main id="conteudo">
+  <section class="sv" data-scroll-cena aria-labelledby="sv-titulo">
+    <div class="sv-palco">
+      <img class="sv-poster" src="img/poster.webp" width="960" height="540" alt="Hambúrguer duplo sobre fundo preto">
+      <video class="sv-video" muted playsinline preload="none" aria-hidden="true" data-src="video/scroll.mp4"></video>
+      <div class="sv-capitulo" data-de="0" data-ate="0.3"><h1 id="sv-titulo">O scroll conduz a cena</h1><p>Role: o vídeo anda no mesmo ritmo da sua rolagem.</p></div>
+      <div class="sv-capitulo" data-de="0.4" data-ate="0.7"><h2>Cada camada aparece</h2></div>
+      <div class="sv-capitulo" data-de="0.8" data-ate="1"><h2>E a cena fecha na ação</h2></div>
+    </div>
+  </section>
+  <section class="texto"><h2>Depois da cena</h2><p>A página segue com as seções normais. A foto de chegada deve ser o último quadro do vídeo.</p></section>
+</main>
+</body>
+</html>

@@ -6,7 +6,7 @@ Objetivo: para **cada site novo**, achar sites de referência de design, layout 
 Não tem o acervo? O script usa sozinho o índice destilado do repositório (`references/acervo-destilado/`, sites premiados medidos, sem capturas: abra cada endereço). Para ter capturas, monte o acervo com [acervo-do-zero.md](acervo-do-zero.md).
 
 ```bash
-node ~/.claude/skills/site-premium-ux-ui/scripts/pesquisar-referencias.mjs --tema "joalheria" --recursos "3d,scroll,tipografia,cursor" --libs gsap --desde 2022 --limite 12
+node <skill>/scripts/pesquisar-referencias.mjs --tema "joalheria" --recursos "3d,scroll,tipografia,cursor" --libs gsap --desde 2022 --limite 12
 ```
 - `--tema` aceita o texto livre do briefing; o script reconhece ~25 temas (`gerar-paleta.mjs --listar`) e mapeia para os nichos do Awwwards e do One Page Love.
 - `--recursos`: `3d, scroll, tipografia, horizontal, experimental, editorial, video, cursor, preloader, marquee, pin, canvas`. `cursor`, `preloader`, `marquee` e `pin` só pontuam nos sites que já têm `estrutura.json` (coleta estrutural).
@@ -24,7 +24,7 @@ O acervo envelhece. Complemente com o que foi premiado recentemente **no mesmo n
 
 ### Recaptura em profundidade (só para 1 ou 2 referências escolhidas)
 ```bash
-cd ~/.claude/skills/site-premium-ux-ui/scripts/acervo
+cd <skill>/scripts/acervo
 node recapturar.mjs --slug bennett-and-clive --espera 12000 --pontos 5 --folha  # desktop 1440: hero + 4 pontos, numa folha só
 node recapturar.mjs --slug bennett-and-clive --largura 390 --pontos 4 --folha   # celular
 node recapturar.mjs --url https://exemplo.com --nome ref-nova                    # site que não está no acervo

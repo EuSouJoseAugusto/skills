@@ -4,14 +4,26 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Módulo 07 · elemento 3D em Three.js</title>
+<meta name="description" content="Exemplo mínimo do módulo de elemento 3D em Three.js: peça de aço com cúpula de cristal que gira com o arraste.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='12' fill='%23b4552f'/%3E%3C/svg%3E">
 <style>
   html, body { margin: 0; height: 100%; background: #e9e9e9; }
   canvas { display: block; width: 100vw; height: 100vh; cursor: grab; }
   canvas:active { cursor: grabbing; }
+  /* só do exemplo: título e navegação sobre a cena */
+  body { font-family: system-ui, sans-serif; color: #14201a; }
+  h1 { position: fixed; left: 5vw; top: 5.5rem; margin: 0; max-width: 8ch; font-size: clamp(3rem, 8vw, 5.5rem); line-height: 1; pointer-events: none; }
+  .barra { position: fixed; top: .8rem; right: .8rem; z-index: 2; }
+  .barra a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 1.1rem; border-radius: 999px; background: #14201a; color: #f4f1ea; text-decoration: none; font-weight: 600; }
+  a:focus-visible { outline: 3px solid #b4552f; outline-offset: 3px; }
 </style>
 </head>
 <body>
+<header class="barra"><nav aria-label="Atalhos"><a href="#conteudo">Início</a></nav></header>
+<main id="conteudo">
+<h1>Gire a peça</h1>
 <canvas data-elemento-3d aria-label="Peça de aço com cúpula de cristal. Arraste para girar." role="img"></canvas>
+</main>
 <script type="module" src="app.js"></script>
 </body>
 </html>

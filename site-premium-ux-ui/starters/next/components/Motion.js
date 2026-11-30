@@ -11,6 +11,8 @@ export default function Motion() {
       const [{ default: gsap }, { ScrollTrigger }, { SplitText }, { default: Lenis }] = await Promise.all([import('gsap'), import('gsap/ScrollTrigger'), import('gsap/SplitText'), import('lenis')]);
       if (cancelado) return;
       gsap.registerPlugin(ScrollTrigger, SplitText);
+      // durante a abertura a rolagem fica travada: as medidas das cenas mudam quando ela termina
+      document.addEventListener('abertura:fim', () => ScrollTrigger.refresh(), { once: true });
       const $ = (s, c = document) => c.querySelector(s), $$ = (s, c = document) => [...c.querySelectorAll(s)];
       const reduzido = matchMedia('(prefers-reduced-motion: reduce)').matches, fino = matchMedia('(pointer: fine)').matches;
       // direção de entrada: data-entrada no elemento (ou no ancestral mais próximo, ou no <html>); o hero em CSS lê o mesmo atributo

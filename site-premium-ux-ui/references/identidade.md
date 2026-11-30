@@ -23,7 +23,7 @@ Preencha com o usuário depois das escolhas do bloco 3 e valide junto com o brie
 - O verificador **compara sozinho** cada site com o registro: mesmo par de fontes = WARN; paleta parecida (fundo com a mesma luz e acento a menos de 18° de matiz) = WARN; os dois juntos = **FAIL** `identidade-repetida`.
 - Na entrega, grave o site: `node scripts/verificar-site.mjs <url> --registrar "<Marca>"`. Durante o trabalho, passe `--projeto "<Marca>"` para ele não se comparar consigo mesmo.
 - Reajuste (modo C) de um site da própria marca: mesmo nome em `--projeto`, sem alerta.
-- O registro é por máquina (sites deste usuário). Em outro agente, ele começa vazio e cresce a cada entrega.
+- O registro é por máquina (sites deste usuário) e **não vai para o repositório** (`.gitignore`). Quem instala a skill começa sem registro, e ele é criado na primeira entrega com `--registrar`.
 
 ## Regras
 1. **Paleta nasce da cena**, não do catálogo: depois de aprovar os quadros-chave, tire fundo e acento deles e só então ajuste o contraste com `gerar-paleta.mjs --acento <graus>`.

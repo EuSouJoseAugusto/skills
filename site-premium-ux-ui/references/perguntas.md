@@ -16,7 +16,7 @@ Objetivo: saber o que é, para quem e o que precisa existir, para escolher refer
 6. **Personalidade em 3 adjetivos e o que NÃO quer parecer.** Ofereça combinações prontas (ex.: "elegante, raro, silencioso"; "ousado, jovem, irreverente"; "acolhedor, artesanal, natural"; "preciso, técnico, moderno").
 7. **Qual stack?** Só duas opções: **HTML + CSS + JS + GSAP** (recomendada: mais leve, ideal para landing e portfólio) ou **Next.js + GSAP** (rotas, CMS, componentes React do reactbits.dev). "Outro" para texto livre.
 
-Com as respostas, rode: `node ~/.claude/skills/site-premium-ux-ui/scripts/opcoes.mjs --tema "<assunto>" --adjetivos "a,b,c" --recursos "..." [--tipo vitrine|portfólio|saas|institucional|editorial|evento] [--evitar "x"]`.
+Com as respostas, rode: `node <skill>/scripts/opcoes.mjs --tema "<assunto>" --adjetivos "a,b,c" --recursos "..." [--tipo vitrine|portfólio|saas|institucional|editorial|evento] [--evitar "x"]`.
 
 ## Bloco 2 — Qual destes sites você mais gosta? (depois de entender o sistema)
 Regras da sugestão:

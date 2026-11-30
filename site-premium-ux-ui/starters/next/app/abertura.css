@@ -1,0 +1,24 @@
+/* Abertura: carga -> vídeo de transição -> some. Cores e forma por variável: a barra faz parte da identidade (troque a forma, não só a cor). */
+.abertura { --ab-fundo: #050505; --ab-texto: #f2efe9; --ab-acento: #f2efe9; --ab-ease: cubic-bezier(.22, 1, .36, 1);
+  position: fixed; inset: 0; z-index: 100; display: none; place-items: center; overflow: hidden;
+  background: var(--ab-fundo); color: var(--ab-texto); transition: opacity .7s var(--ab-ease), visibility 0s .7s; }
+html.abrindo { overflow: hidden; }                 /* trava a rolagem só enquanto abre */
+html.abrindo .abertura, .abertura.saindo { display: grid; }
+.abertura.saindo { opacity: 0; visibility: hidden; pointer-events: none; }
+
+.abertura-carga { position: relative; z-index: 1; display: grid; gap: .8rem; width: min(30rem, 82vw); transition: opacity .45s var(--ab-ease); }
+.abertura-marca { font-size: clamp(1rem, 2vw, 1.25rem); letter-spacing: .02em; }
+.abertura-num { font-size: clamp(3.5rem, 12vw, 8rem); line-height: .85; font-variant-numeric: tabular-nums; }
+.abertura-num:not([data-max])::after { content: "%"; font-size: .3em; vertical-align: top; margin-left: .1em; }
+.abertura-trilho { height: 2px; background: color-mix(in srgb, var(--ab-texto) 18%, transparent); overflow: hidden; }
+.abertura-barra { display: block; height: 100%; background: var(--ab-acento); transform-origin: left; transform: scaleX(var(--p, 0)); transition: transform .3s linear; }
+
+.abertura-video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity .5s var(--ab-ease); }
+.abertura.tocando .abertura-video { opacity: 1; }
+.abertura.tocando .abertura-carga { opacity: 0; }
+
+.abertura-pular { position: absolute; right: 1.2rem; bottom: 1.2rem; z-index: 2; min-height: 44px; padding: 0 1.2rem; border-radius: 999px; cursor: pointer;
+  border: 1px solid color-mix(in srgb, var(--ab-texto) 40%, transparent); background: color-mix(in srgb, var(--ab-fundo) 55%, transparent); color: var(--ab-texto); font: inherit; }
+.abertura-pular:focus-visible { outline: 3px solid var(--ab-texto); outline-offset: 3px; }
+
+@media (prefers-reduced-motion: reduce) { .abertura, .abertura-barra, .abertura-carga { transition-duration: .01ms; } }

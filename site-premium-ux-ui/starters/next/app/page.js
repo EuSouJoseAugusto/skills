@@ -1,5 +1,6 @@
 // Página (Server Component). Conteúdo no HTML para SEO e LCP; o movimento vem do componente cliente <Motion /> (GSAP).
 // Troque todo texto [entre colchetes] por conteúdo real do cliente.
+import Abertura from '../components/Abertura';
 import Motion from '../components/Motion';
 
 const itens = [
@@ -12,6 +13,7 @@ const passos = [['[Passo 1]', '[Descrição]'], ['[Passo 2]', '[Descrição]'], 
 export default function Page() {
   return (
     <>
+      <Abertura />
       <a className="pular" href="#conteudo">Pular para o conteúdo</a>
       <header className="topo" id="topo">
         <a className="marca" href="#inicio" aria-label="{{NOME}}, início">{{NOME}}</a>

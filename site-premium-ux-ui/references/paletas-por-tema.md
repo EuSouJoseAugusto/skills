@@ -3,8 +3,8 @@
 A paleta nasce do **tema e da personalidade da marca**, validada pelos arquétipos que os premiados usam. O gerador faz o cálculo (OKLCH, neutros tingidos, contraste conferido); você decide o matiz do acento e justifica.
 
 ```bash
-node ~/.claude/skills/site-premium-ux-ui/scripts/gerar-paleta.mjs --tema "restaurante" [--tom escuro|claro] [--acento 35] [--variante 1] [--croma 0.16] [--json]
-node ~/.claude/skills/site-premium-ux-ui/scripts/gerar-paleta.mjs --listar     # temas reconhecidos
+node <skill>/scripts/gerar-paleta.mjs --tema "restaurante" [--tom escuro|claro] [--acento 35] [--variante 1] [--croma 0.16] [--json]
+node <skill>/scripts/gerar-paleta.mjs --listar     # temas reconhecidos
 ```
 Saída: variáveis CSS (`--bg`, `--surface`, `--surface-2`, `--line`, `--text`, `--text-muted`, `--accent`, `--accent-soft`, `--on-accent`) e um relatório de contraste (texto ≥ 7:1, texto mudo ≥ 4,5:1, acento ≥ 3:1).
 
@@ -36,7 +36,7 @@ Saída: variáveis CSS (`--bg`, `--surface`, `--surface-2`, `--line`, `--text`, 
 Lista completa e notas por tema em `scripts/temas.json`.
 
 ## O que os dados dizem (910 sites)
-Arquétipos de cor mais comuns, por tom + matiz: veja `~/.claude/skills/identidade-visual/references/paletas.md`: "escuro sem acento" 28% no Awwwards, "claro sem acento" 25% no One Page Love. Paletas médias têm 6 a 7 cores computadas, mas as **decisivas** são fundo, texto e um acento.
+Arquétipos de cor mais comuns, por tom + matiz: se o agente tiver a skill `identidade-visual` (opcional), veja o arquivo de paletas dela: "escuro sem acento" 28% no Awwwards, "claro sem acento" 25% no One Page Love. Paletas médias têm 6 a 7 cores computadas, mas as **decisivas** são fundo, texto e um acento.
 
 ## Erros comuns
 - Acento saturado demais em grandes áreas (cansa e desvaloriza).

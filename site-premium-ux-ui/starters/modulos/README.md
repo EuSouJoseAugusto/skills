@@ -1,6 +1,6 @@
 # Módulos reutilizáveis (starters/modulos)
 
-Dez peças que se repetem nos nossos sites de galeria e nos sites imersivos analisados, extraídas com os números medidos neles. Código reescrito a partir dos nossos sites (BRUMA, OLEA, POLPA, TAINÁ); nada vem de sites de terceiros.
+Onze peças que se repetem nos nossos sites de galeria e nos sites imersivos analisados, extraídas com os números medidos neles. Código reescrito a partir dos nossos sites (BRUMA, OLEA, POLPA, TAINÁ); nada vem de sites de terceiros.
 
 | Pasta | Módulo | Medido em |
 |---|---|---|
@@ -14,6 +14,7 @@ Dez peças que se repetem nos nossos sites de galeria e nos sites imersivos anal
 | `08-tour-pontos` | cenas (imagem ou vídeo) com pontos clicáveis que abrem cartões; troca de cena por setas, teclado e arraste | sites imersivos 2026-11 (galeria de interiores, apartamento) |
 | `09-configurador` | opções (radio) que trocam a imagem pré-gerada com fade, somam o preço e escrevem o resumo | sites imersivos 2026-11 (provador de roupa) |
 | `10-abertura` | **obrigatório em todo site**: barra de carga real (bytes) + vídeo de transição surreal que termina no quadro do hero; pula na revisita e com movimento reduzido | os 13 sites imersivos de 2026-11 ([abertura.md](../../references/abertura.md)) |
+| `11-scroll-video` | vídeo ligado à rolagem com **ritmo constante** (tabela do `revisar-video.mjs`), capítulos com texto legível sobre qualquer quadro | sites imersivos 2026-11 e teste Alto Neblina |
 
 Cada pasta tem: `README.md` (quando usar, parâmetros, armadilhas), `modulo.html`, `modulo.css`, `modulo.js` e `exemplo/` (página mínima que roda).
 
@@ -21,7 +22,7 @@ Cada pasta tem: `README.md` (quando usar, parâmetros, armadilhas), `modulo.html
 1. Copie `modulo.css` e `modulo.js` para `src/` (ou importe-os) e cole o trecho de `modulo.html` na página.
 2. Ajuste pelos `data-*` do HTML e pelas variáveis CSS; o JS não precisa mudar.
 2b. Verificar um exemplo de módulo: `node ../../scripts/verificar-site.mjs <url> --sem-roteiro` (exemplo não é site: sem abertura nem scroll obrigatórios).
-3. Dependências: `gsap` (e `lenis` se o projeto já usa). Os módulos 4, 5, 8, 9 e 10 não dependem de GSAP.
+3. Dependências: `gsap` (e `lenis` se o projeto já usa). Os módulos 4, 5, 8, 9 e 10 não dependem de GSAP (o 11 usa GSAP + ScrollTrigger).
 4. Rode `node ../../scripts/verificar-site.mjs <url>`: 0 FAIL.
 
 ## Como rodar os exemplos

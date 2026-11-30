@@ -58,8 +58,8 @@ const [principal] = ranking; const secundario = ranking.find(([id]) => id !== pr
 
 const resp = {
   tema: tema?.id || null,
-  principal: { id: principal[0], nome: ESTILOS[principal[0]].nome, pontos: principal[1].total, motivos: principal[1].motivos, arquivo: `~/.claude/skills/site-premium-ux-ui/references/base-estilos/${principal[0]}.md` },
-  secundario: secundario ? { id: secundario[0], nome: ESTILOS[secundario[0]].nome, pontos: secundario[1].total, motivos: secundario[1].motivos, arquivo: `~/.claude/skills/site-premium-ux-ui/references/base-estilos/${secundario[0]}.md` } : null,
+  principal: { id: principal[0], nome: ESTILOS[principal[0]].nome, pontos: principal[1].total, motivos: principal[1].motivos, arquivo: path.join(AQUI, '..', 'references', 'base-estilos', `${principal[0]}.md`) },
+  secundario: secundario ? { id: secundario[0], nome: ESTILOS[secundario[0]].nome, pontos: secundario[1].total, motivos: secundario[1].motivos, arquivo: path.join(AQUI, '..', 'references', 'base-estilos', `${secundario[0]}.md`) } : null,
   ranking: ranking.slice(0, 5).map(([id, p]) => ({ id, pontos: p.total })),
   aviso: principal[1].total <= 0 ? 'Nenhum sinal forte: o briefing não casou com nenhum estilo. Peça mais adjetivos ou apresente 2 opções.' : null,
 };

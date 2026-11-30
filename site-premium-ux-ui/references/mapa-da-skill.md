@@ -48,7 +48,7 @@
 | Pasta | O que tem |
 |---|---|
 | `starters/html`, `starters/next` | projetos-base (HTML + CSS + JS + GSAP; Next.js + GSAP) |
-| `starters/modulos/` | 9 módulos (giro por quadros, trecho fixo, galeria horizontal, meio-tom, vidro, cursor, elemento 3D em Three.js, tour com pontos clicáveis, configurador/provador) |
+| `starters/modulos/` | 11 módulos (giro por quadros, trecho fixo, galeria horizontal, meio-tom, vidro, cursor, elemento 3D em Three.js, tour com pontos clicáveis, configurador/provador) |
 | `docs/` | histórico da construção da skill (`STATUS-SKILL.md`, `PROMPT-FINALIZAR-SKILL.md`, `ROADMAP.md`): não precisa ler para usar a skill |
 | `galeria/` | 9 sites de estudo, cada um com `CLAUDE.md`, `PROMPT-DE-USO.md`, `conceito/` e `?tema=` |
 | `replica/` | protocolo de réplica, fichas dos sites, ferramentas de estudo e de fidelidade |

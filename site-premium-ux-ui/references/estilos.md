@@ -1,11 +1,11 @@
 # Escolha do estilo visual (10 estilos)
 
-Os 10 estilos estão detalhados na skill `estilos-paletas-design` (`~/.claude/skills/estilos-paletas-design/references/<estilo>.md`). Esta página diz **como escolher** o melhor para o tema e **como combinar** com o nível Awwwards / One Page Love.
+Os 10 estilos estão detalhados em `references/base-estilos/<estilo>.md` (com 3 fotos de cada em `base-estilos/img/<estilo>/`). Esta página diz **como escolher** o melhor para o tema e **como combinar** com o nível Awwwards / One Page Love.
 
 ## Procedimento
 1. Rode o seletor (usa tema + adjetivos + o que evitar):
    ```bash
-   node ~/.claude/skills/site-premium-ux-ui/scripts/escolher-estilo.mjs --tema "joalheria" --adjetivos "elegante,sofisticado,raro" --evitar "neon,infantil"
+   node <skill>/scripts/escolher-estilo.mjs --tema "joalheria" --adjetivos "elegante,sofisticado,raro" --evitar "neon,infantil"
    ```
    Ele devolve um **estilo principal**, um **secundário compatível** e o ranking, com os motivos.
 2. Leia **só** o arquivo do estilo principal (e do secundário, se for usar). Não carregue os dez.

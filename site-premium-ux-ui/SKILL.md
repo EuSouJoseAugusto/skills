@@ -15,6 +15,13 @@ Fluxo em seis passos, na ordem. Cada passo aponta para o arquivo de detalhe: abr
 > **Sem usuário para responder:** pare e aguarde. Nunca responda o "Posso começar?", os portões do 3D ou qualquer aprovação no lugar do usuário.
 > Valem as regras do `CLAUDE.md`: "Posso começar?" antes de usar ferramentas; autorização para etapas novas, custos, publicações e operações externas. Nas plataformas externas: sem login, sem conta, sem compra.
 
+## Em qualquer agente: o que é preciso
+- **O agente** roda comandos, edita arquivos e **vê imagens**. Sem a ferramenta `AskUserQuestion`, pergunte no chat com opções numeradas. Onde a skill cita `CLAUDE.md`, valem as instruções de projeto do seu agente.
+- **Programas:** Node 20+, Chrome ou Edge, `playwright-core` e ffmpeg com `libvmaf` (`preparar.mjs` confere todos).
+- **Vídeo e imagem de IA:** Google Flow pelo MCP é um caminho, não um requisito. Sem ele, o usuário gera em outra plataforma com os prompts. **Sem nenhum gerador, o site não chega ao nível imersivo**: avise antes de começar ([abertura.md](references/abertura.md), "Sem gerador nenhum").
+- **Skills citadas** (`prompt-creator`, `reanimate`, `identidade-visual`): opcionais. Sem elas, siga o que está nesta skill.
+- **Acervo de referências** com capturas é de cada máquina (`~/Documents/acervos-design`, só leitura, se existir). Sem ele, os scripts usam o índice destilado, sem imagens.
+
 ## Primeiro uso: preparar a máquina (com permissão)
 Antes do primeiro projeto numa máquina, rode `node <skill>/scripts/preparar.mjs` (só confere). Se faltar algo, **pergunte ao usuário quais itens instalar** e instale só os escolhidos. Nunca instale sem a resposta dele. Regras em [references/preparacao.md](references/preparacao.md).
 
@@ -70,6 +77,7 @@ node <skill>/scripts/criar-projeto.mjs --stack html|next --nome "<Marca>" --tema
 ```
 Use os módulos de [starters/modulos/](starters/modulos/README.md) para os gestos que eles cobrem e as receitas de [elementos.md](references/elementos.md) para o resto.
 **Vídeo** ([video-ia-scroll.md](references/video-ia-scroll.md) e [video-fundo.md](references/video-fundo.md)): antes de construir o hero, pergunte quem faz os vídeos (A: o agente no Flow MCP, com custo confirmado; B: o usuário em outra plataforma com os prompts da `prompt-creator`; C: Blender), marque as áreas livres de cada formato, revise quadro a quadro, codifique para scrub e monte a abertura automática (sem botão de entrada).
+**Cena do scroll** com o módulo `11-scroll-video` (vídeo preso, ritmo constante pela tabela do `revisar-video.mjs`).
 **Abertura** com o módulo `10-abertura` (carga real + vídeo de transição); crie o ScrollTrigger depois do evento `abertura:fim`.
 Módulos de interação: tour com pontos clicáveis (`08-tour-pontos`) e configurador/provador com imagens pré-geradas (`09-configurador`).
 

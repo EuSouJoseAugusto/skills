@@ -62,7 +62,8 @@ export function iniciarAbertura({ raiz = document.querySelector('[data-abertura]
     if (main) main.inert = false;
     terminar();
     try { sessionStorage.setItem(chave, '1'); } catch { /* modo privado */ }
-    await espera(reduzido ? 0 : 700); raiz.hidden = true; if (video) { video.pause(); video.removeAttribute('src'); video.load(); }
+    // a limpeza da camada acontece depois, sem atrasar `pronto`: quem anima o hero em pronto.then começa junto com o fade (sem pulo)
+    setTimeout(() => { raiz.hidden = true; if (video) { video.pause(); video.removeAttribute('src'); video.load(); } }, reduzido ? 0 : 700);
     console.debug?.(`abertura: ${Math.round(performance.now() - t0)} ms`);
   })();
   return { pronto, blobs: tudo.then(() => blobs) };

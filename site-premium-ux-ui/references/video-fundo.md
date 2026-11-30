@@ -22,7 +22,7 @@ Quando o vídeo chegar (A, B ou C), o agente: confere realismo e áreas livres c
 
 ## 3. Prompt do vídeo
 - **Sempre em inglês.**
-- **Sempre escrito com a skill `prompt-creator`** (`~/.claude/skills/prompt-creator/SKILL.md`), seguindo o fluxo dela: entender o pedido, confirmar e só então escrever.
+- **Sempre escrito com a skill `prompt-creator`** (skill companheira; se o agente não a tiver, siga as regras de prompt desta seção), seguindo o fluxo dela: entender o pedido, confirmar e só então escrever.
 - **Comece o prompt com comandos de linha** de qualidade e estilo, para puxar o resultado para o realismo. Exemplo de formato (adapte ao projeto e à plataforma):
   `/8k /ultrarealistic /realism /cinematic /photoreal do a video with this ...`
   Observação para o usuário: a maioria das plataformas lê esses comandos como palavras de estilo, não como comandos de sistema; o efeito varia por plataforma.

@@ -49,6 +49,8 @@ const ITENS = [
     cmd: sistema(winget('BlenderFoundation.Blender'), brew('--cask', 'blender'), null), manual: 'baixe em https://www.blender.org/download/' },
   { id: 'ffmpeg', nome: 'ffmpeg', uso: 'comparar vistas e gravar a prévia', tem: () => roda('ffmpeg', ['-version']),
     cmd: sistema(winget('Gyan.FFmpeg'), brew('ffmpeg'), null), manual: 'instale o pacote ffmpeg pelo gerenciador do sistema' },
+  { id: 'libvmaf', nome: 'ffmpeg com libvmaf', uso: 'nota de qualidade dos vídeos (revisar-video.mjs)', tem: () => /\blibvmaf\b/.test(spawnSync('ffmpeg', ['-hide_banner', '-filters'], { encoding: 'utf8' }).stdout || ''),
+    cmd: null, manual: 'use uma versão completa do ffmpeg (no Windows, o pacote Gyan.FFmpeg "full"; no macOS e no Linux, uma compilação com --enable-libvmaf)' },
   { id: 'python', nome: 'Python 3', uso: 'só para réplica de site', tem: () => roda('python3') || roda('python'),
     cmd: sistema(winget('Python.Python.3.13'), brew('python'), null), manual: 'instale o pacote python3 pelo gerenciador do sistema' },
 ];
