@@ -89,7 +89,7 @@ v.addEventListener('loadedmetadata', () => {
     scrollTrigger: { trigger: '#palco', start: 'top top', end: '+=300%', scrub: true, pin: true } });
 });
 ```
-Requisitos: vídeo curto (≤ 8 s), **mp4 H.264 com keyframes frequentes** (`ffmpeg -g 5`), `muted playsinline preload="auto"`, pôster, ≤ 2 MB. Alternativa mais leve e precisa: sequência de 60–120 quadros WebP desenhados em `<canvas>` por índice.
+Requisitos: vídeo curto (≤ 8 s por trecho), **mp4 H.264 com keyframes frequentes e sem quadros B** (`-g 4 -bf 0`), carregado inteiro como blob (sem isso, servidor sem `Range` não deixa pular no tempo), `muted playsinline preload="auto"`, pôster, ≤ 2 MB. Receita completa, viagem de câmera por cenas encadeadas e sequência de quadros em `<canvas>`: [video-ia-scroll.md](video-ia-scroll.md).
 
 ### 5. Texto que acende
 Use a receita do starter (`quandoPerto` + `SplitText type: 'words'`, opacidade de `.5` a `1`, `scrub`). Só divida o texto quando a seção se aproxima.
@@ -97,7 +97,15 @@ Use a receita do starter (`quandoPerto` + `SplitText type: 'words'`, opacidade d
 ## Regras de qualidade (medidas em testes anteriores)
 - **Um scroll de assinatura** por página. Os outros efeitos são discretos. Mais de 3 pins longos cansam e atrapalham o celular.
 - **Só `transform`, `opacity` e `clip-path`**; nada de animar `width`, `top`, `box-shadow`. Evite `filter` e `mix-blend` em tela cheia no celular.
-- **Celular:** sem Lenis (rolagem nativa), pins mais curtos (`end: '+=200%'`), sem vídeo em scrub (troque por imagem + fade) e `ScrollTrigger.matchMedia` para versões separadas.
+- **Efeitos caros (medidos no BRASA, 2026-11, rastro do Chrome com CPU 4× mais lenta):**
+  | Efeito | Custo medido | Troca |
+  |---|---|---|
+  | `mix-blend-mode` no **vídeo** grande (o vídeo inteiro mistura com o fundo) | ~1,5 s de bloqueio no carregamento (`LayerTreeHost` destruído e recriado) | ponha o blend no elemento **pequeno** por cima (ex.: o título), não no vídeo |
+  | Textura de ruído em tela cheia (`body::before` fixo com PNG) | ~2 s de bloqueio no celular | tire, ou aplique só numa seção, sem `position: fixed` |
+  | `filter: blur()` / `backdrop-filter` grandes sobre vídeo | repinta a cada quadro | desfoque ≤ 14 px no celular, um painel só |
+  | Fontes do Google Fonts por `<link>` externo | layout duplo e atraso de LCP | fontes no próprio site + `preload` |
+  O verificador avisa os dois primeiros (`efeito-caro`).
+- **Celular:** sem Lenis (rolagem nativa), pins mais curtos (`end: '+=200%'`) e `ScrollTrigger.matchMedia` para versões separadas. **Vídeo em scrub funciona no celular** se tiver versão própria 9:16, ≤ 1,5 MB, keyframes curtos e for carregado inteiro (blob) — receita em [video-ia-scroll.md](video-ia-scroll.md). Testado no BRASA (2026-11): 1,3 MB, nota 92 no Lighthouse celular calibrado.
 - **Movimento reduzido (`prefers-reduced-motion`)**: sem pin nem scrub; mostre o estado final, tudo legível.
 - **Conteúdo sempre no HTML** (texto real, `alt` nas imagens, 1 `<h1>`); o scroll só o revela.
 - **Desempenho:** crie os `ScrollTrigger` depois de `document.fonts.ready`, chame `ScrollTrigger.refresh()` após carregar imagens, use `invalidateOnRefresh`, e meça com Lighthouse (meta 90 desktop, 75 celular) e CPU 4× mais lenta. Páginas longas pedem `content-visibility: auto` nas seções **sem pin e só depois do último pin**: numa seção antes de um pin, a altura estimada (`contain-intrinsic-size`) muda quando ela renderiza e desloca o início e o fim do pin (testado na cafeteria, 2026-11-21: o título seguinte invadia a seção fixa).

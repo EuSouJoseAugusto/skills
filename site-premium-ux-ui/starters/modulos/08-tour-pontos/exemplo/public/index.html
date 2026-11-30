@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Módulo 8 · Tour com pontos clicáveis</title>
+<meta name="description" content="Exemplo mínimo do módulo tour: cenas com pontos clicáveis que abrem cartões, troca de cena por setas, teclado e arraste.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='12' fill='%23ff6a1a'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="app.css">
+<style>/* só do exemplo: barra fixa (navegação à vista no meio da página) e título maior no celular */
+.barra { position: fixed; top: .8rem; right: .8rem; z-index: 10; } .barra a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 1.1rem; border-radius: 999px; background: #14201a; color: #f4f1ea; text-decoration: none; font-weight: 600; }
+.intro h1 { font-size: clamp(3rem, 9vw, 6rem); }</style>
+<script type="module" src="app.js"></script>
+</head>
+<body>
+<a class="pular" href="#conteudo">Pular para o conteúdo</a>
+<header class="barra"><nav aria-label="Atalhos"><a href="#conteudo">Topo</a></nav></header>
+<main id="conteudo">
+  <section class="intro">
+    <h1>Toque nos pontos</h1>
+    <p>Cada ponto abre um cartão com o detalhe daquela parte. As setas, as teclas ← → e o arraste trocam de cena.</p>
+  </section>
+
+  <section class="tour" aria-label="Tour pelo Duplo Smash" data-tour>
+    <div class="tour-cena ativa" data-nome="Camadas">
+      <img class="tour-midia" src="img/camadas.webp" width="1200" height="670" alt="Duplo smash com as camadas separadas no ar, sobre fundo preto">
+      <button class="tour-ponto" style="--x: 62%; --y: 8%" aria-expanded="false" aria-controls="p-pao" aria-label="Pão brioche"></button>
+      <div class="tour-cartao" id="p-pao" hidden><h3>Pão brioche</h3><p>Selado na manteiga, com gergelim.</p></div>
+      <button class="tour-ponto" style="--x: 64%; --y: 24%" aria-expanded="false" aria-controls="p-molho" aria-label="Molho da casa"></button>
+      <div class="tour-cartao" id="p-molho" hidden><h3>Molho da casa</h3><p>Defumado, feito todo dia.</p></div>
+      <button class="tour-ponto" style="--x: 60%; --y: 40%" aria-expanded="false" aria-controls="p-tomate" aria-label="Cebola roxa e tomate"></button>
+      <div class="tour-cartao" id="p-tomate" hidden><h3>Cebola roxa e tomate</h3><p>Cortados na hora, fatias finas.</p></div>
+      <button class="tour-ponto" style="--x: 36%; --y: 47%" aria-expanded="false" aria-controls="p-alface" aria-label="Alface"></button>
+      <div class="tour-cartao" id="p-alface" hidden><h3>Alface</h3><p>Crocante, lavada e seca.</p></div>
+      <button class="tour-ponto" style="--x: 66%; --y: 59%" aria-expanded="false" aria-controls="p-carne" aria-label="Carnes smash com cheddar"></button>
+      <div class="tour-cartao" id="p-carne" hidden><h3>2 carnes smash</h3><p>90 g cada, prensadas na chapa, com cheddar derretido.</p></div>
+      <button class="tour-ponto" style="--x: 50%; --y: 88%" aria-expanded="false" aria-controls="p-base" aria-label="Pão da base"></button>
+      <div class="tour-cartao" id="p-base" hidden><h3>Base tostada</h3><p>Segura o molho sem desmanchar.</p></div>
+    </div>
+    <div class="tour-cena" data-nome="Combo">
+      <img class="tour-midia" src="img/combo.webp" width="1200" height="670" alt="Combo com batata frita, duplo smash e milkshake de chocolate">
+      <button class="tour-ponto" style="--x: 18%; --y: 65%" aria-expanded="false" aria-controls="p-batata" aria-label="Batata"></button>
+      <div class="tour-cartao" id="p-batata" hidden><h3>Batata</h3><p>Corte palito, sal na medida.</p></div>
+      <button class="tour-ponto" style="--x: 51%; --y: 55%" aria-expanded="false" aria-controls="p-duplo" aria-label="Duplo Smash"></button>
+      <div class="tour-cartao" id="p-duplo" hidden><h3>Duplo Smash</h3><p>O mesmo da cena anterior, montado.</p></div>
+      <button class="tour-ponto" style="--x: 82%; --y: 45%" aria-expanded="false" aria-controls="p-shake" aria-label="Milkshake"></button>
+      <div class="tour-cartao" id="p-shake" hidden><h3>Milkshake</h3><p>Chocolate cremoso com chantilly.</p></div>
+    </div>
+    <nav class="tour-nav" aria-label="Cenas do tour">
+      <button class="tour-seta" data-passo="-1" aria-label="Cena anterior">←</button>
+      <span class="tour-rotulo" aria-live="polite">Camadas</span>
+      <button class="tour-seta" data-passo="1" aria-label="Próxima cena">→</button>
+    </nav>
+  </section>
+
+  <section class="fecho">
+    <h2>Uma cena, vários detalhes</h2>
+    <p>Com vídeo em loop no lugar da imagem, o tour vira uma visita guiada (sala por sala, produto por produto).</p>
+  </section>
+</main>
+</body>
+</html>

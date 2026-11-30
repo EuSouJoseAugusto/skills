@@ -1,5 +1,7 @@
 // Portão de qualidade automático: abre o site em 1440, 768 e 390 px e mede o que a rubrica exige. Gera relatório (md + json) e capturas.
-// Uso: node verificar-site.mjs http://localhost:3001/ [--saida ./verificacao] [--lighthouse] [--espera 1500]
+// Uso: node verificar-site.mjs http://localhost:3001/ [--saida ./verificacao] [--lighthouse] [--espera 1500] [--projeto nome] [--registrar nome] [--sem-roteiro]
+//   --projeto: nome deste site (não se compara consigo no registro de identidades). --registrar: grava fontes e cores em registro/identidades.json (na entrega).
+//   --sem-roteiro: exemplo de módulo ou pedido explícito sem abertura (registre em design/DECISOES.md).
 // Exige playwright-core (instale no projeto, ou defina PLAYWRIGHT_CORE com o caminho) e Chrome/Edge/Chromium (ou CHROME=caminho).
 // Resultado: FAIL = precisa corrigir antes de entregar; WARN = verifique e justifique; OK. Código de saída 1 se houver FAIL.
 // Não substitui olhar as capturas (hierarquia, composição, identidade) nem testar em celular real.
@@ -16,6 +18,8 @@ const url = pos[0];
 if (!url) { console.error('Uso: node verificar-site.mjs <url> [--saida ./verificacao] [--lighthouse]'); process.exit(1); }
 const saida = path.resolve(args.saida || './verificacao'); fs.mkdirSync(saida, { recursive: true });
 const espera = +args.espera || 1500;
+// espera a abertura obrigatória (módulo 10) terminar antes de medir: sem isso o verificador mede a tela de carga
+const esperarAbertura = async p => { const t0 = Date.now(); try { await p.waitForFunction(() => !document.querySelector('[data-abertura]') || document.documentElement.dataset.estadoAbertura === 'pronta', null, { timeout: 20000 }); return { ms: Date.now() - t0, ok: true }; } catch { return { ms: Date.now() - t0, ok: false }; } };
 
 // ---- playwright-core e navegador ----
 function carregarPlaywright() {
@@ -35,7 +39,7 @@ const reg = (vp, nivel, id, msg) => itens.push({ vp, nivel, id, msg });
 
 // ---- medição dentro da página ----
 function medir() {
-  const visivel = el => { const r = el.getBoundingClientRect(), s = getComputedStyle(el); return r.width > 1 && r.height > 1 && s.visibility !== 'hidden' && s.display !== 'none' && +s.opacity > 0.05; };
+  const visivel = el => { const r = el.getBoundingClientRect(), s = getComputedStyle(el); if (!(r.width > 1 && r.height > 1 && s.visibility !== 'hidden' && s.display !== 'none')) return false; let op = 1; for (let e = el; e && e.nodeType === 1; e = e.parentElement) op *= +getComputedStyle(e).opacity; return op > 0.05; }; // opacidade dos ancestrais conta (capítulo escondido do scroll não é texto à vista)
   const parseCor = c => { const s = c.match(/color\(srgb ([^)]+)\)/); if (s) { const q = s[1].split(/[ /]+/).filter(Boolean).map(Number); return { r: q[0] * 255, g: q[1] * 255, b: q[2] * 255, a: q[3] ?? 1 }; } const m = c.match(/rgba?\(([^)]+)\)/); if (!m) return null; const p = m[1].split(/[ ,/]+/).filter(Boolean).map(Number); return { r: p[0], g: p[1], b: p[2], a: p[3] ?? 1 }; };
   const lin = v => { v /= 255; return v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4); };
   const lum = c => 0.2126 * lin(c.r) + 0.7152 * lin(c.g) + 0.0722 * lin(c.b);
@@ -102,23 +106,82 @@ function medir() {
   out.linksMenuTotal = cab ? cab.querySelectorAll('nav a').length : 0;
   out.botaoMenu = !!(cab && [...cab.querySelectorAll('button, [aria-expanded], [aria-controls]')].some(b => visivel(b) && (/menu|abrir|navega/i.test((b.innerText || '') + ' ' + (b.getAttribute('aria-label') || '')) || b.hasAttribute('aria-expanded'))));
   out.maiorTextoDobra = Math.round(Math.max(0, ...[...document.querySelectorAll('h1,h2,p,span,a,div,strong,em,text')].filter(e => { const r = e.getBoundingClientRect(); return r.top < innerHeight && r.bottom > 0 && visivel(e) && [...e.childNodes].some(n => n.nodeType === 3 && n.textContent.trim()); }).map(e => { const ctm = e instanceof SVGGraphicsElement && e.getScreenCTM ? e.getScreenCTM() : null; return parseFloat(getComputedStyle(e).fontSize) * (ctm ? Math.hypot(ctm.a, ctm.b) : 1); })));
+  // efeitos caros (BRASA, 2026-11, rastro do Chrome): blend no vídeo ~1,5 s de bloqueio; camada fixa de ruído em tela cheia ~2 s no celular
+  { const vp = innerWidth * innerHeight, nomeEl = e => e.tagName.toLowerCase() + (e.id ? '#' + e.id : e.classList[0] ? '.' + e.classList[0] : ''), caros = [];
+    for (const el of document.querySelectorAll('*')) {
+      const s = getComputedStyle(el);
+      if (s.mixBlendMode !== 'normal' && (el.matches('video, canvas') || el.querySelector('video, canvas'))) caros.push(`mix-blend-mode no vídeo/canvas (${nomeEl(el)}): ponha o blend no elemento pequeno por cima`);
+      if (el.matches('video, canvas') && s.filter !== 'none') { const r = el.getBoundingClientRect(); if (r.width * r.height > vp * 0.3) caros.push(`filter em vídeo/canvas grande (${nomeEl(el)})`); }
+      for (const ps of ['::before', '::after']) { const p = getComputedStyle(el, ps); if (p.content !== 'none' && p.display !== 'none' && p.position === 'fixed' && (p.backgroundImage !== 'none' || p.backdropFilter !== 'none') && parseFloat(p.width) * parseFloat(p.height) > vp * 0.6) caros.push(`camada fixa em tela cheia com imagem/filtro (${nomeEl(el)}${ps}), ex.: textura de ruído`); }
+      if (s.position === 'fixed' && (s.backgroundImage.includes('url(') || s.backdropFilter !== 'none')) { const r = el.getBoundingClientRect(); if (r.width * r.height > vp * 0.6 && !el.matches('header, nav, [role=banner]')) caros.push(`camada fixa em tela cheia com imagem/filtro (${nomeEl(el)})`); }
+    }
+    out.efeitosCaros = [...new Set(caros)].slice(0, 4); }
   out.temMain = !!document.querySelector('main'); out.temNav = !!document.querySelector('nav'); out.temFooter = !!document.querySelector('footer');
   out.focoVisivel = (() => { const s = [...document.styleSheets].some(ss => { try { return [...ss.cssRules].some(r => /focus-visible|:focus/.test(r.selectorText || '')); } catch { return false; } }); return s; })();
+
+  // ---- roteiro obrigatório (references/abertura.md): carga + transição + scroll imersivo ----
+  const ab = document.querySelector('[data-abertura]');
+  const timeline = [...document.querySelectorAll('body *')].some(e => { const t = getComputedStyle(e).animationTimeline; return t && t !== 'auto' && t !== 'none'; });
+  const st = window.ScrollTrigger?.getAll?.().some(t => t.vars?.scrub || t.vars?.pin);
+  out.roteiro = { abertura: !!ab, barra: !!ab?.querySelector('[role=progressbar]'), transicao: !!ab?.querySelector('video, canvas, img, picture'),
+    scroll: !!(document.querySelector('[data-scroll-cena], .pin-spacer') || st || timeline), alturaTelas: +(document.documentElement.scrollHeight / innerHeight).toFixed(1) };
+
+  // ---- "cara de IA" (references/anti-cliches.md, pesquisa 2026-11): sinais medidos ----
+  const hsl = c => { const r = c.r / 255, g = c.g / 255, b = c.b / 255, mx = Math.max(r, g, b), mn = Math.min(r, g, b), l = (mx + mn) / 2, d = mx - mn; if (!d) return { h: 0, s: 0, l }; const s = d / (1 - Math.abs(2 * l - 1)); let h = mx === r ? ((g - b) / d) % 6 : mx === g ? (b - r) / d + 2 : (r - g) / d + 4; h = (h * 60 + 360) % 360; return { h, s, l }; };
+  const coresEm = str => (str.match(/rgba?\([^)]+\)|color\(srgb[^)]+\)/g) || []).map(parseCor).filter(c => c && c.a > 0.2);
+  const roxo = c => { const k = hsl(c); return k.h >= 245 && k.h <= 290 && k.s > 0.35 && k.l > 0.2 && k.l < 0.8; };
+  const saturada = c => { const k = hsl(c); return k.s > 0.45 && k.l > 0.2 && k.l < 0.85; };
+  const visiveis = [...document.querySelectorAll('body *')].filter(e => !e.closest('[data-abertura]') && visivel(e));
+  const sinais = [];
+  const contaFam = [...fam.entries()].sort((a, b) => b[1] - a[1]).slice(0, 2).map(([f]) => f);
+  const PADRAO = /^(inter|roboto|arial|helvetica|open sans|poppins|montserrat|space grotesk|instrument serif|geist|playfair display|dm serif( display)?|system-ui|-apple-system|segoe ui)$/i;
+  const fontesPadrao = contaFam.filter(f => PADRAO.test(f)); if (fontesPadrao.length) sinais.push({ id: 'fonte-padrao', msg: `fonte padrão de IA em destaque: ${fontesPadrao.join(', ')}` });
+  const roxos = visiveis.filter(e => { const s = getComputedStyle(e); return (s.backgroundImage.includes('gradient') && coresEm(s.backgroundImage).some(roxo)) || (e.matches('a, button') && coresEm(s.backgroundColor).some(roxo)); }).length;
+  if (roxos) sinais.push({ id: 'roxo-ia', msg: `${roxos} elemento(s) com gradiente ou botão roxo/índigo (matiz 245–290°)` });
+  const neon = visiveis.filter(e => { if (!e.matches('a, button, h1, h2, h3, [role=button]')) return false; const s = getComputedStyle(e); const sombra = (s.boxShadow + ' ' + s.textShadow); if (sombra.includes('none none')) return false; return [...sombra.matchAll(/(rgba?\([^)]+\))\s+(-?[\d.]+)px\s+(-?[\d.]+)px\s+([\d.]+)px/g)].some(m => +m[4] >= 12 && saturada(parseCor(m[1]))); }).length;
+  if (neon) sinais.push({ id: 'brilho-neon', msg: `${neon} botão(ões)/título(s) com brilho colorido (glow ≥ 12 px)` });
+  const vidro = visiveis.filter(e => getComputedStyle(e).backdropFilter !== 'none' && !e.closest('header, nav, [role=banner]')).length;
+  if (vidro >= 3) sinais.push({ id: 'vidro-em-tudo', msg: `${vidro} elementos com backdrop-filter fora do cabeçalho` });
+  const rotulos = [...document.querySelectorAll('h1, h2, h3')].filter(h => { const p = h.previousElementSibling; if (!p || !visivel(p)) return false; const s = getComputedStyle(p); return s.textTransform === 'uppercase' && parseFloat(s.fontSize) <= 15 && parseFloat(s.letterSpacing) > 0.5; }).length;
+  if (rotulos >= 3) sinais.push({ id: 'rotulo-caixa-alta', msg: `${rotulos} títulos com rotulinho em caixa-alta espaçada em cima ("01 — FOCO")` });
+  const bordaEsq = visiveis.filter(e => { const s = getComputedStyle(e); const w = parseFloat(s.borderLeftWidth); return w >= 2 && w <= 6 && parseFloat(s.borderRightWidth) === 0 && parseFloat(s.borderTopWidth) === 0 && e.getBoundingClientRect().height > 40 && saturada(parseCor(s.borderLeftColor) || { r: 0, g: 0, b: 0 }); }).length;
+  if (bordaEsq >= 2) sinais.push({ id: 'borda-esquerda', msg: `${bordaEsq} cartões/citações com faixa colorida na esquerda` });
+  const gruposIguais = [...document.querySelectorAll('main *')].filter(p => { const f = [...p.children].filter(visivel); if (f.length < 3 || f.length > 4) return false; const r = f.map(x => x.getBoundingClientRect()); return r.every(x => Math.abs(x.width - r[0].width) < 3 && Math.abs(x.height - r[0].height) < 3 && Math.abs(x.top - r[0].top) < 3 && x.width < innerWidth * 0.4) && f.every(x => x.querySelector('h3, h4') && x.querySelector('svg, i, img, [class*=icon]')); }).length;
+  if (gruposIguais) sinais.push({ id: 'cards-iguais', msg: `${gruposIguais} fileira(s) de 3–4 cards idênticos com ícone + título + frase` });
+  const blocosTxt = [...document.querySelectorAll('main h2, main p')].filter(visivel); const centro = blocosTxt.filter(e => getComputedStyle(e).textAlign === 'center').length;
+  if (blocosTxt.length >= 6 && centro / blocosTxt.length > 0.75) sinais.push({ id: 'tudo-centralizado', msg: `${centro} de ${blocosTxt.length} títulos e parágrafos centralizados` });
+  const h1 = document.querySelector('h1'), antes = h1?.previousElementSibling;
+  if (antes && visivel(antes)) { const s = getComputedStyle(antes), r = antes.getBoundingClientRect(); if (parseFloat(s.borderTopLeftRadius) >= r.height / 2 - 1 && r.height < 44 && parseFloat(s.fontSize) <= 15) sinais.push({ id: 'selo-acima-h1', msg: `selo em pílula acima do título ("${antes.innerText.trim().slice(0, 30)}")` }); }
+  // looks inteiros que as IAs repetem: cor de fundo + acento + fonte de título
+  const corFundo = (() => { for (const e of [document.querySelector('main'), document.body, document.documentElement]) { const c = e && parseCor(getComputedStyle(e).backgroundColor); if (c && c.a > 0.5) return c; } return { r: 255, g: 255, b: 255, a: 1 }; })();
+  const contaCor = new Map(); for (const e of visiveis.filter(e => e.matches('a, button, h1, h2, h3, [class*=accent], [class*=acento]'))) { const s = getComputedStyle(e); for (const c of [parseCor(s.backgroundColor), parseCor(s.color)]) if (c && c.a > 0.5 && saturada(c)) { const k = `${Math.round(c.r)},${Math.round(c.g)},${Math.round(c.b)}`; contaCor.set(k, (contaCor.get(k) || 0) + 1); } }
+  const acentoK = [...contaCor.entries()].sort((a, b) => b[1] - a[1])[0]?.[0]; const acento = acentoK ? (([r, g, b]) => ({ r, g, b, a: 1 }))(acentoK.split(',').map(Number)) : null;
+  const fH1 = h1 ? getComputedStyle(h1).fontFamily.toLowerCase() : '', serifa = /serif|playfair|fraunces|cormorant|bodoni|garamond|baskerville|lora|gloock|merriweather|georgia|times|didot|caslon|ogg|canela/.test(fH1) && !/sans/.test(fH1.split(',')[0]);
+  const F = hsl(corFundo), A = acento && hsl(acento), mono = visiveis.some(e => /mono|courier|consolas/i.test(getComputedStyle(e).fontFamily.split(',')[0]) && e.getBoundingClientRect().height < 40);
+  if (F.l < 0.12 && A && A.h >= 35 && A.h <= 55 && A.s > 0.3 && serifa) sinais.push({ id: 'look-luxo-dourado', msg: 'preto + dourado + serifa no título: o "luxo de template" das IAs' });
+  if (F.l > 0.88 && F.h >= 25 && F.h <= 60 && F.s > 0.15 && serifa && rotulos >= 2) sinais.push({ id: 'look-creme-serifa', msg: 'fundo creme + título serifado + rotulinhos em caixa-alta: o look padrão do Claude em 2026' });
+  if (F.l < 0.12 && A && A.h >= 95 && A.h <= 165 && (neon || mono)) sinais.push({ id: 'look-terminal-verde', msg: 'fundo quase preto + verde com brilho/monoespaçada: o look "terminal" de 2026' });
+  if (F.l < 0.15 && A && roxo(acento)) sinais.push({ id: 'look-roxo-escuro', msg: 'fundo escuro + acento roxo: o padrão "startup de IA"' });
+  out.caraDeIA = sinais;
+  const hex = c => '#' + [c.r, c.g, c.b].map(v => Math.round(v).toString(16).padStart(2, '0')).join('');
+  // par de identidade = fonte do título (h1) + a mais usada no texto; contar só textos deixava a display de fora
+  const famTitulo = h1 ? getComputedStyle(h1).fontFamily.split(',')[0].replace(/["']/g, '').trim() : contaFam[0];
+  out.identidade = { fontes: [famTitulo, contaFam.find(f => f !== famTitulo)].filter(Boolean), fundo: hex(corFundo), acento: acento ? hex(acento) : null };
   return out;
 }
 
 const VPS = [['1440', 1440, 900, false], ['768', 768, 1024, false], ['390', 390, 844, true]];
 const navegador = await chromium.launch({ executablePath: acharChrome() });
-const dados = {};
+const dados = {}; let identidadeAtual = null;
 for (const [nome, w, h, movel] of VPS) {
   const ctx = await navegador.newContext({ viewport: { width: w, height: h }, deviceScaleFactor: 1, isMobile: movel, hasTouch: movel });
   const p = await ctx.newPage(); const errosConsole = [], falhas = [];
   p.on('pageerror', e => errosConsole.push(e.message)); p.on('console', m => m.type() === 'error' && errosConsole.push(m.text()));
   p.on('requestfailed', r => falhas.push(r.url().slice(0, 100)));
-  await p.goto(url + (url.includes('?') ? '&' : '?') + 'v=' + Date.now(), { waitUntil: 'networkidle' }); await p.waitForTimeout(espera);
+  await p.goto(url + (url.includes('?') ? '&' : '?') + 'v=' + Date.now(), { waitUntil: 'networkidle' }); const abertura = await esperarAbertura(p); await p.waitForTimeout(espera);
   // espera as animações finitas terminarem: texto ainda entrando tem opacidade menor e daria contraste falso
   await p.evaluate(() => Promise.race([Promise.allSettled(document.getAnimations().filter(a => a.effect?.getTiming().iterations !== Infinity).map(a => a.finished)), new Promise(r => setTimeout(r, 5000))]));
-  const d = await p.evaluate(medir); dados[nome] = d;
+  const d = await p.evaluate(medir); dados[nome] = d; d.abertura = abertura;
   // texto escrito dentro de SVG usado como <img> (o innerText não o vê): também é nota de produção se nomear arquivo ou "a gerar"
   const txtSvg = await p.evaluate(async () => { let t = ''; for (const u of new Set([...document.images].map(i => i.currentSrc || i.src).filter(u => /\.svg(\?|#|$)/i.test(u)))) { try { const r = await fetch(u); t += (await r.text()).replace(/<(script|style)[\s\S]*?<\/\1>/gi, ' ').replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ') + '\n'; } catch { /* outra origem */ } } return t; });
   const notasSvg = (txtSvg.match(/[^\n]{0,30}(imagem provis[óo]ria|foto provis[óo]ria|a gerar\b|placeholder|IMAGENS\.md|[\w-]+\.(webp|png|jpe?g|avif|mp4))[^\n]{0,30}/gi) || []).map(x => 'no SVG: ' + x.trim());
@@ -136,7 +199,7 @@ for (const [nome, w, h, movel] of VPS) {
   d.errosConsole = errosConsole.slice(0, 5); d.requisicoesFalhas = falhas.slice(0, 5);
   // movimento reduzido: nada de texto escondido
   const ctx2 = await navegador.newContext({ viewport: { width: w, height: h }, reducedMotion: 'reduce' }); const p2 = await ctx2.newPage();
-  await p2.goto(url + (url.includes('?') ? '&' : '?') + 'r=' + Date.now(), { waitUntil: 'networkidle' }); await p2.waitForTimeout(espera);
+  await p2.goto(url + (url.includes('?') ? '&' : '?') + 'r=' + Date.now(), { waitUntil: 'networkidle' }); await esperarAbertura(p2); await p2.waitForTimeout(espera);
   await p2.addStyleTag({ content: '*{content-visibility:visible!important}' }); await p2.waitForTimeout(300);
   // loading="lazy" só carrega perto da tela: força o carregamento antes da captura da página inteira (teste cego, rodada 3b)
   await p2.evaluate(async () => { for (const i of document.images) if (i.loading === 'lazy') i.loading = 'eager'; await Promise.all([...document.images].map(i => i.complete ? 0 : new Promise(r => { i.onload = i.onerror = r; setTimeout(r, 3000); }))); }); // content-visibility:auto não pinta o que está fora da tela: força só durante a captura
@@ -164,6 +227,7 @@ for (const [nome, w, h, movel] of VPS) {
   if (nome === '390' && d.alvosPequenos > 0) reg(nome, 'WARN', 'alvo-toque', `${d.alvosPequenos} de ${d.alvos} alvos de toque menores que 44px`);
   if (d.escondidoComMovimentoReduzido) reg(nome, 'FAIL', 'movimento-reduzido', `${d.escondidoComMovimentoReduzido} texto(s) invisível(is) com prefers-reduced-motion: ${d.escondidoLista.slice(0, 3).join('; ')}. Com movimento reduzido o estado final tem de aparecer (opacity 1, sem transform).`);
   if (d.comMovimento < 8) reg(nome, 'WARN', 'pouco-movimento', `só ${d.comMovimento} elementos com movimento (premiados costumam ter 8 ou mais)`);
+  if (d.efeitosCaros?.length) reg(nome, 'WARN', 'efeito-caro', `efeito que bloqueia a página (ver scroll-avancado.md, efeitos caros): ${d.efeitosCaros.join(' | ')}`);
   if (d.gradienteTexto) reg(nome, 'WARN', 'gradiente-texto', `${d.gradienteTexto} texto(s) com gradiente (clichê de "cara de IA")`);
   if (nome === '1440' && d.composicao?.length >= 3) { // teste cego: nota 8 pede composição própria por seção
     const iguais = []; for (let i = 1; i < d.composicao.length; i++) if (d.composicao[i].sig === d.composicao[i - 1].sig) iguais.push(`${d.composicao[i - 1].id} = ${d.composicao[i].id} (${d.composicao[i].sig})`);
@@ -172,13 +236,45 @@ for (const [nome, w, h, movel] of VPS) {
   if (d.navegacaoNoMeio === false) reg(nome, 'FAIL', 'sem-navegacao', 'no meio da página não há menu nem ação principal à vista (nada fixo com link ou botão). Mantenha uma barra compacta fixa no desktop e a ação fixa no pé do celular, sem cobrir botões ou texto (elementos.md §8). Menu que só reaparece ao rolar para cima não conta: o juiz fotografa descendo.');
   if (nome === '390' && d.linksMenuTotal >= 2 && d.linksMenuVisiveis < 2 && !d.botaoMenu) reg(nome, 'FAIL', 'sem-menu-celular', `o cabeçalho tem ${d.linksMenuTotal} links de seção, mas no celular nenhum aparece e não há botão de menu. Ponha um botão "Menu" de 44 px que abre as seções (o starter já tem).`);
   if (d.emoji) reg(nome, 'WARN', 'emoji', `${d.emoji} emoji(s) na página`);
+  if (d.roteiro?.abertura && !d.abertura.ok) reg(nome, 'FAIL', 'abertura-travada', 'a abertura não terminou em 20 s (falta data-estado-abertura="pronta" no <html>; use o módulo 10-abertura)');
+  else if (d.abertura?.ms > 9000) reg(nome, 'WARN', 'abertura-longa', `carga + transição levaram ${(d.abertura.ms / 1000).toFixed(1)} s: teto da barra 2,5 s, vídeo de 2 a 5 s`);
   if (nome === '1440') {
+    // roteiro obrigatório (references/abertura.md)
+    if (!args['sem-roteiro']) {
+      if (!d.roteiro.abertura) reg(nome, 'FAIL', 'sem-abertura', 'sem abertura: todo site da skill começa com barra de carga real e transição surreal (módulo 10-abertura, references/abertura.md). Pedido explícito sem abertura: --sem-roteiro e registro em design/DECISOES.md.');
+      else { if (!d.roteiro.barra) reg(nome, 'FAIL', 'sem-barra', 'a abertura não tem barra de carga (role="progressbar" com aria-valuenow)'); if (!d.roteiro.transicao) reg(nome, 'WARN', 'sem-transicao', 'a abertura não tem vídeo nem imagem de transição: o ato 2 é a cena surreal'); }
+      if (!d.roteiro.scroll) reg(nome, 'FAIL', 'sem-scroll-imersivo', 'nenhuma cena guiada pela rolagem (data-scroll-cena, ScrollTrigger com scrub/pin ou animation-timeline). Fade-up em blocos não conta (references/abertura.md, ato 4).');
+      if (d.roteiro.alturaTelas < 3) reg(nome, 'WARN', 'pagina-curta', `a página tem ${d.roteiro.alturaTelas} telas de altura: pouco espaço para o scroll contar a história`);
+    }
+    // cara de IA: cada sinal é WARN; 3 ou mais juntos = FAIL (o site lê como gerado)
+    const ia = d.caraDeIA || []; ia.forEach(x => reg(nome, 'WARN', 'cara-de-ia', `${x.id}: ${x.msg}`));
+    if (ia.length >= 3) reg(nome, 'FAIL', 'cara-de-ia-acumulada', `${ia.length} sinais de "cara de IA" juntos (${ia.map(x => x.id).join(', ')}): troque fonte, cor ou composição (references/anti-cliches.md)`);
+    // identidade única: compara com os sites já entregues (registro/identidades.json)
+    identidadeAtual = d.identidade;
     if (d.imgs < 4 && d.videos === 0) reg(nome, 'WARN', 'poucas-imagens', `só ${d.imgs} imagem(ns): sites premiados sustentam a identidade com imagem real`);
     if (!d.lang) reg(nome, 'FAIL', 'lang', 'falta <html lang>'); if (!d.titulo) reg(nome, 'FAIL', 'title', 'falta <title>'); if (!d.desc) reg(nome, 'WARN', 'description', 'falta meta description');
     if (!d.viewportMeta) reg(nome, 'FAIL', 'viewport', 'falta meta viewport'); if (!d.temMain) reg(nome, 'WARN', 'main', 'falta <main>'); if (!d.focoVisivel) reg(nome, 'WARN', 'foco', 'nenhuma regra :focus-visible encontrada');
   }
 }
 await navegador.close();
+
+// ---- identidade única: registro de sites entregues ----
+const REGISTRO = path.join(path.dirname(fileURLToPath(import.meta.url)), '..', 'registro', 'identidades.json');
+{
+  let lista = []; try { lista = JSON.parse(fs.readFileSync(REGISTRO, 'utf8')); } catch { /* registro vazio */ }
+  const id = identidadeAtual, rgb = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16)), matiz = h => { const [r, g, b] = rgb(h).map(v => v / 255), mx = Math.max(r, g, b), mn = Math.min(r, g, b), d = mx - mn; if (!d) return null; let x = mx === r ? ((g - b) / d) % 6 : mx === g ? (b - r) / d + 2 : (r - g) / d + 4; return (x * 60 + 360) % 360; };
+  const luz = h => { const [r, g, b] = rgb(h); return (0.2126 * r + 0.7152 * g + 0.0722 * b) / 255; };
+  const nomeProj = String(args.projeto || args.registrar || '').toLowerCase();
+  if (id) for (const o of lista.filter(o => o.nome.toLowerCase() !== nomeProj)) {
+    const mesmasFontes = id.fontes.length && id.fontes.map(f => f.toLowerCase()).sort().join('|') === o.fontes.map(f => f.toLowerCase()).sort().join('|');
+    const ma = id.acento && o.acento ? [matiz(id.acento), matiz(o.acento)] : [null, null];
+    const mesmaPaleta = Math.abs(luz(id.fundo) - luz(o.fundo)) < 0.08 && ma[0] !== null && ma[1] !== null && Math.min(Math.abs(ma[0] - ma[1]), 360 - Math.abs(ma[0] - ma[1])) < 18;
+    if (mesmasFontes && mesmaPaleta) reg('1440', 'FAIL', 'identidade-repetida', `fontes (${id.fontes.join(' + ')}) e paleta (fundo ${id.fundo}, acento ${id.acento}) iguais às do site "${o.nome}": cada site tem identidade própria (references/identidade.md)`);
+    else if (mesmasFontes) reg('1440', 'WARN', 'identidade-repetida', `mesmo par de fontes do site "${o.nome}" (${id.fontes.join(' + ')})`);
+    else if (mesmaPaleta) reg('1440', 'WARN', 'identidade-repetida', `paleta parecida com a do site "${o.nome}" (fundo ${o.fundo}, acento ${o.acento})`);
+  }
+  if (args.registrar && id) { lista = lista.filter(o => o.nome.toLowerCase() !== nomeProj); lista.push({ nome: String(args.registrar), url, data: new Date().toISOString().slice(0, 10), ...id }); fs.mkdirSync(path.dirname(REGISTRO), { recursive: true }); fs.writeFileSync(REGISTRO, JSON.stringify(lista, null, 2)); console.log(`identidade de "${args.registrar}" gravada em ${REGISTRO}`); }
+}
 
 // ---- Lighthouse (opcional) ----
 const lh = {};
@@ -189,8 +285,9 @@ if (args.lighthouse) {
     try {
       execFileSync(npx, ['--yes', 'lighthouse@latest', url, `--chrome-path=${chrome}`, '--chrome-flags=--headless=new --no-sandbox', ...(modo === 'desktop' ? ['--preset=desktop'] : []), '--only-categories=performance,accessibility,best-practices,seo', '--output=json', `--output-path=${arq}`, '--quiet'], { stdio: 'ignore', shell: process.platform === 'win32', timeout: 600000 });
       const j = JSON.parse(fs.readFileSync(arq, 'utf8')); const c = j.categories, a = j.audits;
-      lh[modo] = { desempenho: Math.round(c.performance.score * 100), acessibilidade: Math.round(c.accessibility.score * 100), boasPraticas: Math.round(c['best-practices'].score * 100), seo: Math.round(c.seo.score * 100), lcp: a['largest-contentful-paint'].displayValue, tbt: a['total-blocking-time'].displayValue, cls: a['cumulative-layout-shift'].displayValue };
-      const meta = modo === 'desktop' ? 90 : 75; if (lh[modo].desempenho < meta) reg(modo, 'WARN', 'lighthouse-desempenho', `desempenho ${lh[modo].desempenho} (meta ${meta})`);
+      lh[modo] = { desempenho: Math.round(c.performance.score * 100), acessibilidade: Math.round(c.accessibility.score * 100), boasPraticas: Math.round(c['best-practices'].score * 100), seo: Math.round(c.seo.score * 100), lcp: a['largest-contentful-paint'].displayValue, tbt: a['total-blocking-time'].displayValue, cls: a['cumulative-layout-shift'].displayValue, cpu: Math.round(j.environment?.benchmarkIndex || 0) };
+      // CPU lenta (índice < 1000, a própria Lighthouse avisa) derruba a nota sem culpa do site: TBT de 460 a 2170 ms na mesma página (BRASA, índice 525–751)
+      const meta = modo === 'desktop' ? 90 : 75, lenta = lh[modo].cpu && lh[modo].cpu < 1000; if (lh[modo].desempenho < meta) reg(modo, 'WARN', 'lighthouse-desempenho', `desempenho ${lh[modo].desempenho} (meta ${meta})` + (lenta ? `; CPU desta máquina lenta (índice ${lh[modo].cpu} < 1000): nota subestimada, confirme no PageSpeed Insights depois de publicar ou rode com --throttling.cpuSlowdownMultiplier=1` : ''));
       if (lh[modo].acessibilidade < 95) reg(modo, 'FAIL', 'lighthouse-acessibilidade', `acessibilidade ${lh[modo].acessibilidade} (meta 95)`);
     } catch (e) { reg(modo, 'WARN', 'lighthouse', 'não foi possível rodar o Lighthouse: ' + String(e.message).slice(0, 80)); }
   }
@@ -203,7 +300,7 @@ const linhas = [`# Verificação — ${url}`, '', `Resultado: **${fails.length ?
 const d14 = dados['1440']; linhas.push(`Medidas (1440): ${d14.secoes} seções, ${d14.palavras} palavras, ${d14.imgs} imagens, ${d14.videos} vídeos, ${d14.comMovimento} elementos com movimento, fontes: ${d14.familias.join(', ')}.`, '');
 if (fails.length) { linhas.push('## FAIL (corrigir antes de entregar)'); agrupa(fails).forEach(i => linhas.push(`- **${i.id}** [${i.vps.join(', ')}] ${i.msg}`)); linhas.push(''); }
 if (warns.length) { linhas.push('## WARN (verificar e justificar)'); agrupa(warns).forEach(i => linhas.push(`- **${i.id}** [${i.vps.join(', ')}] ${i.msg}`)); linhas.push(''); }
-if (Object.keys(lh).length) { linhas.push('## Lighthouse', '', '| | Desempenho | Acessibilidade | Boas práticas | SEO | LCP | TBT | CLS |', '|---|---|---|---|---|---|---|---|'); for (const [m, v] of Object.entries(lh)) linhas.push(`| ${m} | ${v.desempenho} | ${v.acessibilidade} | ${v.boasPraticas} | ${v.seo} | ${v.lcp} | ${v.tbt} | ${v.cls} |`); linhas.push(''); }
+if (Object.keys(lh).length) { linhas.push('## Lighthouse', '', '| | Desempenho | Acessibilidade | Boas práticas | SEO | LCP | TBT | CLS | Índice de CPU |', '|---|---|---|---|---|---|---|---|---|'); for (const [m, v] of Object.entries(lh)) linhas.push(`| ${m} | ${v.desempenho} | ${v.acessibilidade} | ${v.boasPraticas} | ${v.seo} | ${v.lcp} | ${v.tbt} | ${v.cls} | ${v.cpu || '?'}${v.cpu && v.cpu < 1000 ? ' (lenta)' : ''} |`); linhas.push(''); }
 linhas.push('## Não verificado por este script', '- Hierarquia, composição, identidade e originalidade: **olhe as capturas** e aplique a rubrica (`references/rubrica.md`).', '- Celular real, redes lentas, outros navegadores, leitor de tela, navegação por teclado completa.');
 fs.writeFileSync(path.join(saida, 'relatorio.md'), linhas.join('\n')); fs.writeFileSync(path.join(saida, 'relatorio.json'), JSON.stringify({ url, fails, warns, lighthouse: lh, medidas: dados }, null, 2));
 console.log(linhas.join('\n'));

@@ -1,0 +1,10 @@
+# Lido pelo ripgrep (Grep do agente): pula arquivos gerados e mídia dos sites de exemplo.
+# Uma busca na skill não deve despejar JS minificado de 0,5–1 MB no contexto. O código-fonte (src/) continua pesquisável.
+galeria/**/public/*.js
+teste-cego/**/public/**/*.js
+teste-cego/**/public/*.js
+teste-cego/**/dist/
+teste-cego/**/ferramentas/render.js
+*.min.js
+*.mp4
+*.webm

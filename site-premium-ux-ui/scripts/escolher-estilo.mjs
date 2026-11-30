@@ -61,7 +61,7 @@ const resp = {
   principal: { id: principal[0], nome: ESTILOS[principal[0]].nome, pontos: principal[1].total, motivos: principal[1].motivos, arquivo: `~/.claude/skills/site-premium-ux-ui/references/base-estilos/${principal[0]}.md` },
   secundario: secundario ? { id: secundario[0], nome: ESTILOS[secundario[0]].nome, pontos: secundario[1].total, motivos: secundario[1].motivos, arquivo: `~/.claude/skills/site-premium-ux-ui/references/base-estilos/${secundario[0]}.md` } : null,
   ranking: ranking.slice(0, 5).map(([id, p]) => ({ id, pontos: p.total })),
-  aviso: principal[1].total <= 0 ? 'Nenhum sinal forte: o briefing não casou com nenhum estilo. Peça mais adjetivos ou apresente 2 opções.' : (['dark-mode', 'cyberpunk'].includes(principal[0]) ? 'Dark Mode e Cyberpunk não têm imagens de referência na skill de estilos: tratar como proposta e validar com protótipo.' : null),
+  aviso: principal[1].total <= 0 ? 'Nenhum sinal forte: o briefing não casou com nenhum estilo. Peça mais adjetivos ou apresente 2 opções.' : null,
 };
 if (args.json) { console.log(JSON.stringify(resp, null, 2)); process.exit(0); }
 console.log(`Tema: ${resp.tema || '(não reconhecido)'}`);

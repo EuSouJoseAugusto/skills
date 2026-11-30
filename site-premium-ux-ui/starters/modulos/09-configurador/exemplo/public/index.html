@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Módulo 9 · Configurador</title>
+<meta name="description" content="Exemplo mínimo do módulo configurador: opções que trocam a imagem pré-gerada com fade, somam o preço e escrevem o resumo.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='12' fill='%23ff6a1a'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="app.css">
+<style>/* só do exemplo: barra fixa (navegação à vista no meio da página) e título maior no celular */
+.barra { position: fixed; top: .8rem; right: .8rem; z-index: 10; } .barra a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 1.1rem; border-radius: 999px; background: #14201a; color: #f4f1ea; text-decoration: none; font-weight: 600; }
+.intro h1 { font-size: clamp(3rem, 9vw, 6rem); }</style>
+<script type="module" src="app.js"></script>
+</head>
+<body>
+<a class="pular" href="#conteudo">Pular para o conteúdo</a>
+<header class="barra"><nav aria-label="Atalhos"><a href="#conteudo">Topo</a></nav></header>
+<main id="conteudo">
+  <section class="intro">
+    <h1>Escolha e veja na hora</h1>
+    <p>Cada opção troca a foto (gerada antes, uma por opção), soma o preço e atualiza o resumo. Serve para provador de roupa, cor de produto ou montagem de pedido.</p>
+  </section>
+
+  <section class="config" aria-label="Monte o seu smash" data-config>
+    <div class="config-palco">
+      <img class="config-img ativa" src="img/classico.webp" width="1024" height="1024" alt="Smash clássico com uma carne, cheddar, alface e tomate">
+    </div>
+    <form>
+      <h2>Monte o seu</h2>
+      <fieldset data-grupo="burger" data-muda-imagem>
+        <legend>Burger</legend>
+        <label><input type="radio" name="burger" value="classico" data-preco="26" data-imagem="img/classico.webp" data-alt="Smash clássico com uma carne, cheddar, alface e tomate" checked><span>Clássico <small>R$ 26</small></span></label>
+        <label><input type="radio" name="burger" value="duplo" data-preco="34" data-imagem="img/duplo.webp" data-alt="Duplo smash com duas carnes e cheddar"><span>Duplo <small>R$ 34</small></span></label>
+        <label><input type="radio" name="burger" value="bacon" data-preco="38" data-imagem="img/bacon.webp" data-alt="Bacon smash com bacon crocante e cebola roxa"><span>Bacon <small>R$ 38</small></span></label>
+      </fieldset>
+      <fieldset data-grupo="acompanhamento">
+        <legend>Acompanhamento</legend>
+        <label><input type="radio" name="acomp" value="nenhum" data-preco="0" checked><span>Sem</span></label>
+        <label><input type="radio" name="acomp" value="batata" data-preco="14"><span>Batata <small>+ R$ 14</small></span></label>
+        <label><input type="radio" name="acomp" value="cheddar" data-preco="22"><span>Cheddar &amp; bacon <small>+ R$ 22</small></span></label>
+      </fieldset>
+      <fieldset data-grupo="bebida">
+        <legend>Bebida</legend>
+        <label><input type="radio" name="bebida" value="nenhuma" data-preco="0" checked><span>Sem</span></label>
+        <label><input type="radio" name="bebida" value="shake" data-preco="18"><span>Milkshake <small>+ R$ 18</small></span></label>
+      </fieldset>
+      <div class="config-total"><span class="config-resumo" aria-live="polite"></span><output class="config-preco" aria-live="polite">R$ 26</output></div>
+      <a class="config-acao" href="#fim">Pedir este</a>
+    </form>
+  </section>
+
+  <section class="fecho" id="fim">
+    <h2>Uma imagem por opção</h2>
+    <p>Gere as variações com a mesma câmera, luz e fundo (quadros-chave em video-ia-scroll.md); só assim a troca parece a mesma peça mudando.</p>
+  </section>
+</main>
+</body>
+</html>

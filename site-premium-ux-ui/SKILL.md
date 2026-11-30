@@ -1,11 +1,13 @@
 ---
 name: site-premium-ux-ui
-description: Skill única para criar sites, landing pages, portfólios e lojas do zero com design, identidade visual, UX/UI, componentes e movimento de nível Awwwards e One Page Love. Pergunta, em ordem fixa e com opções (e campo para digitar), qual site de referência o usuário prefere (3 sugestões do acervo de sites premiados + 1 recomendada, com links clicáveis), a stack (HTML+CSS+JS+GSAP ou Next.js+GSAP), o estilo (entre 10, com opção de deixar a escolha para a skill) e a paleta (a recomendada ou a que o usuário escrever); o objetivo é uma experiência visual surreal, ultrarrealista e leve; o elemento 3D segue um pipeline com aprovação do usuário em cada etapa (referências do usuário, imagens molde, molde no Blender opcional, elemento só em Three.js com menos de 200 KB). Sempre usa componentes das plataformas reactbits.dev, transitions.dev e naocodei.com (com pinstack e tasteskill.dev de referência), inclui todo o conteúdo de design-completo e estilos-paletas-design, monta brief em JSON com tokens CSS, tem receitas de código e portão de qualidade. Use SEMPRE que o pedido envolver site nível Awwwards, premiado, One Page Love, design incrível ou profissional, identidade visual, escolha de paleta ou estilo, hero, scroll, animação ou 3D, mesmo sem citar esses nomes.
+description: Cria ou reajusta sites, landing pages, portfólios e lojas imersivos nível Awwwards (referência, estilo, paleta e scroll escolhidos pelo usuário; vídeo de IA ligado à rolagem, 3D opcional, portão de qualidade medido). Use em todo pedido de site, hero, scroll, animação, identidade visual ou 3D, mesmo sem citar Awwwards.
 ---
 
 # Site nível Awwwards / One Page Love
 
-**O objetivo não é um site comum: é uma experiência visual surreal, ultrarrealista e leve.** Um elemento 3D ultrarrealista conduz a página, e cada seção existe para revelá-lo.
+**O objetivo não é um site comum: é uma experiência visual surreal, ultrarrealista e leve.** Um elemento-herói conduz a página (produto, cena, lugar), e cada seção existe para revelá-lo. **O caminho padrão é vídeo de IA ligado à rolagem** ([video-ia-scroll.md](references/video-ia-scroll.md)): em 13 sites imersivos analisados em 2026-11, 12 usam vídeo ou imagem de IA e 8 ligam o vídeo à rolagem; só 1 usa 3D em tempo real. 3D em tempo real só quando o usuário pedir ou quando a interação exigir (girar, arrastar, física).
+
+**Roteiro obrigatório de todo site, feito ou reajustado** ([abertura.md](references/abertura.md)): **carga real** (barra com a forma da marca, ≤ 2,5 s) → **transição surreal e ultrarrealista** (vídeo de IA de 2–5 s que termina no quadro do hero) → **scroll imersivo** (a rolagem conduz cenas) → fecho na ação principal. O verificador reprova o site sem abertura ou sem cena guiada pela rolagem.
 
 Fluxo em seis passos, na ordem. Cada passo aponta para o arquivo de detalhe: abra-o só quando chegar nele.
 
@@ -17,7 +19,7 @@ Fluxo em seis passos, na ordem. Cada passo aponta para o arquivo de detalhe: abr
 Antes do primeiro projeto numa máquina, rode `node <skill>/scripts/preparar.mjs` (só confere). Se faltar algo, **pergunte ao usuário quais itens instalar** e instale só os escolhidos. Nunca instale sem a resposta dele. Regras em [references/preparacao.md](references/preparacao.md).
 
 ## Economia (sem custo extra, poucos tokens)
-- **Nada pago por padrão:** imagens molde feitas por você em SVG ([starters/molde/molde.html](starters/molde/molde.html)), render de foto no Blender (gratuito), elemento em Three.js. Gerador de imagem ou serviço pago só se o usuário pedir e autorizar.
+- **Nada pago sem autorização:** imagens geradas sem custo (ex.: Nano Banana no Flow, 0 crédito) podem ser usadas; vídeo e qualquer serviço que gaste créditos só com o custo informado e o "sim" do usuário a cada geração.
 - **Leia só o necessário:** o arquivo do passo atual; no 3D, [pipeline-3d.md](references/pipeline-3d.md). Dos arquivos longos (`3d-leve.md`, `elementos.md`, `juiz.md`), leia só a seção que precisa (procure o título com Grep e leia com `offset`/`limit`).
 - **Scripts em vez de tentativa e erro:** Blender por `scripts/blender/rodar.mjs` (saída resumida), não por MCP; medidas tiradas do SVG do molde; `verificar-3d.mjs` e `estado-3d.mjs` respondem em poucas linhas.
 - **Imagens pequenas e poucas:** veja a folha de `comparar-vistas.mjs` (uma imagem por rodada) em vez de cada vista; capturas a 1024 px no máximo; não reabra imagem que não mudou.
@@ -33,23 +35,33 @@ Antes do primeiro projeto numa máquina, rode `node <skill>/scripts/preparar.mjs
 2. **Evidência antes de gosto.** As opções vêm do acervo, da pesquisa ao vivo e de dados medidos.
 3. **A referência Awwwards é o molde de estrutura e experiência**: ordem e proporção das seções, grid, hierarquia, ritmo, tipo de scroll e motion (medidos com a skill `reanimate`). Nunca o protegido: texto, imagem, vídeo, logo, marca, fonte paga e código.
 4. **Uma ideia, um gesto.** Um conceito claro e um efeito de assinatura; menos efeitos, melhor acabamento.
-5. **3D ultrarrealista, feito só com Three.js, com menos de 200 KB por elemento.** Referências do usuário → imagens molde → molde no Blender (**opcional**: recomende conforme a complexidade e o usuário escolhe) → elemento em código Three.js, com aprovação do usuário em cada etapa ([pipeline-3d.md](references/pipeline-3d.md)). Máximo realismo em todas as etapas. Depois do 3D, sempre se sugere um scroll avançado.
-6. **Medir para declarar.** "Nível Awwwards" não se declara: o juiz libera.
+5. **Cena é vídeo, não 3D.** Fundos, cenários e o herói visual são **vídeo ultrarrealista**, em **2 versões** (desktop 16:9 e celular 9:16), com áreas livres para os textos. Dois usos: **fundo em loop** ([video-fundo.md](references/video-fundo.md)) e **vídeo ligado à rolagem** — objeto que se separa ou se transforma, viagem de câmera por cenas encadeadas ([video-ia-scroll.md](references/video-ia-scroll.md)). Quem gera: o agente (Flow MCP, com custo confirmado), o usuário em outra plataforma com os prompts da `prompt-creator`, ou o Blender. **Sem botão de entrada.**
+6. **3D em tempo real é opcional.** Só quando o usuário escolher ou a interação exigir; então: Three.js, menos de 200 KB, só no elemento-herói, com o pipeline e as aprovações de [pipeline-3d.md](references/pipeline-3d.md). Não ofereça o 3D como recomendado quando um vídeo resolve.
+7. **Medir para declarar.** Verificador com 0 FAIL e capturas olhadas. O juiz independente é opcional (§5).
+8. **Nunca a cara de IA.** Os looks que as IAs repetem (startup roxa, creme com serifa e rotulinhos, luxo preto e dourado, terminal verde, vidro em tudo, botão neon) e os sinais soltos (Inter, 3 cards iguais, selo acima do título...) estão em [anti-cliches.md](references/anti-cliches.md). Confira **ao propor**; o verificador confere **ao entregar** (3 sinais juntos reprovam).
+9. **Identidade única por site.** Cada site tem a ficha `design/IDENTIDADE.md` e não repete par de fontes nem paleta de um site já entregue: o verificador compara com `registro/identidades.json` ([identidade.md](references/identidade.md)).
+10. **Um plano só.** Todos os vídeos são homogêneos, lineares e encaixados, com transições ultrarrealistas; o arquivo encolhe **sem mexer na qualidade** ([video-ia-scroll.md](references/video-ia-scroll.md) §6 e §6b).
+11. **Sempre revise criteriosamente o site ao terminar** ([revisao-final.md](references/revisao-final.md)), antes de dizer que está pronto.
 
 ## 1. Briefing → [references/perguntas.md](references/perguntas.md)
-Na primeira resposta, diga o agente e o modelo em uso (se souber) e o modelo e esforço que cada etapa pede ([modelos.md](references/modelos.md)): Opus na direção criativa, no 3D e no juiz; Sonnet no resto. Só o usuário troca o modelo da sessão; subagentes você cria com o modelo certo.
+Modelo: não anuncie a cada etapa. Só avise quando uma etapa pedir modelo diferente do atual ([modelos.md](references/modelos.md)); subagentes você cria com o modelo certo.
 Diga o modo de trabalho: **A · do zero**, **B · refazer** ou **C · reajustar**. Em B e C, capture e diagnostique antes de propor ([01-diagnostico.md](references/base-design-completo/01-diagnostico.md); níveis em [_SKILL-original.md](references/base-design-completo/_SKILL-original.md) §2).
 Pergunte em três blocos com `AskUserQuestion` (sempre com "Outro"): **1** entender o sistema, as provas e a stack; **2** sites de referência (A, B, C + E recomendada, com links); **3** estilo, paleta, 3D e scroll, sempre com a opção recomendada primeiro. Entre o bloco 1 e o 2:
 ```bash
 node <skill>/scripts/opcoes.mjs --tema "<assunto>" --adjetivos "a,b,c" --recursos "3d,scroll,tipografia" --evitar "<o que o cliente não quer parecer, ex.: roxo,neon,banco>" [--tipo vitrine|portfólio|saas|institucional|editorial|evento]
 ```
-Abra as capturas antes de mostrar os sites (ranking e encaixe de layout em [pesquisa.md](references/pesquisa.md)). Feche com `montar-brief.mjs` (`design/brief.json` + `tokens.css`) e valide o brief com o usuário.
+Abra as capturas antes de mostrar os sites (ranking e encaixe de layout em [pesquisa.md](references/pesquisa.md)).
+**Bloco 3 é visual:** a caixa de perguntas só mostra texto. Antes de perguntar estilo e paleta, gere a página de escolhas e abra-a no navegador: os 3 estilos sugeridos com as fotos da base e a paleta de origem, e as paletas em quadradinhos com hex e prévia.
+```bash
+node <skill>/scripts/escolhas.mjs --marca "<Marca>" --estilos "<recomendado>,<b>,<c>" --motivos "m1|m2|m3" --tema "<assunto>" --tom ambos --saida ./design/escolhas --servir 3170
+```
+Os estilos vêm do `escolher-estilo.mjs`; o usuário escolhe olhando a página ("Estilo A, B ou C? Paleta 1, 2…?"). Feche com `montar-brief.mjs` (`design/brief.json` + `tokens.css`) e valide o brief com o usuário.
 
 ## 2. Direção criativa → [references/direcao-criativa.md](references/direcao-criativa.md)
-Antes de qualquer código, escreva `design/DIRECAO.md`: ideia central em uma frase, gesto-assinatura por seção (visível numa tela parada), uma regra que o site nunca quebra e o que ele **não** faz. Ofereça duas ideias, recomende uma e aprove com o usuário. Depois, a identidade visual (mesmo arquivo). **Seção sem gesto não está pronta.** Obrigatórios também: um **momento-assinatura** visível numa captura parada e **composições diferentes entre seções vizinhas** (§2b e §2c).
+Antes de qualquer código, escreva `design/DIRECAO.md`: ideia central em uma frase, gesto-assinatura por seção (visível numa tela parada), uma regra que o site nunca quebra e o que ele **não** faz. Ofereça duas ideias, recomende uma e aprove com o usuário. Depois, a identidade: preencha `design/IDENTIDADE.md` ([identidade.md](references/identidade.md)), com a cena de abertura surreal ([abertura.md](references/abertura.md)) e os looks proibidos ([anti-cliches.md](references/anti-cliches.md) §1). **Seção sem gesto não está pronta.** Obrigatórios também: um **momento-assinatura** visível numa captura parada e **composições diferentes entre seções vizinhas** (§2b e §2c).
 
 ## 3. Estudo de referências → [references/pesquisa.md](references/pesquisa.md)
-Recapture as 3 a 6 referências escolhidas (depois do preloader, em 1440 e 390 px) e escolha uma por seção, com o que adaptar e o que não copiar (`brief.json > secoes[].referencia`). Em réplica, siga [replica/PROTOCOLO.md](replica/PROTOCOLO.md).
+Recapture **só 1 ou 2** referências escolhidas (depois do preloader, em 1440 e 390 px) e olhe-as numa **folha única** (`recapturar.mjs ... --folha`), não imagem por imagem; escolha uma por seção, com o que adaptar e o que não copiar (`brief.json > secoes[].referencia`). Em réplica, siga [replica/PROTOCOLO.md](replica/PROTOCOLO.md).
 
 ## 4. Construção com starters → [references/construcao.md](references/construcao.md)
 Se houver 3D, faça antes o pipeline de [pipeline-3d.md](references/pipeline-3d.md) e os portões de [aprovacoes.md](references/aprovacoes.md); `node <skill>/scripts/estado-3d.mjs --objeto <obj> exigir --etapa site` precisa passar. Depois:
@@ -57,13 +69,17 @@ Se houver 3D, faça antes o pipeline de [pipeline-3d.md](references/pipeline-3d.
 node <skill>/scripts/criar-projeto.mjs --stack html|next --nome "<Marca>" --tema "<assunto>" --saida ./meu-site --cores "fundo=#..,superficie=#..,texto=#..,acento=#.." --entrada <direção> --instalar
 ```
 Use os módulos de [starters/modulos/](starters/modulos/README.md) para os gestos que eles cobrem e as receitas de [elementos.md](references/elementos.md) para o resto.
+**Vídeo** ([video-ia-scroll.md](references/video-ia-scroll.md) e [video-fundo.md](references/video-fundo.md)): antes de construir o hero, pergunte quem faz os vídeos (A: o agente no Flow MCP, com custo confirmado; B: o usuário em outra plataforma com os prompts da `prompt-creator`; C: Blender), marque as áreas livres de cada formato, revise quadro a quadro, codifique para scrub e monte a abertura automática (sem botão de entrada).
+**Abertura** com o módulo `10-abertura` (carga real + vídeo de transição); crie o ScrollTrigger depois do evento `abertura:fim`.
+Módulos de interação: tour com pontos clicáveis (`08-tour-pontos`) e configurador/provador com imagens pré-geradas (`09-configurador`).
 
 ## 5. Portões (nesta ordem)
-1. **Verificador:** `node <skill>/scripts/verificar-site.mjs <url> --saida ./verificacao --lighthouse` com **0 FAIL** (e `verificar-3d.mjs` com 0 FAIL para cada elemento 3D); depois olhe as capturas e passe a rubrica ([rubrica.md](references/rubrica.md)).
+1. **Verificador:** `node <skill>/scripts/verificar-site.mjs <url> --saida ./verificacao --projeto "<Marca>"` com **0 FAIL** (e `verificar-3d.mjs` para cada elemento 3D); depois olhe as capturas e passe a rubrica ([rubrica.md](references/rubrica.md)). Ele espera a abertura terminar antes de medir, reprova sem roteiro (`sem-abertura`, `sem-scroll-imersivo`), mede a cara de IA e compara a identidade com o registro. Também avisa efeitos caros (blend/filtro sobre vídeo ou área grande). Rode `--lighthouse` **uma vez, na entrega**: o relatório traz o índice de CPU da máquina, e nota baixa com CPU lenta não é FAIL do site.
+1b. **Revisão criteriosa (obrigatória ao terminar e depois de cada correção):** [revisao-final.md](references/revisao-final.md). Verificador aprovado **não** encerra o trabalho: ele não vê emenda de vídeo, perda de qualidade, ritmo, objeto que muda de desenho nem texto ilegível sobre a cena.
 2. **Fidelidade** (só em réplica): `replica/ferramentas/fidelidade.py`, toda tela ≥ 75 ([replica/PROTOCOLO.md](replica/PROTOCOLO.md) §5.5).
-3. **Juiz:** `node <skill>/scripts/juiz.mjs <url> --saida ./juiz --direcao design/DIRECAO.md` e um subagente limpo com `juiz/PEDIDO-AO-JUIZ.md` ([juiz.md](references/juiz.md)). Libera com **média ≥ 7,5 e nenhum critério < 6**. Corrija na ordem devolvida e chame um juiz novo a cada rodada.
+3. **Juiz (opcional, uma rodada):** ofereça no fim; só rode se o usuário quiser. `node <skill>/scripts/juiz.mjs <url> --saida ./juiz --direcao design/DIRECAO.md` e **um** subagente limpo com `juiz/PEDIDO-AO-JUIZ.md` ([juiz.md](references/juiz.md)). Meta: média ≥ 7,5 e nenhum critério < 6. Corrija na ordem devolvida; nova rodada só se o usuário pedir.
 
 ## 6. Entrega e imagens → [references/entrega.md](references/entrega.md)
-Relatório com o que foi medido e o que **não** foi testado. Imagens e vídeos essenciais não se geram: vão para `IMAGENS.md` com prompt, e o site fica com placeholder sem texto à vista.
+Relatório com o que foi medido e o que **não** foi testado. Grave a identidade no registro: `verificar-site.mjs <url> --registrar "<Marca>"`. Imagens essenciais: gere quando houver gerador sem custo ou autorizado (registre prompt e origem em `IMAGENS.md`); sem gerador, o prompt vai para `IMAGENS.md` e o site fica com placeholder sem texto à vista. Vídeos seguem [video-ia-scroll.md](references/video-ia-scroll.md) e [video-fundo.md](references/video-fundo.md) (prompts em `design/VIDEOS.md`).
 
 Índice de arquivos, scripts e limites conhecidos: [references/mapa-da-skill.md](references/mapa-da-skill.md).

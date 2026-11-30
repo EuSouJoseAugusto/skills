@@ -5,7 +5,7 @@
 //   3) PALETA: a do estilo + 3 geradas para o tema ESCURO + 3 para o CLARO (contraste conferido).
 //   4) ELEMENTO 3D leve sugerido para o tema (sempre sugerir).
 // Uso:
-//   node opcoes.mjs --tema "joalheria" --adjetivos "elegante,raro" --recursos "3d,tipografia" [--evitar "neon"] [--libs gsap] [--desde 2022]
+//   node opcoes.mjs --tema "joalheria" --adjetivos "elegante,raro" --recursos "3d,tipografia" [--evitar "neon"] [--libs gsap] [--desde 2022] (padrão 2018: site antigo não é referência atual)
 //        [--excluir "slug1,slug2"]        (não repete sites já mostrados: use ao pedir "mostre outros")
 //        [--sugestao "texto livre ou URL"] (opção D: reprocura com a sugestão do usuário)
 //        [--json]
@@ -32,7 +32,7 @@ tema = tema || temas.find(t => t.id === 'corporativo');
 
 // ---------- 1) sites ----------
 // usa TODOS os sites válidos da base (--todos) e o encaixe de layout (layout.mjs): o site de referência precisa ter uma estrutura que combine com o tema
-const pesquisa = (extra = []) => node('pesquisar-referencias.mjs', ['--tema', args.tema, '--recursos', args.recursos || '', '--libs', args.libs || '', '--desde', String(args.desde ?? 0), '--limite', '9999', '--todos', ...(args.tipo ? ['--tipo', String(args.tipo)] : []), ...extra]);
+const pesquisa = (extra = []) => node('pesquisar-referencias.mjs', ['--tema', args.tema, '--recursos', args.recursos || '', '--libs', args.libs || '', '--desde', String(args.desde ?? 2018), '--limite', '9999', '--todos', ...(args.tipo ? ['--tipo', String(args.tipo)] : []), ...extra]);
 const excluir = new Set(lista(args.excluir));
 // desempate: nicho mais específico do tema (1º da lista) ganha; nichos genéricos perdem
 const GENERICOS = new Set(['landing page', 'app', 'digital product', 'experimental', 'announcement', 'launching soon', 'informational']);
@@ -86,8 +86,12 @@ const estilos = rank.ranking.slice(0, 3).map((e, i) => ({ id: e.id, nome: NOMES[
 // ---------- 3) paletas geradas por tom ----------
 // matizes com pelo menos 40° entre si; faltando, completa com complementar e análogos
 const dist = (a, b) => { const d = Math.abs(a - b) % 360; return Math.min(d, 360 - d); };
+// faixas de matiz OKLCH proibidas: roxo/índigo sempre (look "startup de IA", anti-cliches.md) + as cores de --evitar
+const FAIXAS = { roxo: [270, 320], violeta: [270, 320], indigo: [265, 300], lilas: [280, 320], dourado: [70, 100], ouro: [70, 100], amarelo: [90, 110], verde: [125, 165], neon: [125, 165], azul: [230, 265], vermelho: [15, 35], laranja: [40, 65], rosa: [340, 360] };
+const proibidas = [FAIXAS.roxo, ...lista(args.evitar).map(norm).flatMap(e => Object.entries(FAIXAS).filter(([k]) => e.includes(k)).map(([, v]) => v))];
+const livre = h => !proibidas.some(([a, b]) => h >= a && h <= b);
 const hues = [];
-for (const h of [...tema.acentoHue, ...[180, 60, -60, 120].map(d => (tema.acentoHue[0] + d + 360) % 360)]) if (hues.length < 3 && hues.every(x => dist(x, h) >= 40)) hues.push(h);
+for (const h of [...tema.acentoHue, ...[180, 60, -60, 120, 30, -30, 150, -150, 90, -90].map(d => (tema.acentoHue[0] + d + 360) % 360)]) if (hues.length < 3 && livre(h) && hues.every(x => dist(x, h) >= 40)) hues.push(h);
 // personalidade calma (elegante, silencioso...) baixa o croma; enérgica (ousado, vibrante...) sobe
 const adjs = lista(args.adjetivos).map(norm);
 const calmo = adjs.filter(a => /eleg|silenc|sobri|discret|calm|minimal|rar|sereno|refin|classic/.test(a)).length;
@@ -106,17 +110,32 @@ for (const tom of ['escuro', 'claro']) {
     paletas[tom].push({ id: `${tom === 'escuro' ? 'E' : 'C'}${i + 1}`, nome: p.nome, porque: p.porque, matiz: p.hue, cores: r.cores, contraste: r.contraste, aprovada: r.contraste.every(c => c.ok) });
   });
 }
+// look de IA na paleta de origem (anti-cliches.md §1): marca e tira da recomendação
+const hsl = txt => { const hex = String(txt || '').match(/#[0-9a-f]{6}/i)?.[0]; if (!hex) return null; const [r, g, b] = [1, 3, 5].map(i => parseInt(hex.slice(i, i + 2), 16) / 255), mx = Math.max(r, g, b), mn = Math.min(r, g, b), l = (mx + mn) / 2, d = mx - mn; if (!d) return { h: 0, s: 0, l }; const s2 = d / (1 - Math.abs(2 * l - 1)); let h = mx === r ? ((g - b) / d) % 6 : mx === g ? (b - r) / d + 2 : (r - g) / d + 4; return { h: (h * 60 + 360) % 360, s: s2, l }; };
+const clicheDe = p => { if (!p) return []; const F = hsl(p.fundo), A = hsl(p.acento), o = [];
+  if (F && A && F.l < 0.15 && A.h >= 35 && A.h <= 55 && A.s > 0.3) o.push('preto + dourado (luxo de template)');
+  if (A && A.h >= 245 && A.h <= 300 && A.s > 0.3) o.push('acento roxo (startup de IA)');
+  if (F && F.l > 0.88 && F.h >= 25 && F.h <= 60 && F.s > 0.15) o.push('fundo creme (look do Claude)');
+  if (/inter|playfair|geist|roboto|space grotesk/i.test(p.fonte || '')) o.push('fonte padrão de IA: troque o par');
+  return o; };
+for (const e of estilos) e.cliche = clicheDe(e.paletaDeOrigem);
+for (const t of Object.keys(paletas)) for (const p of paletas[t]) p.cliche = clicheDe({ ...p.cores, fonte: '' });
 // recomendada: a do estilo recomendado (paleta de origem) quando existir; senão a "Assinatura" no tom padrão do tema
 const tomPadrao = tema.tom === 'claro' ? 'claro' : 'escuro';
-const paletaRecomendada = { origem: estilos[0]?.paletaDeOrigem ? `paleta de origem do estilo ${estilos[0].nome}` : 'gerada para o tema', estilo: estilos[0]?.paletaDeOrigem || null, gerada: paletas[tomPadrao][0] };
+const origemOk = estilos[0]?.paletaDeOrigem && !estilos[0].cliche.length;
+const outroTom = tomPadrao === 'claro' ? 'escuro' : 'claro';
+const geradaOk = paletas[tomPadrao].find(p => !p.cliche.length) || paletas[outroTom].find(p => !p.cliche.length) || paletas[tomPadrao][0];
+const paletaRecomendada = { origem: origemOk ? `paleta de origem do estilo ${estilos[0].nome}` : `${geradaOk.id} (gerada para o tema${estilos[0]?.cliche.length ? `; a de origem do ${estilos[0].nome} é look de IA: ${estilos[0].cliche.join(', ')}` : ''})`, estilo: origemOk ? estilos[0].paletaDeOrigem : null, gerada: geradaOk };
 
 // ---------- 4) elemento 3D leve sugerido (sempre sugerir; método em references/3d-leve.md) ----------
 const SUGESTAO_3D = { moda: 'tecido ou peça girando com dobras em shader (plano subdividido, sem modelo pesado)', luxo: 'joia ou frasco em ray tracing leve (como o diamante de ~23 KB)', arquitetura: 'maquete isométrica em linhas (geometria em código) que se monta com a rolagem', tecnologia: 'objeto abstrato do produto (cubo ou anel) com reflexo de ambiente procedural', ia: 'malha de pontos que reage ao cursor (instanciamento)', fintech: 'moeda ou cartão girando com brilho metálico (esfera + normal map procedural)', saude: 'forma orgânica suave (blob) respirando', alimentacao: 'o produto em destaque (grão, fruta, lata) girando com o mouse, textura gerada em canvas (método da lata)', educacao: 'livro ou sólido geométrico que se desdobra com a rolagem', arte: 'superfície deformada por ruído que segue o cursor', musica: 'disco ou onda 3D reagindo ao áudio', jogos: 'cena low-poly instanciada com parallax', esportes: 'bola ou objeto com trajetória na rolagem', viagem: 'globo leve com rotas em arco', imobiliario: 'maquete do imóvel em linhas, com corte ao rolar', corporativo: 'forma geométrica sóbria com um único material', sustentabilidade: 'folha ou semente em baixa poligonagem crescendo com a rolagem', infantil: 'objeto arredondado de brinquedo, material fosco, giro suave', beleza: 'frasco ou batom com reflexo de estúdio procedural', automotivo: 'silhueta do veículo em linhas + reflexos, giro de 360° por arraste', portfolio: 'objeto-assinatura do autor, só um, interativo', agencia: 'tipografia 3D extrudada leve reagindo ao cursor', ecommerce: 'o produto principal girando 360° (pôster + WebGL tardio)', eventos: 'forma do evento (ingresso, palco) com luz animada', editorial: 'objeto simbólico da pauta, discreto, sem competir com o texto' };
+const HEROI_VIDEO = { viagem: 'viagem de câmera contínua: acima das nuvens → o lugar → o interior (cenas encadeadas)', luxo: 'o produto se forma de um material líquido ou de luz e para em close', alimentacao: 'ingredientes caem e se montam no ar em câmera lenta', imobiliario: 'sobrevoo que entra pela janela e vira o interior', arquitetura: 'a construção cresce do terreno e a câmera atravessa a fachada', automotivo: 'metal líquido escorre e se solidifica no carro', moda: 'o tecido se desdobra e vira a paisagem', tecnologia: 'o produto se monta peça por peça a partir de poeira metálica', beleza: 'uma gota cai e se cristaliza no frasco', esportes: 'o atleta congela no ar e a câmera gira em volta' };
+const heroiVideo = HEROI_VIDEO[tema.id] || 'o objeto do tema numa cena impossível, ultrarrealista, terminando no quadro do hero';
 const sugestao3d = { elemento: SUGESTAO_3D[tema.id] || 'um único objeto simbólico do negócio, com geometria em código', regra: 'pipeline-3d.md: referências do usuário → imagens molde → Blender (opcional) → só Three.js, < 200 KB, com aprovação do usuário em cada etapa; pôster + WebGL tardio', prompts: 'references/prompts-3d.md', perguntar: 'Você me envia imagens de referência do elemento (vários ângulos)? Depois eu faço as imagens molde para você aprovar.' };
 
 // ---------- 4b) scroll animado avançado (sempre sugerir logo depois do 3D; ver references/scroll-avancado.md) ----------
 const SCROLL_REF = { 'pin+scrub': ['Tenztan https://www.tenztan.in/', 'The Art of Cinema https://www.theartofcinema.xyz/'], 'pilha sticky': ['Diego Liv https://www.diegoliv.works/', 'Collab Capitolium https://www.collabcapitolium.fr/', 'Rectangles FM https://rectangles.fm/'], 'clip-path': ['Zentry https://zentry.com/', 'Era Residence https://www.era-residence.com/'], 'vídeo no scroll': ['Zentry https://zentry.com/', 'Collab Capitolium https://www.collabcapitolium.fr/'] };
-const padraoScroll = (args.recursos || '').includes('3d') || /joia|produto|objeto|3d/i.test(args.tema + ' ' + (args.recursos || '')) ? 'pin+scrub' : (['portfolio', 'agencia', 'moda', 'arte', 'ecommerce'].includes(tema.id) ? 'pilha sticky' : 'clip-path');
+const padraoScroll = (args.recursos || '').includes('3d') || /joia|produto|objeto|3d/i.test(args.tema + ' ' + (args.recursos || '')) ? 'pin+scrub' : (['portfolio', 'agencia'].includes(tema.id) ? 'pilha sticky' : 'vídeo no scroll');
 const sugestaoScroll = { recomendado: padraoScroll, referencias: SCROLL_REF[padraoScroll], alternativas: Object.keys(SCROLL_REF).filter(k => k !== padraoScroll).slice(0, 2).map(k => ({ padrao: k, referencias: SCROLL_REF[k] })), regra: 'um scroll de assinatura por página; só transform/opacity/clip-path; celular sem Lenis e pins curtos; movimento reduzido mostra o estado final', guia: 'references/scroll-avancado.md', perguntar: 'Qual scroll animado? (recomendado, 2 alternativas, você escolhe por mim, ou digitar)' };
 
 const perfilLayout = perfilDe(tema.id, args.tipo);
@@ -150,16 +169,16 @@ console.log(`- **Outro:** escreva um site, estilo ou ideia e eu pesquiso de novo
 if (sugestao) { console.log(`  Entrada: "${sugestao.entrada}"`); sugestao.noAcervo.forEach(r => console.log(`  → [${r.titulo}](${r.url}) (${r.ano ?? '?'}, ${r.fonte})`)); if (sugestao.aviso) console.log('  ' + sugestao.aviso); }
 console.log('\n## 2. Estilos (com a paleta de origem de cada um)\n');
 console.log('| Estilo | Fundo | Acento | Texto | Fonte | Observação |\n|---|---|---|---|---|---|');
-for (const e of estilos) console.log(`| ${e.nome}${e.recomendado ? ' (recomendado)' : ''} | ${e.paletaDeOrigem?.fundo || '-'} | ${e.paletaDeOrigem?.acento || '-'} | ${e.paletaDeOrigem?.texto || '-'} | ${e.paletaDeOrigem?.fonte || '-'} | ${e.pontos} pts |`);
+for (const e of estilos) console.log(`| ${e.nome}${e.recomendado ? ' (recomendado)' : ''} | ${e.paletaDeOrigem?.fundo || '-'} | ${e.paletaDeOrigem?.acento || '-'} | ${e.paletaDeOrigem?.texto || '-'} | ${e.paletaDeOrigem?.fonte || '-'} | ${e.pontos} pts${e.cliche.length ? ' · ⚠ paleta de origem = look de IA (' + e.cliche.join('; ') + '): use o estilo com paleta e fontes próprias' : ''} |`);
 console.log('\nAlém destes: "você escolhe por mim" ou digitar o estilo desejado.\n');
 for (const tom of ['escuro', 'claro']) {
   console.log(`## 3. Paletas geradas para o tema — ${tom}\n`);
   console.log('| Id | Nome | Fundo | Superfície | Texto | Acento | Contraste | Quando usar |\n|---|---|---|---|---|---|---|---|');
-  for (const p of paletas[tom]) console.log(`| ${p.id} | ${p.nome} | ${sw(p.cores.fundo)} | ${sw(p.cores.superficie)} | ${sw(p.cores.texto)} | ${sw(p.cores.acento)} | ${p.aprovada ? 'AA/AAA ok' : 'REVER'} | ${p.porque} |`);
+  for (const p of paletas[tom]) console.log(`| ${p.id} | ${p.nome} | ${sw(p.cores.fundo)} | ${sw(p.cores.superficie)} | ${sw(p.cores.texto)} | ${sw(p.cores.acento)} | ${p.aprovada ? 'AA/AAA ok' : 'REVER'} | ${p.porque}${p.cliche.length ? ' · ⚠ ' + p.cliche.join('; ') : ''} |`);
   console.log('');
 }
 console.log(`Recomendada: ${paletaRecomendada.origem}. Ou escreva a sua.\n`);
-console.log(`## 4. Elemento 3D leve sugerido\n\n- ${sugestao3d.elemento}\n- Regra: ${sugestao3d.regra}\n- ${sugestao3d.perguntar}\n`);
+console.log(`## 4. Elemento-herói (vídeo de IA, caminho padrão)\n\n- ${heroiVideo}\n- Transição de abertura e roteiro: references/abertura.md\n- 3D em tempo real só se o usuário pedir ou a interação exigir (opcional): ${sugestao3d.elemento}\n`);
 console.log(`## 4b. Scroll animado avançado sugerido
 
 - Recomendado: ${sugestaoScroll.recomendado} (${sugestaoScroll.referencias.join(" · ")})

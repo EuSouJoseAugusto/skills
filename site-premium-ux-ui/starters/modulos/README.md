@@ -1,6 +1,6 @@
 # Módulos reutilizáveis (starters/modulos)
 
-Sete peças que se repetem nos nossos sites de galeria, extraídas com os números medidos neles. Código reescrito a partir dos nossos sites (BRUMA, OLEA, POLPA, TAINÁ); nada vem de sites de terceiros.
+Dez peças que se repetem nos nossos sites de galeria e nos sites imersivos analisados, extraídas com os números medidos neles. Código reescrito a partir dos nossos sites (BRUMA, OLEA, POLPA, TAINÁ); nada vem de sites de terceiros.
 
 | Pasta | Módulo | Medido em |
 |---|---|---|
@@ -11,13 +11,17 @@ Sete peças que se repetem nos nossos sites de galeria, extraídas com os númer
 | `05-painel-vidro` | painel de vidro (backdrop-filter) | OLEA, GQ Lab, BRUMA, Terminal |
 | `06-cursor-customizado` | ponto + anel que seguem o mouse, com rótulo | BRUMA (etiqueta "arraste"), TAINÁ |
 | `07-elemento-threejs` | base do elemento 3D só em Three.js: material físico, ambiente gerado, textura em código, vistas `?vista=`, pôster, render sob demanda | base do pipeline 3D (`references/pipeline-3d.md`) |
+| `08-tour-pontos` | cenas (imagem ou vídeo) com pontos clicáveis que abrem cartões; troca de cena por setas, teclado e arraste | sites imersivos 2026-11 (galeria de interiores, apartamento) |
+| `09-configurador` | opções (radio) que trocam a imagem pré-gerada com fade, somam o preço e escrevem o resumo | sites imersivos 2026-11 (provador de roupa) |
+| `10-abertura` | **obrigatório em todo site**: barra de carga real (bytes) + vídeo de transição surreal que termina no quadro do hero; pula na revisita e com movimento reduzido | os 13 sites imersivos de 2026-11 ([abertura.md](../../references/abertura.md)) |
 
 Cada pasta tem: `README.md` (quando usar, parâmetros, armadilhas), `modulo.html`, `modulo.css`, `modulo.js` e `exemplo/` (página mínima que roda).
 
 ## Como usar um módulo num projeto
 1. Copie `modulo.css` e `modulo.js` para `src/` (ou importe-os) e cole o trecho de `modulo.html` na página.
 2. Ajuste pelos `data-*` do HTML e pelas variáveis CSS; o JS não precisa mudar.
-3. Dependências: `gsap` (e `lenis` se o projeto já usa). O módulo 4 e o 5 não dependem de GSAP.
+2b. Verificar um exemplo de módulo: `node ../../scripts/verificar-site.mjs <url> --sem-roteiro` (exemplo não é site: sem abertura nem scroll obrigatórios).
+3. Dependências: `gsap` (e `lenis` se o projeto já usa). Os módulos 4, 5, 8, 9 e 10 não dependem de GSAP.
 4. Rode `node ../../scripts/verificar-site.mjs <url>`: 0 FAIL.
 
 ## Como rodar os exemplos
@@ -32,4 +36,4 @@ Teste de todos de uma vez (constrói, serve e roda o `verificar-site.mjs` em cad
 Os exemplos importam `../../modulo.js` e `../../modulo.css`; `_comum.css` é só a base dos exemplos, não faz parte dos módulos.
 
 ## Fora deste lote
-Cookies, botão de som e pré-carregamento: ver `ROADMAP`/`STATUS-SKILL.md` (só se sobrar tempo). Referência de código nos sites: `galeria/05-bruma/src/main.js` (cookies e som).
+Cookies, botão de som e pré-carregamento: ver `docs/ROADMAP.md`/`docs/STATUS-SKILL.md` (só se sobrar tempo). Referência de código nos sites: `galeria/05-bruma/src/main.js` (cookies e som).

@@ -11,7 +11,7 @@ Este arquivo é o prompt de um **subagente limpo** que julga o site pronto como 
    Sai `folha.jpg` (6 a 8 telas em 1440×900 e em 390×844), `telas/` (cada tela em tamanho real), `fatos.md` e `PEDIDO-AO-JUIZ.md`.
    Site que rola: cerca de 40 s. Palco com WebGL sem GPU (GQ Lab, TURMALINA): cerca de 6 min, porque o 3D roda no renderizador de software. Se o site quase não rola e faltar `--palco`, o script para e avisa.
 2. Lance um subagente (ferramenta Agent, sem o seu contexto) com o texto de `PEDIDO-AO-JUIZ.md`. Não diga a ele quem fez o site, quanto tempo levou nem o que você acha.
-3. Aplique as correções na ordem devolvida, gere o material de novo e chame um **novo** subagente. Repita até LIBERADO.
+3. Aplique as correções na ordem devolvida. **Uma rodada por padrão** (o juiz é opcional e custa uma página inteira de tokens por rodada): nova rodada, sempre com um **novo** subagente, só se o usuário pedir.
 4. A calibração (sites que separam forte, médio e degradado) está em `juiz-calibracao.md`. **Não** a passe ao juiz: ele precisa julgar sem saber o que se espera.
 
 ---

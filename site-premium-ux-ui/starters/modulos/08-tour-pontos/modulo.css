@@ -1,0 +1,40 @@
+/* Tour com pontos clicáveis. Cores por variável: --tour-acento, --tour-fundo-cartao, --tour-texto. */
+.tour { --tour-acento: #ff6a1a; --tour-fundo-cartao: rgb(14 10 8 / .9); --tour-texto: #f5efe6; --tour-ease: cubic-bezier(.22, 1, .36, 1);
+  position: relative; aspect-ratio: 16 / 9; max-height: 100svh; width: 100%; overflow: hidden; background: #020202; color: var(--tour-texto); }
+.tour-cena { position: absolute; inset: 0; opacity: 0; visibility: hidden; transition: opacity .6s var(--tour-ease), visibility 0s .6s; }
+.tour-cena.ativa { opacity: 1; visibility: visible; transition: opacity .6s var(--tour-ease); }
+.tour-midia { width: 100%; height: 100%; object-fit: cover; }
+
+/* Ponto: o botão é o alvo de toque (44 px); o círculo visível é o ::before. O nome vai em aria-label. */
+.tour-ponto { position: absolute; left: var(--x); top: var(--y); translate: -50% -50%; width: 44px; height: 44px; padding: 0; border: 0; background: none; cursor: pointer;
+  border-radius: 50%; }
+.tour-ponto::before { content: ""; position: absolute; inset: 12px; border-radius: 50%; background: var(--tour-acento); box-shadow: 0 0 0 4px rgb(255 255 255 / .85); transition: scale .3s var(--tour-ease); }
+.tour-ponto::after { content: ""; position: absolute; inset: 6px; border-radius: 50%; border: 2px solid var(--tour-acento); animation: tour-pulso 2s ease-out infinite; }
+.tour-ponto:hover::before, .tour-ponto[aria-expanded="true"]::before { scale: 1.25; }
+.tour-ponto:focus-visible { outline: 3px solid var(--tour-texto); outline-offset: 2px; }
+@keyframes tour-pulso { from { scale: .8; opacity: 1; } to { scale: 1.8; opacity: 0; } }
+
+/* Cartão: abre ao lado do ponto (o JS escolhe esquerda ou direita conforme o espaço). */
+.tour-cartao { position: absolute; left: var(--cx, 50%); top: var(--cy, 50%); width: min(18rem, 70vw); padding: 1rem 1.2rem; border-radius: 14px;
+  background: var(--tour-fundo-cartao); border: 1px solid rgb(255 255 255 / .12); box-shadow: 0 18px 40px rgb(0 0 0 / .45); z-index: 2;
+  animation: tour-entra .35s var(--tour-ease); }
+.tour-cartao h3 { font-size: 1.1rem; margin: 0 0 .3rem; }
+.tour-cartao p { margin: 0; font-size: 1rem; line-height: 1.45; }
+@keyframes tour-entra { from { opacity: 0; translate: 0 8px; } }
+
+.tour-nav { position: absolute; left: 50%; bottom: 1.2rem; translate: -50% 0; display: flex; align-items: center; gap: .6rem; padding: .3rem; border-radius: 999px;
+  background: rgb(14 10 8 / .75); border: 1px solid rgb(255 255 255 / .15); z-index: 3; }
+.tour-seta { width: 44px; height: 44px; border-radius: 50%; border: 0; background: rgb(255 255 255 / .1); color: var(--tour-texto); font-size: 1.1rem; cursor: pointer; }
+.tour-seta:hover { background: var(--tour-acento); color: #140800; }
+.tour-seta:focus-visible { outline: 3px solid var(--tour-texto); outline-offset: 2px; }
+.tour-rotulo { min-width: 7ch; text-align: center; font-weight: 600; }
+
+@media (max-width: 700px) {
+  .tour { aspect-ratio: 4 / 5; }
+  .tour-cartao { left: 1rem !important; right: 1rem; top: auto !important; bottom: 5rem; width: auto; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .tour-cena, .tour-cena.ativa { transition: none; }
+  .tour-ponto::after { animation: none; }
+  .tour-cartao { animation: none; }
+}

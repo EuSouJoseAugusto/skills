@@ -56,6 +56,9 @@ if (!registros.length) {
   } catch { console.error(`AVISO: acervo não encontrado em ${ACERVO} (defina ACERVO=caminho) e sem índice destilado. Pesquise ao vivo (Awwwards, One Page Love) como manda references/pesquisa.md.`); }
 }
 for (const { rotulo, s, est, capturas } of registros) {
+  // captura vazia ou presa na tela de carga (< 35 KB: 1 em 6 do acervo) não serve de referência: fica fora das opções (--incluir-fracas mostra)
+  if (capturas && !args['incluir-fracas']) { let t = 0; try { t = fs.statSync(path.join(capturas, 'desktop.jpg')).size; } catch { /* sem captura */ } if (t < 35000) continue; }
+  if (s.ano && s.ano < 2016 && !args['qualquer-ano']) continue; // web de 2010 não é referência de experiência imersiva
   {
     const L = s.libs || {}, E = (s.estilos || []).map(x => x.toLowerCase());
     let pts = 0; const por = [];

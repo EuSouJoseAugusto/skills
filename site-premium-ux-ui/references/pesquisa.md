@@ -22,17 +22,17 @@ O acervo envelhece. Complemente com o que foi premiado recentemente **no mesmo n
 4. **tasteskill.dev** como referência de acabamento ([plataformas.md](plataformas.md)).
 5. Procure também **fora do nicho** a mesma necessidade (ex.: para uma joalheria, o hero de uma marca de relógios ou de uma galeria de arte).
 
-### Recaptura em profundidade (obrigatória para as 3–6 referências escolhidas)
+### Recaptura em profundidade (só para 1 ou 2 referências escolhidas)
 ```bash
 cd ~/.claude/skills/site-premium-ux-ui/scripts/acervo
-node recapturar.mjs --slug bennett-and-clive --espera 12000 --pontos 5          # desktop 1440: hero + 4 pontos da rolagem
-node recapturar.mjs --slug bennett-and-clive --largura 390 --pontos 4           # celular
+node recapturar.mjs --slug bennett-and-clive --espera 12000 --pontos 5 --folha  # desktop 1440: hero + 4 pontos, numa folha só
+node recapturar.mjs --slug bennett-and-clive --largura 390 --pontos 4 --folha   # celular
 node recapturar.mjs --url https://exemplo.com --nome ref-nova                    # site que não está no acervo
 ```
-Espera o intro terminar (a página para de mudar) e grava `recaptura-d-1..N.jpg` (e `recaptura-m-*.jpg`) na pasta do site, sem sobrescrever nada. Abra as imagens em ordem: o que aparece depois do intro é o layout real (hero, ordem das seções, ritmo). Em 1 minuto por site, evita decidir olhando uma tela de carregamento.
+Espera o intro terminar (a página para de mudar) e grava `recaptura-d-1..N.jpg` (e `recaptura-m-*.jpg`) na pasta do site, sem sobrescrever nada. Abra **só a folha** (`recaptura-d-folha.jpg`, `recaptura-m-folha.jpg`): uma leitura no lugar de 5 a 10 imagens (economia de tokens). O que aparece depois do intro é o layout real (hero, ordem das seções, ritmo). Em 1 minuto por site, evita decidir olhando uma tela de carregamento.
 
 ## Camada 3 — Análise (o que realmente se aprende)
-Abra as capturas de **3 a 6 sites** e preencha, para cada um, em poucas linhas (modelo em `brief.json > secoes`):
+Abra as folhas de **1 ou 2 sites** (até 4 se o usuário pedir) e preencha, para cada um, em poucas linhas (modelo em `brief.json > secoes`):
 | Pergunta | O que registrar |
 |---|---|
 | Qual a **ideia** do site? | uma frase |

@@ -12,12 +12,11 @@ A nota de um site depende mais da **direção criativa** e do **juiz** do que da
 
 Se o ambiente não disser o modelo, **não adivinhe**: diga "não consigo ver qual modelo está ativo" e dê a recomendação assim mesmo.
 
-## Na prática (obrigatório no passo 1)
+## Na prática
 
-1. Na primeira resposta, diga em uma linha o agente e o modelo em uso, se souber.
-2. Diga qual modelo e esforço a próxima etapa pede (tabela abaixo) e, se for diferente do atual, como trocar: no Claude Code, `/model <nome>` (e `/effort` ou o seletor de esforço, quando existir); nos outros agentes, o seletor de modelo da interface.
-3. Repita a sugestão **só quando a etapa muda de faixa** (ex.: do briefing para a direção criativa). Não interrompa o trabalho a cada passo.
-4. Subagentes (juiz, teste cego, estudo de referência) você mesmo cria com o modelo da tabela.
+1. **Não anuncie o modelo por padrão.** Fale de modelo só quando a próxima etapa pedir um diferente do atual (tabela abaixo), em uma linha, com como trocar: no Claude Code, `/model <nome>`; nos outros agentes, o seletor de modelo da interface.
+2. Não repita a sugestão a cada passo.
+3. Subagentes (juiz, teste cego, estudo de referência) você mesmo cria com o modelo da tabela.
 
 ## Tabela
 
@@ -31,7 +30,7 @@ Famílias Claude: **Opus** (mais forte e mais caro), **Sonnet** (equilíbrio), *
 | 4. Construção: estrutura, seções, starters e módulos | Sonnet | alto | Muito código, padrão conhecido |
 | 4. Construção: 3D, shader, scroll avançado, réplica fiel | **Opus** | alto | Erros caros, exige raciocínio espacial |
 | 5. Verificador e correções de FAIL | Sonnet (Haiku se forem só ajustes de texto/CSS) | médio | Mecânico |
-| 5. Juiz (subagente limpo) | **Opus** | alto | Julgamento calibrado; modelo fraco dá nota generosa |
+| 5. Juiz (opcional, subagente limpo, uma rodada) | **Opus** | alto | Julgamento calibrado; modelo fraco dá nota generosa |
 | 5. Correções pedidas pelo juiz | Sonnet; Opus se a correção mexe na ideia | alto | Depende do tamanho |
 | 6. Entrega, relatório, `IMAGENS.md` | Sonnet ou Haiku | baixo | Texto |
 | Teste cego da skill (agentes que constroem) | Sonnet | alto | Simula o usuário comum |

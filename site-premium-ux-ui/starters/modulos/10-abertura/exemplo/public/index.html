@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script>document.documentElement.classList.add('abrindo')</script>
+<title>Módulo 10 · Abertura</title>
+<meta name="description" content="Exemplo mínimo do módulo abertura: barra de carregamento real, vídeo de transição e passagem sem emenda para o hero.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='12' fill='%23ff6a1a'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="app.css">
+<style>/* só do exemplo */
+.barra { position: fixed; top: .8rem; right: .8rem; z-index: 10; } .barra a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 1.1rem; border-radius: 999px; background: #14201a; color: #f4f1ea; text-decoration: none; font-weight: 600; }
+.abertura { --ab-fundo: #020202; --ab-acento: #ff6a1a; }
+.hero { position: relative; min-height: 100svh; display: grid; align-items: end; padding: 6vw; background: #020202 url(img/fim-abertura.webp) center / cover; color: #f4f1ea; }
+.hero h1 { font-size: clamp(3rem, 9vw, 7rem); line-height: .9; margin: 0; max-width: 12ch; opacity: 0; translate: 0 1rem; transition: opacity .8s, translate .8s cubic-bezier(.22,1,.36,1); }
+.hero.visto h1 { opacity: 1; translate: 0 0; }
+.texto { padding: 12vh 6vw; max-width: 60ch; }
+@media (prefers-reduced-motion: reduce) { .hero h1 { opacity: 1; translate: none; transition: none; } }</style>
+<script type="module" src="app.js"></script>
+</head>
+<body>
+<div class="abertura" data-abertura>
+  <div class="abertura-carga" role="progressbar" aria-label="Carregando o site" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+    <span class="abertura-marca">Brasa</span>
+    <span class="abertura-num" aria-hidden="true">0</span>
+    <span class="abertura-trilho"><i class="abertura-barra"></i></span>
+  </div>
+  <video class="abertura-video" muted playsinline preload="none" aria-hidden="true" data-src="video/abertura.mp4" poster="img/fim-abertura.webp"></video>
+  <button class="abertura-pular" type="button" hidden>Pular abertura</button>
+</div>
+<a class="pular" href="#conteudo">Pular para o conteúdo</a>
+<header class="barra"><nav aria-label="Atalhos"><a href="#conteudo">Topo</a></nav></header>
+<main id="conteudo">
+  <section class="hero" aria-label="Abertura">
+    <h1>A carga, a cena, o site</h1>
+  </section>
+  <section class="texto">
+    <h2>Como funciona</h2>
+    <p>A barra mede os bytes do vídeo de abertura e das fontes. Quando termina (ou passa de 2,5 s), o vídeo toca; o último quadro dele é a imagem do hero, então a passagem não tem emenda. Na segunda visita da sessão e com movimento reduzido, o vídeo é pulado.</p>
+  </section>
+</main>
+</body>
+</html>

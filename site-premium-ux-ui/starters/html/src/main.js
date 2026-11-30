@@ -5,6 +5,12 @@ import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { SplitText } from 'gsap/SplitText';
 import Lenis from 'lenis';
+import './modulos/abertura.css';
+import { iniciarAbertura } from './modulos/abertura.js';
+
+// abertura obrigatória: passe em recursos o vídeo do scroll (vira blob). Crie cenas de scroll depois de 'pronto'.
+export const abertura = iniciarAbertura({ recursos: [], minimo: 900, maximo: 2500 });
+abertura.pronto.then(() => ScrollTrigger.refresh());
 
 gsap.registerPlugin(ScrollTrigger, SplitText);
 const reduzido = matchMedia('(prefers-reduced-motion: reduce)').matches;

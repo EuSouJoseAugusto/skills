@@ -54,7 +54,10 @@ const croma = args.croma ? +args.croma : tema.croma;
 
 // ---------- construção da paleta ----------
 const escuro = tom === 'escuro';
-const N = tema.neutroHue, c0 = escuro ? 0.012 : 0.01; // neutros tingidos na direção do tema, nunca #000/#fff puros
+// neutros tingidos na direção do tema, nunca #000/#fff puros. No claro, neutro quente (40–110°) dá o fundo creme = look de IA
+// (anti-cliches.md §1): o neutro passa a seguir o matiz do acento. --neutro <graus> força um matiz.
+const quente = h => h >= 40 && h <= 110;
+const N = args.neutro !== undefined ? +args.neutro : (!escuro && quente(tema.neutroHue) ? hueAcento : tema.neutroHue), c0 = escuro ? 0.012 : (quente(N) ? 0.006 : 0.01);
 const P = {
   fundo: oklch(escuro ? 0.16 : 0.975, c0, N),
   superficie: oklch(escuro ? 0.205 : 0.995, c0, N),

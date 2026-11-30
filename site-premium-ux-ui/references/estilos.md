@@ -15,15 +15,15 @@ Os 10 estilos estão detalhados na skill `estilos-paletas-design` (`~/.claude/sk
 ## Como o estilo se encaixa no que os premiados fazem
 | Estilo | Quando funciona em nível Awwwards/OPL | Cuidado |
 |---|---|---|
-| Typography Luxury | Moda, joias, hotéis, editorial. Título serifado enorme + muito respiro | Não vire "preto e dourado de template": escolha o dourado do tema e uma serifa com personalidade |
+| Typography Luxury | Moda, joias, hotéis, editorial. Título serifado enorme + muito respiro | Não vire "preto e dourado de template" (o verificador acusa): material fotografado, dourado do produto, serifa fora da lista de padrão de IA |
 | Minimalism | Bem-estar, arquitetura, ceramistas. Foto grande, tipografia leve | Fácil de ficar genérico: precisa de **um** gesto de movimento e boa fotografia |
 | Brutalism | Agências, portfólios, cultura. Tipografia condensada gigante, bordas, cor ácida | Mantenha a legibilidade e o contraste; ousado ≠ confuso |
-| Dark Mode | Tecnologia, IA, automotivo, música. Mais de metade dos premiados é escuro | Sem imagens de referência na skill de estilos: valide com protótipo; elevação por luminosidade, não por sombra |
+| Dark Mode | Tecnologia, IA, automotivo, música. Mais de metade dos premiados é escuro | Elevação por luminosidade, não por sombra; escuro + roxo ou + verde com brilho é look de IA (anti-cliches.md) |
 | Glassmorphism | Dashboards, produtos tech. Vidro fosco sobre fundo colorido | Só funciona com fundo rico por trás; cuide do desempenho (backdrop-filter) |
 | Bento Grid | SaaS e produtos com vários recursos | Os cards precisam de **tamanhos diferentes** e conteúdo real |
 | Claymorphism | Marcas acolhedoras, café, infantil | Raios enormes e sombras duplas exigem disciplina de tokens |
 | Pixel Art | Jogos, nostalgia | Arte própria; não use assets de jogos de terceiros |
-| Cyberpunk | E-sports, eventos tech, música eletrônica | Sem referências na skill de estilos; evite excesso de neon e glitch |
+| Cyberpunk | E-sports, eventos tech, música eletrônica | Evite excesso de neon e glitch: brilho só como luz da cena |
 | Neomorphism | Painéis táteis, calculadoras, casa inteligente | Contraste fraco por natureza: conferir AA e dar bordas nos estados de foco |
 
 ## Combinações que funcionam

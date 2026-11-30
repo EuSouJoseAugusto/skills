@@ -1,0 +1,35 @@
+/* Configurador / provador. Cores: --cfg-fundo, --cfg-superficie, --cfg-texto, --cfg-suave, --cfg-acento. */
+.config { --cfg-fundo: #020202; --cfg-superficie: #120d0a; --cfg-texto: #f5efe6; --cfg-suave: #b9ad9f; --cfg-acento: #ff6a1a; --cfg-ease: cubic-bezier(.22, 1, .36, 1);
+  display: grid; grid-template-columns: 1.5fr 1fr; gap: clamp(1rem, 3vw, 3rem); align-items: center; padding: clamp(2rem, 6vw, 5rem) clamp(1rem, 5vw, 4rem);
+  background: var(--cfg-fundo); color: var(--cfg-texto); }
+.config-palco { position: relative; aspect-ratio: 4 / 3; border-radius: 18px; overflow: hidden; background: #000; }
+.config-img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity .45s var(--cfg-ease), scale .6s var(--cfg-ease); scale: 1.03; }
+.config-img.ativa { opacity: 1; scale: 1; }
+
+.config form { display: grid; gap: 1.4rem; }
+.config h2 { font-size: clamp(1.8rem, 4vw, 3rem); line-height: 1; margin: 0; }
+.config fieldset { border: 0; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: .5rem; }
+.config legend { width: 100%; margin-bottom: .5rem; font-size: .85rem; letter-spacing: .15em; text-transform: uppercase; color: var(--cfg-suave); }
+.config label { position: relative; cursor: pointer; }
+/* o input fica por cima da pílula, invisível, e recebe clique e foco: nada de display:none (some do teclado) */
+.config input[type=radio] { position: absolute; inset: 0; opacity: 0; margin: 0; cursor: pointer; }
+.config label span { display: inline-flex; align-items: center; min-height: 44px; padding: 0 1.1rem; border-radius: 999px; border: 1px solid rgb(255 255 255 / .18);
+  background: var(--cfg-superficie); transition: border-color .25s, background .25s, color .25s; }
+.config label small { margin-left: .4rem; color: var(--cfg-suave); font-size: .85rem; }
+.config input:checked + span { border-color: var(--cfg-acento); background: var(--cfg-acento); color: #140800; }
+.config input:checked + span small { color: #3a1608; }
+.config input:focus-visible + span { outline: 3px solid var(--cfg-texto); outline-offset: 3px; }
+.config label:hover span { border-color: var(--cfg-acento); }
+
+.config-total { display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; padding-top: 1rem; border-top: 1px solid rgb(255 255 255 / .12); }
+.config-resumo { color: var(--cfg-suave); font-size: .95rem; }
+.config-preco { font-size: 2rem; font-weight: 700; color: var(--cfg-acento); }
+.config-acao { justify-self: start; display: inline-flex; align-items: center; min-height: 48px; padding: 0 1.6rem; border-radius: 999px; border: 0;
+  background: var(--cfg-acento); color: #140800; font: inherit; font-weight: 700; text-decoration: none; cursor: pointer; }
+.config-acao:focus-visible { outline: 3px solid var(--cfg-texto); outline-offset: 3px; }
+
+@media (max-width: 800px) {
+  .config { grid-template-columns: 1fr; }
+  .config-palco { position: sticky; top: 0; z-index: 1; } /* a imagem fica à vista enquanto a pessoa escolhe */
+}
+@media (prefers-reduced-motion: reduce) { .config-img { transition: none; scale: 1; } }

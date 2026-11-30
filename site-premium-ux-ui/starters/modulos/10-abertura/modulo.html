@@ -1,0 +1,15 @@
+<!-- No <head>, antes de qualquer CSS: sem JS a abertura nunca aparece. -->
+<script>document.documentElement.classList.add('abrindo')</script>
+
+<!-- Primeiro filho do <body>, antes do link "Pular para o conteúdo". -->
+<div class="abertura" data-abertura>
+  <div class="abertura-carga" role="progressbar" aria-label="Carregando o site" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+    <span class="abertura-marca">Nome da marca</span>
+    <span class="abertura-num" aria-hidden="true">0</span>
+    <span class="abertura-trilho"><i class="abertura-barra"></i></span>
+  </div>
+  <!-- Vídeo de transição (2–5 s, sem áudio). O último quadro = primeira imagem do hero, para a passagem não ter emenda. -->
+  <video class="abertura-video" muted playsinline preload="none" aria-hidden="true"
+         data-src="video/abertura.mp4" data-src-movel="video/abertura-m.mp4" ></video>
+  <button class="abertura-pular" type="button" hidden>Pular abertura</button>
+</div>

@@ -1,0 +1,21 @@
+<!-- Configurador / provador: cada opção troca a imagem pré-gerada (fade), soma o preço e atualiza o resumo. -->
+<section class="config" aria-label="Monte o seu" data-config>
+  <div class="config-palco">
+    <img class="config-img ativa" src="img/classico.webp" width="1024" height="1024" alt="Smash clássico">
+  </div>
+  <form>
+    <h2>Monte o seu</h2>
+    <fieldset data-grupo="burger" data-muda-imagem>
+      <legend>Burger</legend>
+      <label><input type="radio" name="burger" value="classico" data-preco="26" data-imagem="img/classico.webp" data-alt="Smash clássico" checked><span>Clássico <small>R$ 26</small></span></label>
+      <label><input type="radio" name="burger" value="bacon" data-preco="38" data-imagem="img/bacon.webp" data-alt="Bacon smash"><span>Bacon <small>R$ 38</small></span></label>
+    </fieldset>
+    <fieldset data-grupo="acompanhamento">
+      <legend>Acompanhamento</legend>
+      <label><input type="radio" name="acomp" value="nenhum" data-preco="0" checked><span>Sem</span></label>
+      <label><input type="radio" name="acomp" value="batata" data-preco="14"><span>Batata <small>+ R$ 14</small></span></label>
+    </fieldset>
+    <div class="config-total"><span class="config-resumo" aria-live="polite"></span><output class="config-preco" aria-live="polite">R$ 26</output></div>
+    <a class="config-acao" href="#pedir">Pedir este</a>
+  </form>
+</section>

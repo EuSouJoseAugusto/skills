@@ -30,14 +30,23 @@ catch { refs = { referencias: [] }; console.error('  AVISO: acervo não encontra
 // Fontes livres (Google Fonts) por estilo: título / corpo / detalhe. Substituem as fontes pagas dos sites premiados.
 // typography-luxury: Bodoni Moda (didone de alto contraste, com itálico e eixo óptico) + Jost (geométrica de corpo) + Fragment Mono (rótulos).
 // Saiu Playfair + Inter, "par de luxo muito visto" para o juiz (teste cego, rodada 2). Outras livres com caráter: Gloock, Fraunces, Cormorant Garamond.
+// Vários pares por estilo, nenhum da lista de fontes padrão de IA (Inter, Roboto, Space Grotesk, Instrument Serif, Playfair, Geist...: anti-cliches.md §2).
+// Escolhe o primeiro par que nenhum site do registro (registro/identidades.json) usou: identidade única por site (identidade.md).
 const FONTES = {
-  'typography-luxury': ['Bodoni Moda', 'Jost', 'Fragment Mono'], 'minimalism': ['Instrument Serif', 'Inter', 'DM Mono'],
-  'brutalism': ['Anton', 'Space Grotesk', 'Space Mono'], 'dark-mode': ['Inter Tight', 'Inter', 'JetBrains Mono'],
-  'glassmorphism': ['Outfit', 'Plus Jakarta Sans', 'JetBrains Mono'], 'claymorphism': ['Fredoka', 'Nunito', 'Nunito'],
-  'bento-grid': ['Manrope', 'Inter', 'JetBrains Mono'], 'pixel-art': ['Press Start 2P', 'VT323', 'Silkscreen'],
-  'neomorphism': ['DM Sans', 'Inter', 'DM Mono'], 'cyberpunk': ['Orbitron', 'Rajdhani', 'Share Tech Mono'],
+  'typography-luxury': [['Bodoni Moda', 'Jost', 'Fragment Mono'], ['Gloock', 'Hanken Grotesk', 'Fragment Mono'], ['Cormorant', 'Albert Sans', 'IBM Plex Mono']],
+  'minimalism': [['Antonio', 'Figtree', 'Martian Mono'], ['Newsreader', 'Hanken Grotesk', 'DM Mono'], ['Familjen Grotesk', 'Atkinson Hyperlegible', 'Martian Mono']],
+  'brutalism': [['Anton', 'Archivo', 'Space Mono'], ['Bricolage Grotesque', 'Work Sans', 'JetBrains Mono'], ['Big Shoulders Display', 'Public Sans', 'Courier Prime']],
+  'dark-mode': [['Syne', 'Onest', 'JetBrains Mono'], ['Unbounded', 'Rethink Sans', 'IBM Plex Mono'], ['Sora', 'Instrument Sans', 'Geist Mono']],
+  'glassmorphism': [['Outfit', 'Plus Jakarta Sans', 'JetBrains Mono'], ['Lexend', 'Mulish', 'DM Mono']],
+  'claymorphism': [['Fredoka', 'Nunito', 'Nunito'], ['Baloo 2', 'Quicksand', 'Quicksand']],
+  'bento-grid': [['Manrope', 'Karla', 'JetBrains Mono'], ['Schibsted Grotesk', 'Rethink Sans', 'Martian Mono']],
+  'pixel-art': [['Press Start 2P', 'VT323', 'Silkscreen']],
+  'neomorphism': [['DM Sans', 'Nunito Sans', 'DM Mono'], ['Lexend', 'Karla', 'DM Mono']],
+  'cyberpunk': [['Orbitron', 'Rajdhani', 'Share Tech Mono'], ['Chakra Petch', 'Exo 2', 'Share Tech Mono']],
 };
-const padraoFontes = FONTES[estilo.principal.id] || FONTES['dark-mode'];
+let usados = []; try { usados = JSON.parse(fs.readFileSync(path.join(path.dirname(fileURLToPath(import.meta.url)), '..', 'registro', 'identidades.json'), 'utf8')).map(o => o.fontes.map(f => f.toLowerCase()).sort().join('|')); } catch { /* registro vazio */ }
+const pares = FONTES[estilo.principal.id] || FONTES['dark-mode'];
+const padraoFontes = pares.find(p => !usados.includes([p[0], p[1]].map(f => f.toLowerCase()).sort().join('|'))) || pares[0];
 // --fontes "Título,Corpo[,Detalhe]" troca as fontes do estilo (teste cego, rodada 5: o estilo trazia fontes que contrariavam o briefing)
 const escolhidas = String(args.fontes || '').split(',').map(x => x.trim()).filter(Boolean);
 const [fTitulo, fCorpo, fDetalhe] = [escolhidas[0] || padraoFontes[0], escolhidas[1] || padraoFontes[1], escolhidas[2] || padraoFontes[2]];

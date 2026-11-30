@@ -1,0 +1,19 @@
+<!-- Tour com pontos clicáveis: uma ou mais cenas (imagem ou vídeo em loop) com pontos em % da cena.
+     Cada ponto é um <button> que abre um cartão; as setas trocam de cena com fade. Funciona sem GSAP. -->
+<section class="tour" aria-label="Tour pelo produto" data-tour>
+  <div class="tour-cena ativa" data-nome="Camadas">
+    <img class="tour-midia" src="img/camadas.webp" width="1200" height="670" alt="Duplo smash com as camadas separadas no ar">
+    <button class="tour-ponto" style="--x: 62%; --y: 8%" aria-expanded="false" aria-controls="p-pao" aria-label="Pão brioche"></button>
+    <div class="tour-cartao" id="p-pao" hidden><h3>Pão brioche</h3><p>Selado na manteiga, com gergelim.</p></div>
+  </div>
+  <div class="tour-cena" data-nome="Combo">
+    <img class="tour-midia" src="img/combo.webp" width="1200" height="670" alt="Combo com batata, duplo smash e milkshake">
+    <button class="tour-ponto" style="--x: 18%; --y: 65%" aria-expanded="false" aria-controls="p-batata" aria-label="Batata"></button>
+    <div class="tour-cartao" id="p-batata" hidden><h3>Batata</h3><p>Corte palito, sal na medida.</p></div>
+  </div>
+  <nav class="tour-nav" aria-label="Cenas do tour">
+    <button class="tour-seta" data-passo="-1" aria-label="Cena anterior">←</button>
+    <span class="tour-rotulo" aria-live="polite">Camadas</span>
+    <button class="tour-seta" data-passo="1" aria-label="Próxima cena">→</button>
+  </nav>
+</section>

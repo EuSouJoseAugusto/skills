@@ -1,6 +1,7 @@
 <!doctype html>
 <html lang="pt-BR" data-entrada="{{ENTRADA}}">
 <head>
+<script>document.documentElement.classList.add('abrindo')</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{{NOME}} — {{TEMA}}</title>
@@ -11,9 +12,20 @@
 <link rel="stylesheet" href="fonts/fonts.css">
 <link rel="stylesheet" href="tokens.css">
 <link rel="stylesheet" href="estilo.css?v=1">
+<link rel="stylesheet" href="app.css?v=1">
 <script type="module" src="app.js?v=1"></script>
 </head>
 <body>
+<!-- ABERTURA OBRIGATÓRIA (references/abertura.md): carga real + vídeo de transição que termina no quadro do hero. Troque a escala do número (data-max/data-sufixo) e a forma pela identidade da marca. -->
+<div class="abertura" data-abertura>
+  <div class="abertura-carga" role="progressbar" aria-label="Carregando o site" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+    <span class="abertura-marca">{{NOME}}</span>
+    <span class="abertura-num" aria-hidden="true">0</span>
+    <span class="abertura-trilho"><i class="abertura-barra"></i></span>
+  </div>
+  <video class="abertura-video" muted playsinline preload="none" aria-hidden="true" data-src="video/abertura-d.mp4" data-src-movel="video/abertura-m.mp4"></video>
+  <button class="abertura-pular" type="button" hidden>Pular abertura</button>
+</div>
 <a class="pular" href="#conteudo">Pular para o conteúdo</a>
 
 <header class="topo" id="topo">
