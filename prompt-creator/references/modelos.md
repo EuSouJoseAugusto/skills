@@ -2,6 +2,7 @@
 
 ## Sumário
 - Estrutura base
+- Pasta do projeto
 - Acréscimos por tipo
 - Técnicas
 
@@ -17,6 +18,9 @@ Use só o que agrega. Uma tarefa simples pode virar um único parágrafo.
 
 # Objetivo
 [resultado esperado, em uma frase clara]
+
+# Pasta do projeto
+[só quando houver arquivos locais; use um dos blocos da seção "Pasta do projeto"]
 
 # Requisitos
 [o que precisa existir, em ordem de prioridade]
@@ -37,10 +41,45 @@ Use só o que agrega. Uma tarefa simples pode virar um único parágrafo.
 [critérios verificáveis]
 ```
 
+## Pasta do projeto
+Use o bloco que corresponde à resposta. Troque `[CAMINHO]` pelo caminho informado, sem alterá-lo. Em pasta nova, `[CAMINHO]` é o local escolhido mais o nome da pasta. A linha sobre aspas existe porque caminhos podem ter espaços ou acentos.
+
+Pasta nova:
+
+```text
+# Pasta do projeto
+Crie o projeto em: "[CAMINHO]"
+Antes de criar, confira se essa pasta já existe. Se existir e tiver arquivos, pare e me pergunte como seguir.
+Mantenha os arquivos do projeto dentro dela e peça autorização antes de alterar algo fora. Use o caminho entre aspas nos comandos.
+```
+
+Pasta existente:
+
+```text
+# Pasta do projeto
+Trabalhe em: "[CAMINHO]"
+Antes de alterar, confira se a pasta existe e leia o que for relevante nela. Se não existir ou o conteúdo não combinar com este pedido, pare e me avise; não crie outra no lugar.
+Preserve os arquivos, as configurações e as tecnologias existentes. Peça autorização antes de apagar ou substituir arquivos, ou de alterar algo fora dessa pasta. Use o caminho entre aspas nos comandos.
+```
+
+A preencher:
+
+```text
+# Pasta do projeto
+Pasta: [PASTA_DO_PROJETO]
+Se o campo acima não estiver preenchido, pergunte em qual pasta devo colocar o projeto antes de criar ou alterar qualquer arquivo. Não escolha por mim.
+Depois, confira a pasta. Se ela já tiver arquivos, diga o que encontrou e pergunte como seguir. Não apague, não substitua nem altere nada fora dela sem autorização.
+```
+
+Se a ferramenta de destino precisar ser aberta na própria pasta, diga isso à pessoa na entrega.
+
 ## Acréscimos por tipo
 
 ### Sistema / código
 Perfis e permissões; fluxos principais; regras de negócio com exemplos; modelo de dados; stack; estados de carregamento, vazio, erro e sucesso; segurança; como executar (comando e porta); testes; exigência de relatar o que não foi testado.
+
+### Site / interface
+Além do que se aplicar de sistema / código: páginas e o conteúdo de cada uma; direção visual e referências; animações e onde aparecem; origem de textos e mídias, com o que usar enquanto não chegam; comportamento no celular; acessibilidade (inclusive movimento reduzido); desempenho com critério mensurável.
 
 ### Imagem
 Prosa descritiva: assunto, ação, ambiente, composição, ângulo, luz, cores, estilo, proporção e texto exato. Respeite a sintaxe da ferramenta (parâmetros e prompt negativo variam). Sem suporte a prompt negativo, descreva o que deve aparecer.

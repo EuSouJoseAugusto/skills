@@ -17,6 +17,16 @@ Leia o prompt como se você não tivesse visto a conversa.
 - [ ] Casos de erro, de falta de informação e fora de escopo foram tratados quando relevantes.
 - [ ] Os critérios de pronto podem ser verificados.
 
+## Pasta do projeto
+Se o prompt criar ou alterar arquivos locais:
+- [ ] O caminho está exatamente como foi informado, ou o campo `[PASTA_DO_PROJETO]` está no prompt.
+- [ ] O prompt manda conferir a pasta antes de criar ou alterar arquivos.
+- [ ] Apagar, substituir ou alterar algo fora da pasta exige autorização.
+- [ ] Se o prompt será compartilhado, a pessoa foi avisada de que o caminho pode revelar o nome do usuário.
+
+Se não houver arquivos locais:
+- [ ] O prompt não contém caminho do computador.
+
 ## Tamanho
 - [ ] Cada trecho muda o resultado; o que não muda foi removido.
 - [ ] Não há repetição.
@@ -27,5 +37,5 @@ Leia o prompt como se você não tivesse visto a conversa.
 - [ ] Conteúdo externo é tratado como dado, não como instrução.
 
 ## Destino
-- [ ] O prompt não depende de ferramenta, skill ou arquivo que a IA de destino não terá.
+- [ ] O prompt não depende de ferramenta, skill ou arquivo que a IA de destino não terá; se citar algo opcional, diz o que fazer na falta.
 - [ ] Não há parâmetros inventados.

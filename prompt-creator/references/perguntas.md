@@ -4,7 +4,9 @@ Isto é um cardápio, não um questionário. Escolha só as perguntas ainda sem 
 
 ## Sumário
 - Geral
+- Pasta do projeto
 - Sistema / código
+- Site / interface
 - Imagem / vídeo
 - Texto / conteúdo
 - Agente / system prompt
@@ -22,6 +24,11 @@ Isto é um cardápio, não um questionário. Escolha só as perguntas ainda sem 
 - Existe algo obrigatório ou proibido?
 - Está começando do zero ou melhorando algo que já existe?
 
+## Pasta do projeto
+Obrigatória quando o prompt for criar ou alterar arquivos no computador da pessoa. A pergunta, as opções e as regras estão em "Pasta do projeto" no `SKILL.md`. Complementos:
+- (Nova) Onde criar e com qual nome?
+- (Existente) Qual o caminho completo? O que há nela e deve ser preservado?
+
 ## Sistema / código
 - Quais são os perfis de usuário e o que cada um faz?
 - Qual é o fluxo principal, do início ao fim?
@@ -32,6 +39,15 @@ Isto é um cardápio, não um questionário. Escolha só as perguntas ainda sem 
 - Há integrações (pagamento, e-mail, outras APIs)?
 - É protótipo, estudo ou uso real?
 - Onde vai rodar? Há porta, sistema operacional ou restrição específica?
+
+## Site / interface
+Use junto com as perguntas de sistema / código que fizerem sentido.
+- Quais páginas ou seções precisam existir?
+- Qual o estilo visual? Há um site de referência? O que nele agrada?
+- Há animações, 3D ou efeitos de rolagem? Em quais páginas?
+- De onde virão textos, fotos e vídeos? Se serão gerados, quem gera, em qual ferramenta e há limite de custo?
+- Precisa de formulário, login ou pagamento, ou é só apresentação?
+- Será publicado ou vai rodar só no computador?
 
 ## Imagem / vídeo
 - Qual é o assunto principal e o que está acontecendo?
@@ -73,6 +89,7 @@ Isto é um cardápio, não um questionário. Escolha só as perguntas ainda sem 
 | "ultrarrealista" | Realismo visual, dos dados, do comportamento, ou todos? |
 | "profissional" | Para qual público? Mostre dois ou três tons para escolher. |
 | "igual ao X" | Qual parte do X? Não copie marca nem conteúdo protegido. |
+| "na área de trabalho", "na pasta de sempre" | Qual o caminho completo? A pasta é nova ou já tem arquivos? |
 
 ## Exemplo de rodada
 Pedido: "quero um prompt para um sistema de barbearia".
@@ -82,3 +99,8 @@ Pedido: "quero um prompt para um sistema de barbearia".
 > 1. **Qual problema mais incomoda hoje?** (a) agendamentos confusos, o que recomendo como ponto de partida se for o caso comum; (b) controle financeiro; (c) cadastro de clientes; (d) outro.
 > 2. **Quem vai usar?** (a) só o dono; (b) dono e barbeiros; (c) também os clientes, que agendam sozinhos.
 > 3. **É para uso real ou estudo/portfólio?** Isso muda o nível de segurança e de publicação exigido.
+
+Na rodada seguinte, junto com a ferramenta:
+
+> 4. **Em qual ferramenta vai usar o prompt?** (a) Claude Code; (b) um construtor de sites na web; (c) outra.
+> 5. **Se a ferramenta criar os arquivos no seu computador, em qual pasta o projeto vai ficar?** (a) pasta nova: onde e com qual nome, o que recomendo para um projeto do zero; (b) pasta que já existe: envie o caminho completo; (c) decidir depois.

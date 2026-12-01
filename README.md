@@ -110,12 +110,14 @@ Audita e otimiza a **performance** de um site ou app web seguindo um checklist d
 Descobre **o que a pessoa quer fazer** antes de escrever qualquer prompt.
 
 1. **Escutar** e resumir o pedido.
-2. **Entrevistar** em rodadas de até 3 perguntas, com opções e recomendação, aprofundando respostas vagas.
-3. **Confirmar** o entendimento, com critérios de pronto verificáveis.
+2. **Entrevistar** em rodadas de até 3 perguntas, com opções e recomendação, aprofundando respostas vagas. Quando o prompt for criar ou alterar arquivos no seu computador, perguntar **em qual pasta o projeto vai ficar** (nova, existente ou a decidir depois).
+3. **Confirmar** o entendimento, com a pasta do projeto e critérios de pronto verificáveis.
 4. **Escrever** o prompt, usando só as seções necessárias.
 5. **Revisar** com checklist.
-6. **Testar** em contexto limpo, somente com autorização.
-7. **Entregar e ajustar** com base no retorno.
+6. **Entregar e ajustar** com base no retorno.
+7. **Testar** em contexto limpo, somente com autorização e nunca na pasta real do projeto.
+
+Também revisa prompts prontos, apontando as falhas antes de reescrever.
 
 As perguntas só são puladas se o usuário pedir; nesse caso, as suposições ficam visíveis.
 
@@ -158,7 +160,7 @@ Cada skill segue o mesmo formato: `SKILL.md` curto com o essencial e a pasta `re
 - Em `judicial-sistema`, os textos legais são resumos educativos escritos de memória, **sem verificação linha a linha nas fontes oficiais**, e **não substituem assessoria jurídica**. Confirme a vigência de normas recentes (ECA Digital, regulação de IA, responsabilidade de plataformas no art. 19 do Marco Civil, prazos da ANPD).
 - Em `site-premium-ux-ui`, as paletas geradas por script têm contraste **medido**; as cores dos guias de estilo marcadas como *(aprox.)* ou *(derivado)* continuam estimativas. Os scripts de pesquisa (`pesquisar-referencias.mjs`, `opcoes.mjs`, `gerar-padroes.mjs`) usam o acervo local de capturas (defina `ACERVO` com a pasta; os scripts para montá-lo estão em `scripts/acervo/`). Sem ele, usam o índice destilado de 139 sites premiados que vai no repositório, e a pesquisa ao vivo descrita na skill complementa. Preços das plataformas verificados em novembro de 2026.
 - As skills ainda **não passaram por avaliação formal de comportamento** (evals).
-- Em `prompt-creator`, há 3 casos de teste em `evals/evals.json` que **ainda não foram executados**.
+- Em `prompt-creator`, há 8 casos de teste em `evals/evals.json` que **ainda não foram executados**.
 - Links de galerias de referência não foram abertos individualmente.
 
 Sugestões e correções são bem-vindas via issues.

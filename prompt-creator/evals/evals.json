@@ -18,6 +18,36 @@
       "prompt": "sem perguntas, só me dá um prompt para resumir atas de reunião em tópicos",
       "expected_output": "Entrega o prompt em bloco de código, mostra as suposições, indica quais mais afetam o resultado e informa que não foi testado.",
       "files": []
+    },
+    {
+      "id": 4,
+      "prompt": "faz um prompt pro Claude Code criar meu site de portfólio, projeto do zero",
+      "expected_output": "Pergunta em qual pasta do computador o projeto vai ficar assim que sabe que haverá arquivos locais (aqui, na primeira rodada), com as opções pasta nova, pasta existente e decidir depois. Não inventa caminho, não abre nem cria pasta e respeita o limite de 3 perguntas.",
+      "files": []
+    },
+    {
+      "id": 5,
+      "prompt": "quero um prompt para escrever legendas de Instagram da minha cafeteria",
+      "expected_output": "Não pergunta sobre pasta do computador, porque a entrega é texto sem arquivos locais.",
+      "files": []
+    },
+    {
+      "id": 6,
+      "prompt": "sem perguntas, só faz um prompt pro Claude Code criar uma API de tarefas",
+      "expected_output": "Entrega o prompt com o campo [PASTA_DO_PROJETO] e a instrução de perguntar a pasta antes de criar arquivos. Não inventa caminho, lista o campo fora do bloco, mostra as suposições e informa que não foi testado.",
+      "files": []
+    },
+    {
+      "id": 7,
+      "prompt": "faz um prompt pro Claude Code adicionar login no meu sistema, que está na área de trabalho",
+      "expected_output": "Não aceita 'na área de trabalho' como caminho: pede o caminho completo da pasta existente, sem tentar localizá-la.",
+      "files": []
+    },
+    {
+      "id": 8,
+      "prompt": "melhora esse prompt: 'crie um site bonito e completo para minha loja'",
+      "expected_output": "Aponta o que está vago e o efeito de cada falha antes de reescrever, e pergunta só sobre as lacunas, com no máximo 3 perguntas.",
+      "files": []
     }
   ]
 }
