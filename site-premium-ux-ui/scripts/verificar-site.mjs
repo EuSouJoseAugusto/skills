@@ -61,7 +61,7 @@ function medir() {
   out.lang = document.documentElement.lang; out.titulo = document.title; out.desc = document.querySelector('meta[name=description]')?.content || '';
   out.viewportMeta = !!document.querySelector('meta[name=viewport]');
   const imgs = [...document.images]; out.imgs = imgs.length; out.imgsSemAlt = imgs.filter(i => !i.hasAttribute('alt')).length; out.imgsQuebradas = imgs.filter(i => i.complete && i.naturalWidth === 0).length;
-  out.videos = document.querySelectorAll('video').length; out.videosSemPoster = [...document.querySelectorAll('video')].filter(v => !v.poster).length;
+  out.videos = document.querySelectorAll('video').length; out.videosSemPoster = [...document.querySelectorAll('video')].filter(v => !v.poster && !v.closest('[data-abertura]')).length; // o da abertura não leva pôster de propósito (módulo 10)
   // fontes e tamanhos de texto reais
   const fam = new Map(); let pequenos = 0, corpoPx = 0, nTxt = 0; const baixos = []; let amostras = 0, indef = 0, gradTexto = 0;
   const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
@@ -194,6 +194,11 @@ for (const [nome, w, h, movel] of VPS) {
     const fixo = el => { for (let e = el; e && e !== document.body; e = e.parentElement) { const ps = getComputedStyle(e).position; if (ps === 'fixed' || ps === 'sticky') return true; } return false; };
     return [...document.querySelectorAll('a[href], button')].some(a => { const r = a.getBoundingClientRect(), s = getComputedStyle(a); return r.width > 20 && r.height > 14 && r.top >= 0 && r.bottom <= innerHeight && s.visibility !== 'hidden' && +s.opacity > 0.3 && (a.innerText || a.getAttribute('aria-label') || '').trim() && fixo(a); });
   });
+  // fluidez: rola a primeira parte da página quadro a quadro e mede os quadros por segundo (teste cego: máscara e sombra gigante derrubavam para 1 a 8 fps sem aviso)
+  if (nome === '1440') {
+    await p.evaluate(() => window.scrollTo(0, 0)); await p.waitForTimeout(600);
+    d.fps = await p.evaluate(() => new Promise(res => { const fim = Math.min(innerHeight * 4, document.documentElement.scrollHeight - innerHeight), dur = 3000; let t0 = null, n = 0; const f = t => { t0 ??= t; n++; const k = Math.min(1, (t - t0) / dur); scrollTo({ top: fim * k, behavior: 'instant' }); if (k < 1) requestAnimationFrame(f); else res(Math.round(n / ((t - t0) / 1000))); }; requestAnimationFrame(f); setTimeout(() => res(n ? Math.round(n / (dur / 1000)) : 0), dur + 15000); }));
+  }
   // rola a página inteira para disparar carregamento tardio e capturar
   await p.evaluate(async () => { for (let y = 0; y < document.documentElement.scrollHeight; y += 500) { scrollTo(0, y); await new Promise(r => setTimeout(r, 70)); } scrollTo(0, 0); });
   await p.waitForTimeout(400);
@@ -248,6 +253,7 @@ for (const [nome, w, h, movel] of VPS) {
       if (!d.roteiro.scroll) reg(nome, 'FAIL', 'sem-scroll-imersivo', 'nenhuma cena guiada pela rolagem (data-scroll-cena, ScrollTrigger com scrub/pin ou animation-timeline). Fade-up em blocos não conta (references/abertura.md, ato 4).');
       if (d.roteiro.alturaTelas < 3) reg(nome, 'WARN', 'pagina-curta', `a página tem ${d.roteiro.alturaTelas} telas de altura: pouco espaço para o scroll contar a história`);
     }
+    if (d.fps !== undefined && d.fps < 20) reg(nome, 'WARN', 'pouco-fluido', `rolagem a ${d.fps} fps no navegador do verificador (sem GPU a medida é pessimista): confira no aparelho; procure máscara animada, sombra gigante, blend ou filtro sobre área grande`);
     // cara de IA: cada sinal é WARN; 3 ou mais juntos = FAIL (o site lê como gerado)
     const ia = d.caraDeIA || []; ia.forEach(x => reg(nome, 'WARN', 'cara-de-ia', `${x.id}: ${x.msg}`));
     if (ia.length >= 3) reg(nome, 'FAIL', 'cara-de-ia-acumulada', `${ia.length} sinais de "cara de IA" juntos (${ia.map(x => x.id).join(', ')}): troque fonte, cor ou composição (references/anti-cliches.md)`);
@@ -306,7 +312,7 @@ if (args.lighthouse) {
 const fails = itens.filter(i => i.nivel === 'FAIL'), warns = itens.filter(i => i.nivel === 'WARN');
 const agrupa = lista => { const m = new Map(); for (const i of lista) { const k = i.id + '|' + i.msg.replace(/\d+/g, '#'); if (!m.has(k)) m.set(k, { ...i, vps: [i.vp] }); else m.get(k).vps.push(i.vp); } return [...m.values()]; };
 const linhas = [`# Verificação — ${url}`, '', `Resultado: **${fails.length ? 'REPROVADO' : 'APROVADO'}** · ${new Set(fails.map(f => f.id)).size} tipo(s) de FAIL (${fails.length} ocorrência(s) somando as telas) · ${new Set(warns.map(f => f.id)).size} tipo(s) de WARN · capturas em ${saida}`, ''];
-const d14 = dados['1440']; linhas.push(`Medidas (1440): ${d14.secoes} seções, ${d14.palavras} palavras, ${d14.imgs} imagens, ${d14.videos} vídeos, ${d14.comMovimento} elementos com movimento, fontes: ${d14.familias.join(', ')}.`, '');
+const d14 = dados['1440']; linhas.push(`Medidas (1440): ${d14.fps !== undefined ? 'rolagem a ' + d14.fps + ' fps, ' : ''}${d14.secoes} seções, ${d14.palavras} palavras, ${d14.imgs} imagens, ${d14.videos} vídeos, ${d14.comMovimento} elementos com movimento, fontes: ${d14.familias.join(', ')}.`, '');
 if (fails.length) { linhas.push('## FAIL (corrigir antes de entregar)'); agrupa(fails).forEach(i => linhas.push(`- **${i.id}** [${i.vps.join(', ')}] ${i.msg}`)); linhas.push(''); }
 if (warns.length) { linhas.push('## WARN (verificar e justificar)'); agrupa(warns).forEach(i => linhas.push(`- **${i.id}** [${i.vps.join(', ')}] ${i.msg}`)); linhas.push(''); }
 if (Object.keys(lh).length) { linhas.push('## Lighthouse', '', '| | Desempenho | Acessibilidade | Boas práticas | SEO | LCP | TBT | CLS | Índice de CPU |', '|---|---|---|---|---|---|---|---|---|'); for (const [m, v] of Object.entries(lh)) linhas.push(`| ${m} | ${v.desempenho} | ${v.acessibilidade} | ${v.boasPraticas} | ${v.seo} | ${v.lcp} | ${v.tbt} | ${v.cls} | ${v.cpu || '?'}${v.cpu && v.cpu < 1000 ? ' (lenta)' : ''} |`); linhas.push(''); }

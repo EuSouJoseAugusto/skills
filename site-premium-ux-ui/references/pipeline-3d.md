@@ -1,4 +1,4 @@
-# Pipeline do elemento 3D (obrigatório)
+# Pipeline do elemento 3D (obrigatório quando houver 3D em tempo real)
 
 Todo elemento 3D da experiência passa por estas etapas, **nesta ordem**, cada uma com aprovação do usuário. A etapa 2 (Blender) é **opcional: quem decide é o usuário**. Este arquivo manda sobre qualquer outra regra de 3D da skill; se outro arquivo disser diferente, vale este.
 

@@ -33,6 +33,7 @@
 | `buscar-fotos-livres.mjs` | fotos de licença aberta, com crédito |
 | `gerar-padroes.mjs`, `gerar-padroes-ux.mjs` | regeram `padroes.md` e `padroes-ux.md` a partir do acervo |
 | `diagnostico.mjs` | confere Node, Playwright, Chromium, ffmpeg, Python, Blender e acervo |
+| `checar-links.mjs` | confere os links entre os arquivos da skill |
 | `preparar.mjs` | confere o que falta e instala só o que o usuário autorizar ([preparacao.md](preparacao.md)) |
 | `estado-3d.mjs` | registra as aprovações do pipeline 3D e bloqueia etapa pulada |
 | `blender/vistas.py` | renderiza no Blender as vistas padrão do molde 3D |
@@ -48,7 +49,7 @@
 | Pasta | O que tem |
 |---|---|
 | `starters/html`, `starters/next` | projetos-base (HTML + CSS + JS + GSAP; Next.js + GSAP) |
-| `starters/modulos/` | 11 módulos (giro por quadros, trecho fixo, galeria horizontal, meio-tom, vidro, cursor, elemento 3D em Three.js, tour com pontos clicáveis, configurador/provador) |
+| `starters/modulos/` | 11 módulos: giro por quadros, trecho fixo, galeria horizontal, meio-tom, vidro, cursor, elemento 3D, tour com pontos, configurador, **abertura** e **vídeo no scroll** |
 | `docs/` | histórico da construção da skill (`STATUS-SKILL.md`, `PROMPT-FINALIZAR-SKILL.md`, `ROADMAP.md`): não precisa ler para usar a skill |
 | `galeria/` | 9 sites de estudo, cada um com `CLAUDE.md`, `PROMPT-DE-USO.md`, `conceito/` e `?tema=` |
 | `replica/` | protocolo de réplica, fichas dos sites, ferramentas de estudo e de fidelidade |

@@ -18,6 +18,9 @@ O **Blender só é necessário se o usuário escolher o caminho com Blender** no
 
 **Se faltar o Node** (o script não roda): peça permissão e use `winget install OpenJS.NodeJS.LTS` (Windows) ou `brew install node` (macOS); no Linux, oriente a instalação manual.
 
+## `libvmaf`
+`preparar.mjs` confere se o ffmpeg tem o filtro `libvmaf` (nota de qualidade dos vídeos). Ele não instala sozinho: se faltar, peça ao usuário uma versão completa do ffmpeg.
+
 ## O que o script não instala (só avise quando for preciso)
 | Item | O que fazer |
 |---|---|

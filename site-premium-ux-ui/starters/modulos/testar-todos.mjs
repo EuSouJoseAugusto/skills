@@ -23,6 +23,11 @@ for (const m of alvos) {
   srv.kill();
   const fails = +(saida.match(/(\d+) tipo\(s\) de FAIL/)?.[1] ?? 1), warns = +(saida.match(/(\d+) tipo\(s\) de WARN/)?.[1] ?? 0);
   console.log(`${m}: ${codigo === 0 && !fails ? 'OK' : 'FALHOU'}  (FAIL ${fails}, WARN ${warns})`);
-  if (codigo || fails) { falhou = true; console.log(saida.split('\n').filter(l => /FAIL/.test(l) && !/^Resultado/.test(l)).join('\n')); }
+  if (codigo || fails) {
+    falhou = true;
+    const linhas = saida.split('\n'), reprovas = linhas.filter(l => /FAIL/.test(l) && !/^Resultado/.test(l));
+    // sem relatório = o verificador quebrou: mostre o erro em vez de engolir
+    console.log((reprovas.length ? reprovas : linhas.filter(Boolean).slice(-14)).join('\n'));
+  }
 }
 process.exit(falhou ? 1 : 0);

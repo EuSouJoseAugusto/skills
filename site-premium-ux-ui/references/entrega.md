@@ -9,7 +9,7 @@ Só entregue depois dos portões do passo 5: verificador com 0 FAIL e fidelidade
 - Não declare "nível Awwwards": declare o que foi medido.
 
 ## 2. Imagens e vídeos
-- **Vídeo de fundo/cenário:** siga [video-fundo.md](video-fundo.md) — 2 vídeos (desktop e celular), ultrarrealistas, ~1,2 MB cada, feitos pelo agente (Blender) ou pelo usuário em outra plataforma com os prompts de `design/VIDEOS.md`.
+- **Vídeos:** abertura e cena do scroll seguem [abertura.md](abertura.md) e [video-ia-scroll.md](video-ia-scroll.md) (desktop e celular, emendas e ritmo medidos, qualidade VMAF ≥ 95); fundo em loop segue [video-fundo.md](video-fundo.md). Prompts em `design/VIDEOS.md`. Antes de entregar: [revisao-final.md](revisao-final.md).
 - **Imagem essencial:** foto do produto real ou de pessoas reais vem do cliente. O resto pode ser gerado quando houver gerador sem custo (ex.: Nano Banana no Flow) ou autorizado, com revisão de cada imagem e prompt registrado. Sem gerador, liste em `IMAGENS.md` na raiz do projeto, no formato de [../galeria/IMAGENS-PARA-GERAR.md](../galeria/IMAGENS-PARA-GERAR.md): número, arquivo que será trocado, formato (proporção e tamanho mínimo) e prompt em português ("foto ultra-realista, luz cinematográfica, sem texto e sem logotipo").
 - No site, cada imagem da lista fica num placeholder **sem texto à vista**, com o nome em `data-imagem="..."`, no tamanho, na proporção e nas cores finais ([elementos.md](elementos.md) §3). O verificador reprova nota de produção à vista.
 - Imagem não essencial: placeholder do mesmo tamanho e proporção, em cor neutra da paleta.

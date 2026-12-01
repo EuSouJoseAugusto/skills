@@ -23,7 +23,7 @@ Gera o brief e os tokens (se `design/brief.json` ainda não existe), baixa as fo
 O projeto-base já traz hero em CSS, menu, manifesto, trilho horizontal, números, passos, contato, rodapé, acessibilidade e as lições de desempenho medidas ([elementos.md](elementos.md) §9).
 
 ## 3. Módulos prontos → [../starters/modulos/README.md](../starters/modulos/README.md)
-Sete peças (seis medidas nos sites da galeria, mais a base do elemento 3D), cada uma com README (quando usar, parâmetros, armadilhas) e exemplo que passa no verificador com 0 FAIL:
+Onze peças, cada uma com README (quando usar, parâmetros, armadilhas) e exemplo que passa no verificador com 0 FAIL (`--sem-roteiro`). A abertura já vem nos dois projetos-base:
 
 | Gesto que o conceito pede | Módulo |
 |---|---|
@@ -34,6 +34,10 @@ Sete peças (seis medidas nos sites da galeria, mais a base do elemento 3D), cad
 | foto em barras (meio-tom) | `04-meio-tom` |
 | painel de vidro sobre imagem ou 3D | `05-painel-vidro` |
 | cursor com rótulo | `06-cursor-customizado` |
+| tour com pontos clicáveis | `08-tour-pontos` |
+| configurador ou provador com imagens pré-geradas | `09-configurador` |
+| **abertura obrigatória**: carga real + transição | `10-abertura` (já no starter) |
+| **cena do scroll**: vídeo preso, ritmo constante | `11-scroll-video` |
 
 Copie `modulo.css` e `modulo.js` para `src/`, cole o trecho de `modulo.html` e ajuste pelos `data-*`.
 

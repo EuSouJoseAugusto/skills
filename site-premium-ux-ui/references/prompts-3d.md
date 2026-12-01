@@ -7,7 +7,7 @@ Ofereça duas opções (mais "Outro" para texto livre):
 1. **"Eu gero e você me passa o prompt"**: entrego o prompt abaixo preenchido (imagem e/ou vídeo); o usuário gera na ferramenta dele e salva em `referencias-3d/<objeto>/`.
 2. **"Você mesmo faz a referência"**: eu produzo uma imagem detalhada por vistas (diagrama, render de perfil, de cima, de baixo) ou um vídeo girando; se houver geração paga, peço autorização antes (custo).
 
-**Sempre sugira também um elemento 3D** do tema (`opcoes.mjs` já traz `sugestao3d`), feito pelo pipeline: só Three.js, < 200 KB, pôster + WebGL carregado tarde, plano B sem GPU.
+O elemento-herói é, por padrão, **vídeo de IA** ([video-ia-scroll.md](video-ia-scroll.md)). Ofereça 3D em tempo real quando o usuário pedir ou a interação exigir (girar, arrastar, física); então use o `sugestao3d` do `opcoes.mjs` e o pipeline: só Three.js, < 200 KB, pôster + WebGL carregado tarde, plano B sem GPU.
 
 ## Comandos de barra (linhas no começo do prompt)
 As linhas que começam com `/` são **instruções de configuração no topo do prompt** para empurrar o resultado ao máximo de qualidade e controle. Não são comandos oficiais de todo gerador: se a ferramenta tiver campos próprios (proporção, duração, resolução), preencha-os com o mesmo valor; senão, deixe as linhas no prompt.

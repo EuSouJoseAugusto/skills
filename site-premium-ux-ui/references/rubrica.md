@@ -2,6 +2,11 @@
 
 Passe o site por esta rubrica **antes** de dizer que está pronto. A avaliação final, quando o usuário quiser, é feita por um juiz independente (subagente limpo, opcional) com os critérios objetivos e os tetos de [juiz.md](juiz.md): libera só com média ponderada ≥ 7,5 e nenhum critério abaixo de 6. Esta rubrica é a lista de conferência de quem constrói. Ela segue os critérios do júri do Awwwards (Design, Usabilidade, Criatividade e Conteúdo) mais os requisitos técnicos. Dê uma nota de 0 a 10 a cada critério, **com a evidência** (captura, medição ou trecho de código). Abaixo de 7 em qualquer item = corrigir e repetir.
 
+## 0. Roteiro e vídeo (antes das notas; um item reprovado trava a entrega)
+- [ ] Carga real, transição surreal e ultrarrealista, cena guiada pela rolagem e fecho na ação ([abertura.md](abertura.md)). Sem gerador de vídeo, a entrega declara o nível menor.
+- [ ] [Revisão final](revisao-final.md) feita: qualidade, emendas e ritmo dos vídeos medidos; um mundo só no desktop e no celular; texto legível sobre cada quadro.
+- [ ] Identidade única ([identidade.md](identidade.md)) e sem "cara de IA" ([anti-cliches.md](anti-cliches.md)).
+
 ## 1. Design (peso 40%)
 - [ ] A identidade é própria e coerente (paleta, tipografia, forma, motion) e bate com `brief.json`.
 - [ ] Escala tipográfica dramática: o maior texto é ≥ 4× o corpo; no máximo 2 famílias + 1 detalhe.
@@ -44,7 +49,7 @@ Passe o site por esta rubrica **antes** de dizer que está pronto. A avaliação
 | LCP | < 2,5 s | Lighthouse / PageSpeed |
 | CLS | < 0,1 | idem; `aspect-ratio` nas imagens |
 | Acessibilidade | ≥ 95 | Lighthouse + teste de teclado |
-| Peso da primeira dobra | < ~1 MB (cada elemento 3D < 200 KB, sem contar o `three`) | aba Rede, com cache desligado |
+| Peso da primeira dobra | < ~1 MB sem os vídeos da abertura e da cena, cujo peso é informado à parte e nunca reduzido com perda de qualidade (cada elemento 3D < 200 KB, sem contar o `three`) | aba Rede, com cache desligado |
 | Console | sem erros | DevTools |
 | Fluidez | 60 fps no scroll e nas animações, inclusive em celular de gama média | aba Desempenho (FPS) + aparelho real |
 | 3D | pôster até o WebGL ligar (depois da entrada), compilação paralela, sem GPU = sem 3D, render sob demanda; A/B de TBT com e sem 3D | [3d-leve.md](3d-leve.md) |
@@ -54,8 +59,8 @@ Passe o site por esta rubrica **antes** de dizer que está pronto. A avaliação
 node <skill>/scripts/verificar-site.mjs <url> --saida ./verificacao --lighthouse [--espera 1500]
 ```
 Abre o site em **1440, 768 e 390 px**. Acha o playwright-core e o Chromium nos caminhos comuns; se não achar, defina `PLAYWRIGHT_CORE` e `CHROME`.
-- **FAIL** (corrigir antes de entregar): rolagem horizontal; erros no console; requisições falhas; texto de modelo `[entre colchetes]`; lorem ipsum; **nota de produção à vista** ("imagem provisória", "a gerar", "placeholder", "IMAGENS.md" ou nome de arquivo, também dentro de SVG usado como imagem; teste cego, rodada 3); `<h1>` ausente, duplicado ou invisível; `lang`, `title` e `viewport`; contraste abaixo de 4,5:1 (3:1 em texto grande); imagem sem `alt` ou quebrada; texto invisível com `prefers-reduced-motion`; acessibilidade Lighthouse < 95.
-- **WARN** (verifique e justifique): fontes demais, texto pequeno, corpo pequeno, `h1` pequeno, alvos de toque < 44 px, foco invisível, pouco movimento, gradiente em texto, emoji, poucas imagens, vídeo sem pôster, sem `<main>` ou `description`, desempenho abaixo da meta (90 desktop, 75 celular), seções vizinhas com a mesma composição (`secoes-repetidas`).
+- **FAIL** (corrigir antes de entregar): sem abertura ou barra de carga (`sem-abertura`, `sem-barra`, `abertura-travada`); sem cena guiada pela rolagem (`sem-scroll-imersivo`); 3 ou mais sinais de "cara de IA"; identidade igual à de um site do registro; rolagem horizontal; erros no console; requisições falhas; texto de modelo `[entre colchetes]`; lorem ipsum; **nota de produção à vista** ("imagem provisória", "a gerar", "placeholder", "IMAGENS.md" ou nome de arquivo, também dentro de SVG usado como imagem; teste cego, rodada 3); `<h1>` ausente, duplicado ou invisível; `lang`, `title` e `viewport`; contraste abaixo de 4,5:1 (3:1 em texto grande); imagem sem `alt` ou quebrada; texto invisível com `prefers-reduced-motion`; acessibilidade Lighthouse < 95.
+- **WARN** (verifique e justifique): sinal de "cara de IA", transição sem mídia, abertura longa, efeito caro, rolagem pouco fluida, fontes demais, texto pequeno, corpo pequeno, `h1` pequeno, alvos de toque < 44 px, foco invisível, pouco movimento, gradiente em texto, emoji, poucas imagens, vídeo sem pôster, sem `<main>` ou `description`, desempenho abaixo da meta (90 desktop, 75 celular), seções vizinhas com a mesma composição (`secoes-repetidas`).
 - Gera `relatorio.md` (e json), capturas da primeira dobra (com movimento) e da página inteira (estado final, com as imagens `lazy` já carregadas). **Depois olhe as capturas** e aplique esta rubrica com evidência: o verificador não julga hierarquia, composição nem originalidade.
 
 ## Exemplo medido (Atelier Lume, 2026-11-16, Lighthouse 13)
