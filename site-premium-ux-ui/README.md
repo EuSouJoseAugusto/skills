@@ -18,8 +18,8 @@ Mais: identidade única por site, filtro contra a "cara de IA", escolhas visuais
 
 ## Instalar
 ```bash
-git clone https://github.com/EuSouJoseAugusto/skills-pt-br
-cp -r skills-pt-br/site-premium-ux-ui ~/.claude/skills/
+git clone https://github.com/EuSouJoseAugusto/skills
+cp -r skills/site-premium-ux-ui ~/.claude/skills/
 cd ~/.claude/skills/site-premium-ux-ui && node scripts/preparar.mjs
 ```
 Para um projeto só, copie para `.claude/skills/` dentro dele. Em outro agente, copie para onde ele lê instruções e aponte para o `SKILL.md`. Para uma instalação leve, apague `galeria/` e `teste-cego/` (cerca de 55 MB), que são exemplos.
