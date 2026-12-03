@@ -16,6 +16,18 @@ Faça para as duas versões (desktop e celular). O mestre é o original do gerad
 - Folha de quadros de cada vídeo: deformação, objeto que surge ou some, luz que salta, texto fantasma.
 - **Um mundo só:** compare lado a lado desktop, celular e fotos das seções. Mesmo objeto, mesma arquitetura, mesma luz.
 
+## 2b. Continuidade de cada cena de rolagem (obrigatória, antes de entregar)
+O verificador não vê emenda, objeto que surge do nada nem corte. Rode, **para o vídeo de desktop e para o de celular**, a medida e olhe a tira:
+```bash
+node <skill>/scripts/continuidade-video.mjs public/video/scroll.mp4 --saida ./revisao --nome cena1-d      # ffmpeg: cortes, picos e saltos de luz + tira de 16 quadros
+node <skill>/scripts/continuidade-video.mjs public/video/scroll-m.mp4 --saida ./revisao --nome cena1-m
+```
+- **Corte brusco (score ≥ 0,20):** reprova. Um vídeo de rolagem é **um plano só**; regere ou reencaixe o trecho.
+- **Pico local ou salto de luz:** não reprova sozinho. Abra a tira no quadro indicado: é o objeto girando de propósito ou algo **surgindo do nada** (janela, porta, objeto novo, câmera entrando num lugar que não existia)? Surgindo do nada reprova.
+- **Tira lado a lado, desktop e celular:** mesmo objeto, mesma arquitetura, mesma luz do primeiro ao último quadro e entre os dois arquivos.
+- **Ritmo do site depois da abertura:** cada seção tem um gesto (cena, revelação, lista com imagem, trecho fixo) ou é só texto, informação e formulário? Seção só de texto vira correção. Pergunta final: **é um site ou uma experiência?**
+- Para ver o que o visitante vê (com texto e componentes por cima), rode `juiz.mjs` e abra `tiras/d-cenaN.jpg` e `tiras/m-cenaN.jpg`. O juiz (opcional, [juiz.md](juiz.md)) usa as mesmas tiras e dá nota de Coerência da experiência; esta etapa do builder **não é opcional** e vale mesmo sem juiz.
+
 ## 3. No navegador, desktop e celular, com a sessão limpa
 - Abertura inteira: carga → transição → hero sem pulo; revisita; "Pular abertura"; recarregar no meio da página (volta ao topo ou à âncora).
 - Scroll em **pelo menos 5 pontos** da cena e um passe contínuo: sem trava, sem salto, mesmo ritmo; cada capítulo legível sobre o quadro que está atrás; nada tapado pelo menu.

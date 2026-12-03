@@ -1,0 +1,10 @@
+/* Kit base · rodapé grande. A fonte da palavra é calculada pelo JS; aqui só a forma e a entrada das letras. */
+[data-kit~="rodape"] { overflow: hidden; }
+/* overflow hidden: a caixa da palavra é a máscara das letras e não invade a linha de baixo (o glifo é mais alto que a entrelinha) */
+.kit-rodape-palavra { display: block; width: max-content; margin: 0; overflow: hidden; padding-block: .06em .02em; font-family: var(--font-display, inherit); font-size: clamp(4rem, 17vw, 20rem); line-height: .82; letter-spacing: -.04em; white-space: nowrap; }
+.kit-rodape-letra { display: inline-block; transform: translateY(105%); transition: transform 1s cubic-bezier(.25, 1, .5, 1) calc(var(--i) * 40ms); }
+.kit-rodape-visivel .kit-rodape-letra { transform: none; }
+.kit-rodape-topo { display: inline-flex; align-items: center; min-height: 44px; color: inherit; text-decoration: none; }
+.kit-rodape-topo:hover { text-decoration: underline; text-underline-offset: .25em; }
+.kit-rodape-topo:focus-visible { outline: 2px solid var(--text, currentColor); outline-offset: 4px; }
+@media (prefers-reduced-motion: reduce) { .kit-rodape-letra { transform: none; transition: none; } }

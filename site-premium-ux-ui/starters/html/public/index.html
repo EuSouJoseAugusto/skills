@@ -20,7 +20,7 @@
 <div class="abertura" data-abertura>
   <div class="abertura-carga" role="progressbar" aria-label="Carregando o site" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
     <span class="abertura-marca">{{NOME}}</span>
-    <span class="abertura-num" aria-hidden="true">0</span>
+    <span class="abertura-num" aria-hidden="true">0</span><!-- kit:preloader-contador troca este número pelo contador de odômetro -->
     <span class="abertura-trilho"><i class="abertura-barra"></i></span>
   </div>
   <video class="abertura-video" muted playsinline preload="none" aria-hidden="true" data-src="video/abertura-d.mp4" data-src-movel="video/abertura-m.mp4"></video>
@@ -52,7 +52,7 @@
       </h1>
       <p class="hero-sub">[Uma frase que diz o que você faz e para quem, com o diferencial concreto.]</p>
       <div class="hero-acoes">
-        <a class="botao" href="#contato">[Ação principal]</a>
+        <a class="botao" href="#contato" data-kit="magnetico"><span class="kit-magnetico-texto">[Ação principal]</span></a>
         <a class="link-seta" href="#colecao">[Ação secundária] <span aria-hidden="true">→</span></a>
       </div>
     </div>
@@ -67,15 +67,22 @@
     </ul>
   </section>
 
-  <!-- MANIFESTO: as palavras acendem com a rolagem -->
+  <!-- kit:marquee -->
+  <!-- MARQUEE (kit base): uma faixa com itens reais; para no hover/foco; parada com movimento reduzido -->
+  <div class="kit-marquee faixa" data-kit="marquee" data-velocidade="60" role="region" aria-label="[Resumo da faixa]">
+    <div class="kit-marquee-faixa"><span>[Item da faixa 1]</span><span aria-hidden="true">/</span><span>[Item da faixa 2]</span><span aria-hidden="true">/</span><span>[Item da faixa 3]</span><span aria-hidden="true">/</span></div>
+  </div>
+  <!-- /kit:marquee -->
+
+  <!-- MANIFESTO: as palavras acendem com a rolagem (kit base: data-kit="revela") -->
   <section class="manifesto" aria-label="Manifesto">
-    <p class="manifesto-texto">[Escreva 25 a 45 palavras sobre o que acredita e como trabalha. Texto real do cliente, sem inventar números nem depoimentos.]</p>
+    <p class="manifesto-texto" data-kit="revela" data-entrada="nenhuma">[Escreva 25 a 45 palavras sobre o que acredita e como trabalha. Texto real do cliente, sem inventar números nem depoimentos.]</p>
   </section>
 
   <!-- COLEÇÃO: trilho horizontal fixado (desktop) / carrossel nativo (celular). Use para produtos, projetos ou serviços reais. -->
   <section class="colecao" id="colecao" aria-labelledby="colecao-titulo">
     <div class="colecao-cab">
-      <h2 id="colecao-titulo">[Título da <em>coleção</em>]</h2>
+      <h2 id="colecao-titulo" data-kit="split" data-entrada="nenhuma">[Título da <em>coleção</em>]</h2>
       <p>[Frase de apoio]</p>
     </div>
     <div class="trilho-janela">
@@ -91,7 +98,7 @@
 
   <!-- NÚMEROS: seção escura de contraste (paleta escura da skill) -->
   <section class="escura" id="numeros" aria-labelledby="numeros-titulo">
-    <h2 id="numeros-titulo">[Título da <em>seção escura</em>]</h2>
+    <h2 id="numeros-titulo" data-kit="split" data-entrada="nenhuma">[Título da <em>seção escura</em>]</h2>
     <ul class="numeros" aria-label="Números">
       <li><span class="num" data-n="0" data-suf="">0</span> [legenda 1: número real do cliente]</li>
       <li><span class="num" data-n="0" data-suf="">0</span> [legenda 2]</li>
@@ -101,7 +108,7 @@
 
   <!-- PASSOS: lista editorial, sem ícones em cards -->
   <section class="passos" aria-labelledby="passos-titulo">
-    <h2 id="passos-titulo">[Como <em>funciona</em>]</h2>
+    <h2 id="passos-titulo" data-kit="split" data-entrada="nenhuma">[Como <em>funciona</em>]</h2>
     <ul class="passos-lista">
       <li><h3>[Passo 1]</h3><p>[Descrição]</p></li>
       <li><h3>[Passo 2]</h3><p>[Descrição]</p></li>
@@ -109,20 +116,32 @@
     </ul>
   </section>
 
+  <!-- kit:lista-imagem -->
+  <!-- ÍNDICE (kit base): lista com imagem que aparece no hover; projetos, produtos ou serviços reais -->
+  <section class="indice" id="indice" aria-labelledby="indice-titulo">
+    <h2 id="indice-titulo" data-kit="split" data-entrada="nenhuma">[Título do índice]</h2>
+    <ul class="kit-lista" data-kit="lista-imagem">
+      <li><a href="#contato" data-imagem="img/[item-1].webp" data-cursor="Ver"><span class="kit-lista-titulo">[Item 1]</span><span class="kit-lista-meta">[ano · tipo]</span></a></li>
+      <li><a href="#contato" data-imagem="img/[item-2].webp" data-cursor="Ver"><span class="kit-lista-titulo">[Item 2]</span><span class="kit-lista-meta">[ano · tipo]</span></a></li>
+      <li><a href="#contato" data-imagem="img/[item-3].webp" data-cursor="Ver"><span class="kit-lista-titulo">[Item 3]</span><span class="kit-lista-meta">[ano · tipo]</span></a></li>
+    </ul>
+  </section>
+  <!-- /kit:lista-imagem -->
+
   <!-- CONTATO: a ação principal -->
   <section class="contato" id="contato" aria-labelledby="contato-titulo">
-    <h2 id="contato-titulo">[Chamada <em>final.</em>]</h2>
+    <h2 id="contato-titulo" data-kit="split" data-entrada="nenhuma">[Chamada <em>final.</em>]</h2>
     <div class="contato-grade">
       <div><p class="contato-rotulo">[Endereço ou canal]</p><p>[Texto]</p></div>
       <div><p class="contato-rotulo">[Horário ou prazo]</p><p>[Texto]</p></div>
-      <div class="contato-acao"><a class="botao botao-grande" href="#contato">[Ação principal]</a><p class="contato-nota">[Nota curta]</p></div>
+      <div class="contato-acao"><a class="botao botao-grande" href="#contato" data-kit="magnetico"><span class="kit-magnetico-texto">[Ação principal]</span></a><p class="contato-nota">[Nota curta]</p></div>
     </div>
   </section>
 </main>
 
-<footer class="rodape">
-  <p class="rodape-marca" aria-hidden="true">{{NOME}}</p>
-  <div class="rodape-linha"><p>© {{ANO}} {{NOME}}</p><p>[Créditos das imagens e licenças, se houver]</p></div>
+<footer class="rodape" data-kit="rodape">
+  <p class="rodape-marca kit-rodape-palavra">{{NOME}}</p>
+  <div class="rodape-linha"><p>© {{ANO}} {{NOME}}</p><p>[Créditos das imagens e licenças, se houver]</p><a class="kit-rodape-topo" href="#inicio">Voltar ao topo</a></div>
 </footer>
 </body>
 </html>

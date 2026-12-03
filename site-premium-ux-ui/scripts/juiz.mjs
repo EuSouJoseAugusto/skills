@@ -1,8 +1,9 @@
 // Prepara o material do JUIZ AWWWARDS (references/juiz.md): 6 a 8 telas-chave em 1440x900 e 390x844, uma folha única e os fatos medidos.
-// Uso (site que rola):   node scripts/juiz.mjs <url> [--saida ./juiz] [--telas 7] [--espera 4000] [--nome "Marca"]
+// Uso (site que rola):   node scripts/juiz.mjs <url> [--saida ./juiz] [--telas 7] [--quadros 14] [--espera 4000] [--nome "Marca"]
 // Uso (palco fixo, sem rolagem, ex. GQ Lab e Cartier): passe os passos do palco.cjs depois de --palco:
 //   node scripts/juiz.mjs http://localhost:3007/ --saida ./juiz --palco ".ativar" passo:3 passo:8 passo:13 passo:20 passo:25 passo:33 passo:40
 //   (o 1º item depois de --palco é o seletor clicado antes de tudo; use "" se não houver. O comando de cada site está no CLAUDE.md dele, em "Capturas-alvo".)
+// Coerência da experiência: tiras/<d|m>-cenaN.jpg (quadros de cada cena guiada pela rolagem, desktop e celular), cortes e picos do arquivo de vídeo (ffmpeg) e ritmo das seções, em fatos.md.
 // Saída em <saida>/: folha.jpg (o que o juiz olha), telas/d-*.jpg e m-*.jpg (detalhe), fatos.json, fatos.md e PEDIDO-AO-JUIZ.md (texto pronto para o subagente).
 // Exige playwright-core (PLAYWRIGHT_CORE=caminho, ou no projeto) ou o pacote playwright, e Chrome/Chromium (CHROME=caminho se não achar).
 import { createRequire } from 'node:module';
@@ -11,6 +12,7 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { analisarVideo, resumoContinuidade } from './continuidade-video.mjs';
 
 const AQUI = path.dirname(fileURLToPath(import.meta.url));
 const av = process.argv.slice(2);
@@ -104,7 +106,44 @@ async function fecharAvisos(p) {
   await p.waitForTimeout(700);
 }
 
-const fatos = { url, nome, data: new Date().toISOString().slice(0, 10), modo: palco ? 'palco' : 'rolagem', desktop: null, celular: null, errosConsole: [], alvosPequenosCelular: 0 };
+const fatos = { url, nome, data: new Date().toISOString().slice(0, 10), modo: palco ? 'palco' : 'rolagem', desktop: null, celular: null, errosConsole: [], alvosPequenosCelular: 0, cenas: [], ritmo: [] };
+const Q = Math.min(16, Math.max(8, +args.quadros || 14)); // quadros por tira de cena
+const pastaTiras = path.join(saida, 'tiras'); fs.rmSync(pastaTiras, { recursive: true, force: true }); fs.mkdirSync(pastaTiras, { recursive: true });
+
+// cenas guiadas pela rolagem: [data-scroll-cena] (módulo 11) e trechos fixados (pin) com vídeo, canvas ou imagem grande
+function acharCenas() {
+  const abs = u => { try { return u ? new URL(u, location.href).href : null; } catch { return null; } };
+  const out = [], vistos = new Set();
+  const cands = [...document.querySelectorAll('[data-scroll-cena]'), ...[...document.querySelectorAll('.pin-spacer')].filter(s => !s.querySelector('[data-scroll-cena]') && s.querySelector('video, canvas, img'))];
+  for (const el of cands) {
+    if (vistos.has(el)) continue; vistos.add(el);
+    const r = el.getBoundingClientRect(), ini = Math.max(0, Math.round(r.top + scrollY - innerHeight * .1)), fim = Math.round(r.top + scrollY + Math.max(r.height - innerHeight, innerHeight * .5));
+    if (r.height < innerHeight * .9) continue;
+    const v = el.querySelector('video'), s = v?.querySelector('source');
+    const limpo = u => u && !u.startsWith('blob:') ? abs(u) : null;
+    out.push({ nome: (el.id || (typeof el.className === 'string' && el.className.split(' ')[0]) || el.tagName.toLowerCase()).slice(0, 24), ini, fim: Math.min(fim, document.documentElement.scrollHeight - innerHeight),
+      srcD: v ? abs(v.dataset.src) || limpo(s?.src) || limpo(v.currentSrc) || limpo(v.getAttribute('src')) : null, srcM: v ? abs(v.dataset.srcMovel) : null });
+  }
+  return out;
+}
+
+// ritmo: depois da abertura e da primeira cena, cada seção ainda dá motivo para rolar? (mídia, gesto, cena) ou é só texto/formulário?
+function medirRitmo() {
+  const secs = [...document.querySelectorAll('main > section, main > div, main > article, body > section, body > footer, main ~ footer')].filter(s => s.getBoundingClientRect().height > 200 && !s.closest('[data-abertura]'));
+  return secs.slice(0, 20).map((s, i) => {
+    const midia = [...s.querySelectorAll('img, video, canvas, picture, svg')].filter(m => { const r = m.getBoundingClientRect(); return r.width * r.height > innerWidth * innerHeight * .04; }).length;
+    const gesto = !!(s.matches('[data-scroll-cena], [data-kit]') || s.querySelector('[data-scroll-cena], [data-kit], .pin-spacer') || s.closest('.pin-spacer') || [...s.querySelectorAll('*')].slice(0, 400).some(e => e.getAnimations?.().length));
+    const form = !!s.querySelector('form, input, textarea, select');
+    return { n: i + 1, id: (s.id || (typeof s.className === 'string' && s.className.split(' ')[0]) || s.tagName.toLowerCase()).slice(0, 24), palavras: (s.innerText || '').split(/\s+/).filter(Boolean).length, midia, gesto, form, soTexto: !midia && !gesto };
+  });
+}
+
+// tira: quadros em ordem numa imagem só (7 por linha), com o número de cada quadro
+async function montarTira(quadros, arq, titulo, col, w) {
+  const html = `<!doctype html><meta charset="utf-8"><body style="margin:0;background:#111;color:#eee;font:12px system-ui;padding:8px;width:${col * (w + 6) + 10}px"><div style="margin:0 0 6px;font-weight:600">${titulo}</div><div style="display:grid;grid-template-columns:repeat(${col},${w}px);gap:6px">${quadros.map((b, i) => `<figure style="margin:0;position:relative"><img src="data:image/jpeg;base64,${b}" style="width:${w}px;display:block"><figcaption style="position:absolute;left:0;top:0;background:#000c;color:#ff0;padding:0 4px">${i + 1}</figcaption></figure>`).join('')}</div></body>`;
+  const pg = await navegador.newPage({ viewport: { width: col * (w + 6) + 10, height: 10 } }); await pg.setContent(html, { waitUntil: 'load' });
+  await pg.screenshot({ path: arq, type: 'jpeg', quality: 72, fullPage: true }); await pg.close();
+}
 const VIEWS = [['d', 1440, 900], ['m', 390, 844]];
 const SEL = 'main > section, main > footer, body > section, body > footer, main > div[id], main > article, body > main > *';
 
@@ -130,6 +169,23 @@ for (const [pref, w, h] of VIEWS) {
       await p.screenshot({ path: path.join(pastaTelas, `${pref}-${String(i + 1).padStart(2, '0')}-${q.nome}.jpg`), type: 'jpeg', quality: 70 });
       if (i === 0) await fecharAvisos(p); // a 1ª tela mostra o aviso de cookies (primeira impressão real); as outras, o conteúdo
     }
+    // ---- coerência da experiência: tiras de quadros de cada cena guiada pela rolagem (o que o visitante vê, do início ao fim da cena) ----
+    const cenas = await p.evaluate(acharCenas);
+    for (const [k, c] of cenas.slice(0, 4).entries()) {
+      const quadros = [];
+      for (let j = 0; j < Q; j++) {
+        const y = Math.round(c.ini + (c.fim - c.ini) * j / (Q - 1));
+        await p.evaluate(y => window.scrollTo(0, y), y); await p.mouse.wheel(0, 1); await p.waitForTimeout(650);
+        quadros.push((await p.screenshot({ type: 'jpeg', quality: 55 })).toString('base64'));
+      }
+      const arq = path.join(pastaTiras, `${pref}-cena${k + 1}.jpg`);
+      await montarTira(quadros, arq, `${pref === 'd' ? 'Desktop' : 'Celular'} · cena ${k + 1} (${c.nome}) · ${Q} quadros do início ao fim da rolagem`, pref === 'd' ? 7 : 7, pref === 'd' ? 300 : 150);
+      // o arquivo de vídeo da cena (desktop e celular podem ser arquivos diferentes): cortes, picos e saltos de luz medidos no ffmpeg
+      const src = pref === 'd' ? c.srcD : (c.srcM || c.srcD);
+      const cont = src ? analisarVideo(src, { saida: pastaTiras, nome: `${pref}-cena${k + 1}-arquivo`, quadros: 16 }) : null;
+      fatos.cenas.push({ vista: pref, cena: k + 1, nome: c.nome, telasDeRolagem: +((c.fim - c.ini) / h).toFixed(1), tira: arq, video: src || null, continuidade: cont });
+    }
+    if (pref === 'd') fatos.ritmo = await p.evaluate(medirRitmo);
   }
   await p.close();
 }
@@ -187,13 +243,22 @@ const md = [`# Fatos medidos: ${nome}`, '', `URL: ${url} · ${fatos.data} · mod
   linha('Rolagem horizontal no celular', c.rolagemHorizontal ? 'SIM' : 'não'),
   linha('Alvos de toque < 44 px no celular', fatos.alvosPequenosCelular),
   linha('Erros no console', fatos.errosConsole.length ? fatos.errosConsole.slice(0, 5).join(' / ') : 'nenhum'), ''].join('\n');
-fs.writeFileSync(path.join(saida, 'fatos.md'), md);
+// coerência: cenas guiadas pela rolagem, continuidade medida no ffmpeg e ritmo das seções
+const recuo = t => t.split("\n").join("\n  ");
+const linhaCena = c => `- **${c.vista === 'd' ? 'Desktop' : 'Celular'} · cena ${c.cena}** (${c.nome}, ${c.telasDeRolagem} telas de rolagem): tira ${path.basename(c.tira)}` + (c.continuidade ? "\n  " + recuo(resumoContinuidade(c.continuidade)) : c.video ? '' : "\n  (arquivo de vídeo não achado: canvas ou blob; julgue só pela tira)");
+const cenasMd = fatos.cenas.length ? ['', '## Cenas guiadas pela rolagem (tiras em tiras/)', '', ...fatos.cenas.map(linhaCena)] : ['', '## Cenas guiadas pela rolagem', '', 'Nenhuma cena guiada pela rolagem foi achada (sem [data-scroll-cena] nem trecho fixado com mídia).'];
+const ritmoMd = fatos.ritmo.length ? ['', '## Ritmo depois da abertura (seção a seção, em ordem)', '', '| # | Seção | Palavras | Mídia grande | Gesto | Formulário | Só texto? |', '|---|---|---|---|---|---|---|', ...fatos.ritmo.map(x => `| ${x.n} | ${x.id} | ${x.palavras} | ${x.midia} | ${x.gesto ? 'sim' : 'não'} | ${x.form ? 'sim' : 'não'} | ${x.soTexto ? 'SIM' : 'não'} |`), '', `Seções só de texto/formulário sem gesto: ${fatos.ritmo.filter(x => x.soTexto).length} de ${fatos.ritmo.length}. "Gesto" é detecção de DOM (animação, trecho fixado, módulo do kit): confirme nas telas.`] : [];
+fs.writeFileSync(path.join(saida, 'fatos.md'), md + cenasMd.join("\n") + "\n" + ritmoMd.join("\n") + "\n");
+const tirasPedido = fatos.cenas.length ? fatos.cenas.map(c => '- Tira de quadros (' + (c.vista === 'd' ? 'desktop' : 'celular') + ', cena ' + c.cena + ', ' + c.nome + '): ' + c.tira).join(String.fromCharCode(10)) : '- (nenhuma cena guiada pela rolagem foi achada: o critério Coerência julga as telas e o ritmo)';
 const pedido = `Você é o JUIZ AWWWARDS desta skill. Leia ${path.resolve(AQUI, '..', 'references', 'juiz.md')} inteiro e siga-o à risca.
 Material (não abra o código do site):
 - Folha única: ${path.join(saida, 'folha.jpg')}
 - Telas em tamanho real, para conferir detalhe: ${pastaTelas}/ (d-* desktop 1440x900, m-* celular 390x844)
+${tirasPedido}
 - Fatos medidos: ${path.join(saida, 'fatos.md')}
-${args.direcao && fs.existsSync(path.resolve(args.direcao)) ? `- Direção criativa declarada: ${path.resolve(args.direcao)}\n` : ''}Devolva exatamente o formato de saída do juiz.md (tabela de notas, média ponderada, veredito e correções ordenadas por impacto).
+${args.direcao && fs.existsSync(path.resolve(args.direcao)) ? '- Direção criativa declarada: ' + path.resolve(args.direcao) + String.fromCharCode(10) : ''}Julgue também a COERÊNCIA DA EXPERIÊNCIA (critério 4 do juiz.md): abra cada tira de quadros, confira os cortes e picos do fatos.md, compare desktop e celular e o ritmo das seções. Meta: uma experiência visual, não um site.
+Devolva exatamente o formato de saída do juiz.md (tabela de notas com a coluna de Coerência, média ponderada, veredito e correções ordenadas por impacto).
 `;
 fs.writeFileSync(path.join(saida, 'PEDIDO-AO-JUIZ.md'), pedido);
-console.log(`Juiz: ${telas.length} telas em ${pastaTelas}\nFolha: ${path.join(saida, 'folha.jpg')}\nFatos: ${path.join(saida, 'fatos.md')}\nPedido pronto para o subagente: ${path.join(saida, 'PEDIDO-AO-JUIZ.md')}`);
+console.log(`Juiz: ${telas.length} telas em ${pastaTelas}
+Tiras de quadros: ${fatos.cenas.length} em ${pastaTiras}\nFolha: ${path.join(saida, 'folha.jpg')}\nFatos: ${path.join(saida, 'fatos.md')}\nPedido pronto para o subagente: ${path.join(saida, 'PEDIDO-AO-JUIZ.md')}`);

@@ -3,7 +3,8 @@
 // Uso:
 //   node criar-projeto.mjs --stack html|next --nome "Marca" --tema "cafeteria artesanal" --adjetivos "elegante,raro" --publico "..." \
 //        --descricao "frase de até 155 caracteres" --saida ./meu-site [--recursos "tipografia,scroll"] [--cores "fundo=#..,texto=#..,acento=#.."] [--fontes "Título,Corpo,Detalhe"]
-//        [--entrada sobe|desce|da-esquerda|da-direita|opacidade|nenhuma] [--porta 3005] [--instalar]
+//        [--entrada sobe|desce|da-esquerda|da-direita|opacidade|nenhuma] [--porta 3005] [--sem-kit cursor,marquee|tudo] [--instalar]
+// --sem-kit: o kit base (references/kit-base.md, módulos 12–22) entra por padrão; desligue item por item (ids: node kit.mjs --listar).
 // Com --instalar roda npm install (e o build, no HTML). Sem ele, só gera os arquivos.
 // --entrada: direção em que títulos, itens e o hero entram (data-entrada no <html>); escolha a que a ideia central pede. Padrão: sobe.
 // --porta: porta do servidor (HTML: npm run serve; Next: npm run dev/start). Padrão 3001 (HTML) ou 3000 (Next).
@@ -11,6 +12,7 @@ import { execFileSync } from 'node:child_process';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { montarKit, KIT } from './kit.mjs';
 
 const AQUI = path.dirname(fileURLToPath(import.meta.url));
 const RAIZ = path.join(AQUI, '..');
@@ -96,6 +98,10 @@ const tokensDestino = stack === 'next' ? path.join(saida, 'app', 'tokens.css') :
 fs.writeFileSync(tokensDestino, tokens);
 const alvos = stack === 'next' ? ['app/layout.js', 'app/page.js', 'components/Abertura.js', 'package.json'] : ['public/index.html', 'package.json', 'servir.mjs'];
 alvos.forEach(a => trocar(path.join(saida, a)));
+// kit base obrigatório (references/kit-base.md): módulos 12–22 ligados por padrão; --sem-kit "cursor,marquee" desliga item por item ("tudo" desliga todos)
+const kit = montarKit({ stack, saida, sem: args['sem-kit'] });
+console.log(`   kit base: ${kit.ligados.length} de ${KIT.itens.length} itens ligados${kit.desligados.length ? ` (desligados: ${kit.desligados.join(', ')})` : ''}`);
+if (kit.ligados.length < KIT.minimo) console.log(`   AVISO: com menos de ${KIT.minimo} itens do kit o verificar-site.mjs reprova (kit-incompleto). Registre o motivo em design/DECISOES.md.`);
 const pkg = path.join(saida, 'package.json'); let pj = fs.readFileSync(pkg, 'utf8'); fs.writeFileSync(pkg, pj.replace('"name": "projeto-base"', `"name": "${String(args.nome).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'site'}"`));
 
 console.log('5/5 ' + (args.instalar ? 'Instalando dependências' : 'Pronto (sem instalar)'));
@@ -104,4 +110,5 @@ if (args.instalar) {
   execFileSync(npm, ['install', '--no-audit', '--no-fund'], { cwd: saida, stdio: 'inherit', shell: process.platform === 'win32' });
   if (stack === 'html') execFileSync(npm, ['run', 'build'], { cwd: saida, stdio: 'inherit', shell: process.platform === 'win32' });
 }
-console.log(`\nProjeto em ${saida}\nPróximos passos:\n 1. Troque todo texto [entre colchetes] por conteúdo real do cliente (o verificador reprova placeholders).\n 2. Aplique as escolhas do brief (estilo, referência) e os componentes das plataformas (references/componentes-plataformas.md).\n 3. ${stack === 'html' ? 'npm run build && npm run serve' : 'npm run dev  (ou npm run build && npm start)'}   (porta ${porta}; o servidor HTML pula para a seguinte se ela estiver ocupada e diz qual usou)\n 4. node ${path.join(AQUI, 'verificar-site.mjs')} http://localhost:${porta}/ --saida ./verificacao\n 5. Gestos prontos: ${path.join(RAIZ, 'starters', 'modulos', 'README.md')} (abertura já incluída no starter; giro por quadros, trecho fixo, galeria horizontal, meio-tom, vidro, cursor, tour, configurador).\n Entrada dos elementos: "${entrada}" (troque em data-entrada no <html> ou num elemento).`);
+console.log(`\nProjeto em ${saida}\nPróximos passos:\n 1. Troque todo texto [entre colchetes] por conteúdo real do cliente (o verificador reprova placeholders).\n 2. Aplique as escolhas do brief (estilo, referência) e os componentes das plataformas (references/componentes-plataformas.md).\n 3. ${stack === 'html' ? 'npm run build && npm run serve' : 'npm run dev  (ou npm run build && npm start)'}   (porta ${porta}; o servidor HTML pula para a seguinte se ela estiver ocupada e diz qual usou)\n 4. node ${path.join(AQUI, 'verificar-site.mjs')} http://localhost:${porta}/ --saida ./verificacao\n 5. Kit base ligado (references/kit-base.md): troque os [itens] da faixa e do índice; imagens do índice em public/img/.
+ 6. Gestos prontos: ${path.join(RAIZ, 'starters', 'modulos', 'README.md')} (abertura já incluída no starter; giro por quadros, trecho fixo, galeria horizontal, meio-tom, vidro, cursor, tour, configurador).\n Entrada dos elementos: "${entrada}" (troque em data-entrada no <html> ou num elemento).`);

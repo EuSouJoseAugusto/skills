@@ -29,7 +29,7 @@ node recapturar.mjs --slug bennett-and-clive --espera 12000 --pontos 5 --folha  
 node recapturar.mjs --slug bennett-and-clive --largura 390 --pontos 4 --folha   # celular
 node recapturar.mjs --url https://exemplo.com --nome ref-nova                    # site que não está no acervo
 ```
-Espera o intro terminar (a página para de mudar) e grava `recaptura-d-1..N.jpg` (e `recaptura-m-*.jpg`) na pasta do site, sem sobrescrever nada. Abra **só a folha** (`recaptura-d-folha.jpg`, `recaptura-m-folha.jpg`): uma leitura no lugar de 5 a 10 imagens (economia de tokens). O que aparece depois do intro é o layout real (hero, ordem das seções, ritmo). Em 1 minuto por site, evita decidir olhando uma tela de carregamento.
+Espera o **preloader sumir**, a página parar de mudar e **rola a página inteira uma vez** (`--sem-rolar` desliga) antes de capturar, e grava `recaptura-d-1..N.jpg` (e `recaptura-m-*.jpg`) na pasta do site, sem sobrescrever nada. Abra **só a folha** (`recaptura-d-folha.jpg`, `recaptura-m-folha.jpg`): uma leitura no lugar de 5 a 10 imagens (economia de tokens). O que aparece depois do intro é o layout real (hero, ordem das seções, ritmo). Em 1 minuto por site, evita decidir olhando uma tela de carregamento.
 
 ## Camada 3 — Análise (o que realmente se aprende)
 Abra as folhas de **1 ou 2 sites** (até 4 se o usuário pedir) e preencha, para cada um, em poucas linhas (modelo em `brief.json > secoes`):

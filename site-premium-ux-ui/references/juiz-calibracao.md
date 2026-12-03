@@ -41,3 +41,41 @@ Notas da rodada 5 por critério (Design / Usabilidade / Criatividade / Conteúdo
 
 ## Quando recalibrar
 Ao mudar âncoras ou tetos do `juiz.md`: repita com V (TAINÁ), Y (AURA) e Z (degradado, recriado como descrito acima). A ordem tem que se manter, e Z precisa ficar ≤ 5,5.
+
+---
+
+## Calibração da Coerência da experiência (2026-12-01)
+
+Critério novo (peso 25%, liberação exige ≥ 7): julga se vídeos, 3D, componentes e conteúdo formam **um mundo só**. **Não passe estes casos ao juiz.** Eles separam coerente de incoerente e servem de régua para quem mantém a skill; recalibre com tiras reais quando houver sites novos.
+
+### Caso A · A janela que surge na parede (incoerente, teto 4)
+Vídeo de IA do hotel Alto Neblina, versão celular, ligado à rolagem: a câmera sobe a montanha e se aproxima do hotel; num ponto **surge uma janela do nada na parede** e o vídeo "entra" nela. Na tira de quadros (números ilustrativos), dois quadros vizinhos mostram a fachada lisa e, no seguinte, uma janela que não existia, com o interior em outra luz. Depois da abertura, o site só tem texto, informações, formulários e poucas imagens.
+- **Por que reprova:** (a) elemento que surge do nada e câmera entrando num lugar que não existia → teto 4; (d) o resto do site não dá motivo para rolar → teto 6 (vale o menor, 4).
+- **Medida esperada:** o `continuidade-video.mjs` marca pico local (score alto isolado) ou salto de luz no quadro da janela, mas **não** classifica sozinho: quem decide é o olho na tira. Fato sem tira não aplica teto.
+- **Correção esperada:** regerar o trecho como um plano contínuo (a câmera passa por uma janela que já existe desde o primeiro quadro, ou o vídeo para na fachada e a cena seguinte nasce de um recurso do mesmo mundo), e dar um gesto a cada seção seguinte.
+
+### Caso B · Mesmo vídeo, câmera que continua (coerente, 7 a 8)
+Vídeo de rolagem em que o objeto-herói (um relógio) gira, se abre e se reconstrói num único plano: no quadro 1 e no 14 é o mesmo relógio, mesma luz quente de lado, mesmo grão; o texto de cada capítulo vem dos componentes do kit (split nos títulos, marquee, cursor próprio) na mesma paleta; no celular, o mesmo vídeo em 9:16 gerado do mesmo plano, mesmo objeto. Cada seção seguinte tem um gesto (revelação, lista com imagem, trecho fixo).
+- **Medida esperada:** sem corte, sem pico fora do giro, nenhum salto de luz; a tira mostra a evolução contínua.
+- **Nota esperada em Coerência:** 7 se tudo combina; 8 se a transição entre cenas é parte da história.
+
+### Caso C · Corte seco entre duas cenas (teto 5)
+Duas cenas encadeadas com **troca de plano**: o quadro 8 está no deserto e o 9 num estúdio, com o produto em outro ângulo. O `fatos.md` marca corte (scene score ≥ 0,20; um corte entre cenas escuras parecidas mediu 0,31; cortes entre cenas muito diferentes devem dar mais, mas isso não foi medido aqui). Mesmo que cada cena seja linda, o vídeo de rolagem é **um plano só**.
+
+### Caso D · O produto muda de desenho (teto 5)
+O relógio tem 3 ponteiros no vídeo do hero, 2 no vídeo da segunda cena e coroa em outro lado no celular. Nenhum corte, nenhum pico: a medida do ffmpeg não pega. Só a tira lado a lado de desktop e celular mostra. **Lição:** o ffmpeg mede mudança de imagem, não identidade de objeto; a consistência do objeto é julgamento visual.
+
+### Caso E · Vídeo lindo, resto é formulário (teto 6; se for só a abertura, 4)
+Cena de rolagem excelente seguida por 5 seções de texto, tabela de preços e formulário, sem nenhum gesto. A tabela de ritmo marca "só texto" em todas. Teste final: é um site, não uma experiência.
+
+### Caso F · Estilos diferentes (teto 6)
+Vídeo ultrarrealista quente, produto 3D em Three.js com material plástico e luz fria, componentes do kit em cores neon. Cada um bom isolado; juntos, três mundos.
+
+### Como recalibrar (quando houver material)
+1. Gere as tiras com `juiz.mjs` em 3 sites: um coerente (B), um com janela ou corte (A, C) e um só de texto (E). Anonimize.
+2. Um subagente **novo** por site, só com `juiz.md` e o material.
+3. Esperado: coerente ≥ 7 em Coerência; A ≤ 4; C ≤ 5; E ≤ 6. Fora disso, ajuste os tetos ou o limite de corte do `continuidade-video.mjs` (hoje 0,20).
+
+### O que foi e o que não foi calibrado
+- **Medido:** o `continuidade-video.mjs` em 3 vídeos reais (cena contínua do módulo 11 sem corte e sem pico; um corte inserido de propósito, score 0,309; o vídeo de prévia do teste cego r3, corte em 2,76 s, score 0,204). Isto calibrou o limite de 0,20.
+- **Não rodado:** nenhum subagente juiz com o critério novo (os casos A a F são descrição, não notas medidas). Os tetos são hipóteses até a primeira rodada real.

@@ -9,7 +9,7 @@
 | 2. Direção criativa | [direcao-criativa.md](direcao-criativa.md), [abertura.md](abertura.md) (roteiro obrigatório), [anti-cliches.md](anti-cliches.md) (cara de IA), [identidade.md](identidade.md) (ficha + registro), [base-design-completo/](base-design-completo/) | |
 | 3. Estudo de referências | [pesquisa.md](pesquisa.md) (camadas 2 e 3), [../replica/PROTOCOLO.md](../replica/PROTOCOLO.md) (réplica), [../replica/README.md](../replica/README.md) (ferramentas) | `replica/ferramentas/estudar3.cjs`, `secoes.cjs`, `palco.cjs` |
 | Modelos | [modelos.md](modelos.md) (modelo e esforço por etapa) | — |
-| 4. Construção | [video-ia-scroll.md](video-ia-scroll.md) (caminho padrão: vídeo de IA ligado à rolagem, cenas encadeadas, Flow MCP), [video-fundo.md](video-fundo.md), [construcao.md](construcao.md), [elementos.md](elementos.md), [componentes-plataformas.md](componentes-plataformas.md), [plataformas.md](plataformas.md), [pipeline-3d.md](pipeline-3d.md), [3d-leve.md](3d-leve.md), [aprovacoes.md](aprovacoes.md), [padroes.md](padroes.md), [padroes-ux.md](padroes-ux.md), [../starters/modulos/README.md](../starters/modulos/README.md) | `criar-projeto.mjs`, `baixar-fontes.mjs`, `tematizar.mjs`, `buscar-fotos-livres.mjs`, `estado-3d.mjs`, `blender/vistas.py`, `capturar-vistas-three.mjs`, `comparar-vistas.mjs`, `verificar-3d.mjs` |
+| 4. Construção | [video-ia-scroll.md](video-ia-scroll.md) (caminho padrão: vídeo de IA ligado à rolagem, cenas encadeadas, Flow MCP), [video-fundo.md](video-fundo.md), [construcao.md](construcao.md), [elementos.md](elementos.md), [kit-base.md](kit-base.md) (**kit obrigatório**), [catalogo-animista.md](catalogo-animista.md), [icones-e-funcionais.md](icones-e-funcionais.md), [componentes-plataformas.md](componentes-plataformas.md), [plataformas.md](plataformas.md), [pipeline-3d.md](pipeline-3d.md), [3d-leve.md](3d-leve.md), [aprovacoes.md](aprovacoes.md), [padroes.md](padroes.md), [padroes-ux.md](padroes-ux.md), [../starters/modulos/README.md](../starters/modulos/README.md) | `criar-projeto.mjs`, `baixar-fontes.mjs`, `tematizar.mjs`, `buscar-fotos-livres.mjs`, `estado-3d.mjs`, `blender/vistas.py`, `capturar-vistas-three.mjs`, `comparar-vistas.mjs`, `verificar-3d.mjs` |
 | 5. Portões | [revisao-final.md](revisao-final.md), [rubrica.md](rubrica.md), [juiz.md](juiz.md), [juiz-calibracao.md](juiz-calibracao.md) (não passar ao juiz), [../replica/PROTOCOLO.md](../replica/PROTOCOLO.md) §5.5 | `verificar-site.mjs`, `juiz.mjs`, `replica/ferramentas/fidelidade.py` |
 | 6. Entrega e imagens | [entrega.md](entrega.md), [../galeria/IMAGENS-PARA-GERAR.md](../galeria/IMAGENS-PARA-GERAR.md) | |
 
@@ -22,12 +22,16 @@
 | `escolher-estilo.mjs` | estilo principal e secundário (10 estilos) |
 | `gerar-paleta.mjs` | paleta OKLCH com contraste, por tema e tom |
 | `montar-brief.mjs` | `brief.json` + `tokens.css` + fontes por estilo |
-| `criar-projeto.mjs` | projeto do zero: brief, tokens, `--cores`, fontes locais, paleta escura, projeto-base, `--entrada`, `--porta` |
+| `criar-projeto.mjs` | projeto do zero: brief, tokens, `--cores`, fontes locais, paleta escura, projeto-base, `--entrada`, `--porta`, **kit base ligado** (`--sem-kit item,item` desliga) |
+| `kit.mjs` | copia e liga os módulos 12–22 num projeto (`--listar`, `--sem-kit`); lê `starters/modulos/kit.json` |
+| `escolher-componentes.mjs` | ponte acervo → biblioteca: um componente por seção, a partir do tipo e das referências, em `brief.json > secoes[].componente` |
+| `detectar-componentes.mjs` | detecta os itens do kit numa página (usado pelo verificador e pela coleta do acervo) |
+| `continuidade-video.mjs` | cortes, picos e saltos de luz de um vídeo (ffmpeg) + tira de quadros: continuidade da cena de rolagem |
 | `baixar-fontes.mjs` | fontes do Google no próprio site (woff2 latin + `fonts.css` + preload) |
 | `revisar-video.mjs` | qualidade (VMAF ≥ 95), emendas (SSIM ≥ 0,95) e ritmo com tabela para scrub linear |
-| `verificar-site.mjs` | portão automático em 1440, 768 e 390 px (lista em `rubrica.md` §6); espera a abertura, reprova sem roteiro, mede a cara de IA, compara a identidade com `registro/identidades.json` (`--projeto`, `--registrar`, `--sem-roteiro`); avisa efeitos caros e mostra o índice de CPU no Lighthouse |
+| `verificar-site.mjs` | portão automático em 1440, 768 e 390 px (lista em `rubrica.md` §6); espera a abertura, reprova sem roteiro, mede a cara de IA, compara a identidade com `registro/identidades.json` (`--projeto`, `--registrar`, `--sem-roteiro`); **conta o kit base (mínimo 6), hover e foco, transição de páginas, escala tipográfica e a folha `--referencia`** (`--sem-kit` para exemplos); avisa efeitos caros e mostra o índice de CPU no Lighthouse |
 | `escolhas.mjs` | página visual das escolhas: 3 estilos com fotos da base (`base-estilos/img/`) e paletas em quadradinhos com hex (`--servir`) |
-| `juiz.mjs` | material do juiz: folha de 6 a 8 telas, fatos medidos e `PEDIDO-AO-JUIZ.md` |
+| `juiz.mjs` | material do juiz: folha de 6 a 8 telas, **tiras de quadros por cena (desktop e celular)**, fatos medidos (cortes, ritmo) e `PEDIDO-AO-JUIZ.md` |
 | `tematizar.mjs` | cores por papel e temas `?tema=` com a mesma luminância |
 | `gerar-pacote.mjs` | pacote liberável de um site da galeria (CLAUDE.md, `PROMPT-DE-USO.md`) |
 | `buscar-fotos-livres.mjs` | fotos de licença aberta, com crédito |
@@ -49,7 +53,7 @@
 | Pasta | O que tem |
 |---|---|
 | `starters/html`, `starters/next` | projetos-base (HTML + CSS + JS + GSAP; Next.js + GSAP) |
-| `starters/modulos/` | 11 módulos: giro por quadros, trecho fixo, galeria horizontal, meio-tom, vidro, cursor, elemento 3D, tour com pontos, configurador, **abertura** e **vídeo no scroll** |
+| `starters/modulos/` | 22 módulos: os 11 de gesto (giro por quadros, trecho fixo, galeria horizontal, meio-tom, vidro, cursor, elemento 3D, tour, configurador, **abertura**, **vídeo no scroll**) e o **kit base 12–22** (preloader com contador, transição, split, revela, magnético, cursor próprio, marquee, lista com imagem, grão, grid, rodapé), HTML e Next |
 | `docs/` | histórico da construção da skill (`STATUS-SKILL.md`, `PROMPT-FINALIZAR-SKILL.md`, `ROADMAP.md`): não precisa ler para usar a skill |
 | `galeria/` | 9 sites de estudo, cada um com `CLAUDE.md`, `PROMPT-DE-USO.md`, `conceito/` e `?tema=` |
 | `replica/` | protocolo de réplica, fichas dos sites, ferramentas de estudo e de fidelidade |
@@ -57,7 +61,7 @@
 | `references/base-design-completo/` | conteúdo da skill design-completo (diagnóstico, tipografia, cor, layout, componentes, motion, conversão, cara de IA, referências, implementação) |
 | `references/base-estilos/` | os 10 estilos completos (tabela comparativa e compatibilidade em `_SKILL-original.md`) |
 
-Acervo (computador do usuário; para refazer do zero veja [acervo-do-zero.md](acervo-do-zero.md)): `~/Documents/acervos-design` (scripts em `scripts/acervo/`: `listar-awwwards.mjs`, `coletar.mjs`, `extrair-estrutura.mjs`, `recapturar.mjs` (`--folha` junta as capturas numa imagem), `buscar.mjs`). O arquivo `.ignore` na raiz faz o Grep pular JS gerado e vídeos de `galeria/` e `teste-cego/`.
+Acervo (computador do usuário; para refazer do zero veja [acervo-do-zero.md](acervo-do-zero.md)): `~/Documents/acervos-design` (scripts em `scripts/acervo/`: `listar-awwwards.mjs`, `coletar.mjs`, `extrair-estrutura.mjs`, `recapturar.mjs` (espera o preloader e rola a página antes de capturar; `--folha` junta as capturas numa imagem), `buscar.mjs` (`--componente marquee,cursor`)). O arquivo `.ignore` na raiz faz o Grep pular JS gerado e vídeos de `galeria/` e `teste-cego/`.
 
 ## Limites conhecidos
 - **Base:** 1.819 sites coletados, ~884 válidos e únicos (Awwwards 150, One Page Love ~734; o resto é erro, bloqueio ou site fora do ar). A estrutura é medida por heurística de DOM em 1440 px; sites sem medida aparecem como "layout ainda não medido". A base não cresce sozinha.

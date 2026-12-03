@@ -1,5 +1,9 @@
 // Portão de qualidade automático: abre o site em 1440, 768 e 390 px e mede o que a rubrica exige. Gera relatório (md + json) e capturas.
 // Uso: node verificar-site.mjs http://localhost:3001/ [--saida ./verificacao] [--lighthouse] [--espera 1500] [--projeto nome] [--registrar nome] [--sem-roteiro]
+//        [--sem-kit] [--referencia <slug do acervo | pasta | imagem>]
+//   Kit base (references/kit-base.md): conta os itens (data-kit + detecção no DOM) e reprova com menos de 6; confere hover e foco em
+//   botões e links, transição entre páginas e escala tipográfica. --sem-kit: exemplo de módulo (não conta o kit; hover/foco viram WARN).
+//   --referencia: grava lado-a-lado.jpg (este site × a referência, 1440 e 390 px) para comparar acabamento e composição.
 //   --projeto: nome deste site (não se compara consigo no registro de identidades). --registrar: grava fontes e cores em registro/identidades.json (na entrega).
 //   --sem-roteiro: exemplo de módulo ou pedido explícito sem abertura (registre em design/DECISOES.md).
 // Exige playwright-core (instale no projeto, ou defina PLAYWRIGHT_CORE com o caminho) e Chrome/Edge/Chromium (ou CHROME=caminho).
@@ -11,6 +15,7 @@ import { execFileSync } from 'node:child_process';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
+import { detectarComponentes } from './detectar-componentes.mjs';
 
 const args = {}; const av = process.argv.slice(2); const pos = [];
 for (let i = 0; i < av.length; i++) { if (av[i].startsWith('--')) { const p = av[i + 1]; args[av[i].slice(2)] = p && !p.startsWith('--') ? av[++i] : true; } else pos.push(av[i]); }
@@ -33,6 +38,50 @@ function acharChrome() {
   const achado = cands.find(c => fs.existsSync(c)); if (!achado) throw new Error('Chrome/Edge/Chromium não encontrado. Defina CHROME=caminho.'); return achado;
 }
 const { chromium } = carregarPlaywright();
+const KIT = JSON.parse(fs.readFileSync(path.join(path.dirname(fileURLToPath(import.meta.url)), '..', 'starters', 'modulos', 'kit.json'), 'utf8'));
+
+// hover e foco: amostra de até 10 links/botões; muda algo no hover? o foco pelo teclado aparece?
+async function medirInteracao(p) {
+  const sig = el => { const pega = (e, ps) => { const s = getComputedStyle(e, ps || null); return [s.color, s.backgroundColor, s.transform, s.translate, s.scale, s.opacity, s.textDecorationLine, s.borderColor, s.boxShadow, s.filter, s.outlineStyle, s.letterSpacing, s.backgroundSize, s.clipPath].join(';'); }; return [el, ...[...el.querySelectorAll('*')].slice(0, 4)].map(e => pega(e) + '|' + pega(e, '::before') + '|' + pega(e, '::after')).join('#'); };
+  const n = await p.evaluate(() => {
+    document.querySelectorAll('[data-verif-i]').forEach(e => e.removeAttribute('data-verif-i'));
+    const ok = e => { const r = e.getBoundingClientRect(), s = getComputedStyle(e); return r.width > 8 && r.height > 8 && s.visibility !== 'hidden' && +s.opacity > .1 && !e.closest('[aria-hidden="true"], [inert], [hidden], [data-abertura], .kit-marquee-pausa'); };
+    const els = [...document.querySelectorAll('main a[href], main button, header a[href], header button, footer a[href], footer button')].filter(ok);
+    const pega = []; for (const zona of ['header', 'main', 'footer']) pega.push(...els.filter(e => e.closest(zona)).slice(0, zona === 'main' ? 6 : 2));
+    pega.slice(0, 10).forEach((e, i) => e.setAttribute('data-verif-i', i)); return Math.min(10, pega.length);
+  });
+  const hover = [];
+  for (let i = 0; i < n; i++) {
+    const loc = p.locator(`[data-verif-i="${i}"]`);
+    try {
+      await loc.scrollIntoViewIfNeeded({ timeout: 2000 }); await p.mouse.move(2, 2); await p.waitForTimeout(350);
+      const antes = await loc.evaluate(sig); const b = await loc.boundingBox(); if (!b) continue;
+      await p.mouse.move(b.x + b.width / 2, b.y + b.height / 2, { steps: 4 }); await p.waitForTimeout(500);
+      const depois = await loc.evaluate(sig);
+      hover.push({ el: await loc.evaluate(e => e.tagName.toLowerCase() + (typeof e.className === 'string' && e.className ? '.' + e.className.trim().split(/\s+/)[0] : '') + ' "' + (e.innerText || e.getAttribute('aria-label') || '').trim().slice(0, 24) + '"'), muda: antes !== depois });
+    } catch { /* coberto ou saiu da tela */ }
+  }
+  await p.mouse.move(2, 2);
+  await p.evaluate(() => { document.activeElement?.blur?.(); scrollTo(0, 0); }); await p.keyboard.press('Tab'); // modo teclado: o :focus-visible passa a valer no foco por código
+  const foco = await p.evaluate(() => {
+    const s2 = e => { const s = getComputedStyle(e); return [s.outlineStyle, s.outlineWidth, s.outlineColor, s.boxShadow, s.backgroundColor, s.color, s.textDecorationLine, s.borderColor, s.opacity, s.transform].join(';'); };
+    const els = [...document.querySelectorAll('a[href], button, input, select, textarea, [tabindex]:not([tabindex="-1"])')].filter(e => { const r = e.getBoundingClientRect(), s = getComputedStyle(e); return r.width > 1 && r.height > 1 && s.visibility !== 'hidden' && s.display !== 'none' && !e.closest('[aria-hidden="true"], [inert], [hidden]') && e.tabIndex >= 0; }).slice(0, 12);
+    const out = []; for (const e of els) { e.focus({ preventScroll: true }); const a = s2(e); e.blur(); const b = s2(e); out.push({ el: e.tagName.toLowerCase() + (typeof e.className === 'string' && e.className ? '.' + e.className.trim().split(/\s+/)[0] : ''), visivel: a !== b }); }
+    return out;
+  });
+  return { hover, foco };
+}
+
+// folha lado a lado: este site × referência (1440 e 390 px)
+function acharReferencia(ref) {
+  if (!ref) return null;
+  const imgs = d => ({ d: ['recaptura-d-1.jpg', 'desktop.jpg'].map(f => path.join(d, f)).find(f => fs.existsSync(f)), m: ['recaptura-m-1.jpg', 'mobile.jpg'].map(f => path.join(d, f)).find(f => fs.existsSync(f)) });
+  if (fs.existsSync(ref) && fs.statSync(ref).isFile()) return { d: path.resolve(ref), m: null, nome: path.basename(ref) };
+  if (fs.existsSync(ref) && fs.statSync(ref).isDirectory()) return { ...imgs(path.resolve(ref)), nome: path.basename(ref) };
+  const acervo = process.env.ACERVO || path.join(os.homedir(), 'Documents', 'acervos-design', 'acervo');
+  for (const f of ['awwwards', 'onepagelove']) { const d = path.join(acervo, f, 'final', ref); if (fs.existsSync(d)) return { ...imgs(d), nome: ref }; }
+  return null;
+}
 
 const itens = []; // { vp, nivel, id, msg }
 const reg = (vp, nivel, id, msg) => itens.push({ vp, nivel, id, msg });
@@ -164,11 +213,20 @@ function medir() {
   if (F.l > 0.88 && F.h >= 25 && F.h <= 60 && F.s > 0.15 && serifa && rotulos >= 2) sinais.push({ id: 'look-creme-serifa', msg: 'fundo creme + título serifado + rotulinhos em caixa-alta: o look padrão do Claude em 2026' });
   if (F.l < 0.12 && A && A.h >= 95 && A.h <= 165 && (neon || mono)) sinais.push({ id: 'look-terminal-verde', msg: 'fundo quase preto + verde com brilho/monoespaçada: o look "terminal" de 2026' });
   if (F.l < 0.15 && A && roxo(acento)) sinais.push({ id: 'look-roxo-escuro', msg: 'fundo escuro + acento roxo: o padrão "startup de IA"' });
+  // look shadcn padrão (references/anti-cliches.md, icones-e-funcionais.md): tokens do shadcn com os valores de fábrica
+  { const rs = getComputedStyle(document.documentElement), v = k => rs.getPropertyValue(k).trim(), neutro = /oklch\(\s*[\d.]+%?\s+0\s+0\s*\)|^0 0% |^240 (5\.9|3\.8|4\.8|10)%/;
+    if (v('--muted-foreground') && v('--popover') && v('--card-foreground') && /^0?\.(5|625)rem$/.test(v('--radius')) && (neutro.test(v('--primary')) || neutro.test(v('--muted-foreground')))) sinais.push({ id: 'look-shadcn-padrao', msg: 'tokens do shadcn/ui com os valores de fábrica (cinza neutro, raio ~0,6 rem): reestilize com os tokens do site' }); }
   out.caraDeIA = sinais;
   const hex = c => '#' + [c.r, c.g, c.b].map(v => Math.round(v).toString(16).padStart(2, '0')).join('');
   // par de identidade = fonte do título (h1) + a mais usada no texto; contar só textos deixava a display de fora
   const famTitulo = h1 ? getComputedStyle(h1).fontFamily.split(',')[0].replace(/["']/g, '').trim() : contaFam[0];
   out.identidade = { fontes: [famTitulo, contaFam.find(f => f !== famTitulo)].filter(Boolean), fundo: hex(corFundo), acento: acento ? hex(acento) : null };
+  // escala tipográfica (medianas dos visíveis) e quantos tamanhos de texto diferentes a página usa
+  { const med = a => { a = a.filter(x => x > 0).sort((x, y) => x - y); return a.length ? a[Math.floor(a.length / 2)] : 0; };
+    const tam = els => els.filter(visivel).map(e => parseFloat(getComputedStyle(e).fontSize));
+    out.escala = { h1: Math.round(med(tam([...document.querySelectorAll('h1')]))), h2: Math.round(med(tam([...document.querySelectorAll('h2')]))), h3: Math.round(med(tam([...document.querySelectorAll('h3')]))),
+      // corpo = tamanho com mais texto entre os de leitura (≤ 24 px); a frase grande do manifesto não é corpo
+      corpo: (() => { const peso = new Map(); for (const el of vistos) { const px = Math.round(parseFloat(getComputedStyle(el).fontSize)); if (px > 24) continue; const n = [...el.childNodes].filter(x => x.nodeType === 3).map(x => x.textContent.trim()).join('').length; peso.set(px, (peso.get(px) || 0) + n); } return +[...peso.entries()].sort((a, b) => b[1] - a[1])[0]?.[0] || 16; })(), tamanhos: new Set([...vistos].map(e => Math.round(parseFloat(getComputedStyle(e).fontSize)))).size }; }
   return out;
 }
 
@@ -203,6 +261,13 @@ for (const [nome, w, h, movel] of VPS) {
   await p.evaluate(async () => { for (let y = 0; y < document.documentElement.scrollHeight; y += 500) { scrollTo(0, y); await new Promise(r => setTimeout(r, 70)); } scrollTo(0, 0); });
   await p.waitForTimeout(400);
   await p.screenshot({ path: path.join(saida, `dobra-${nome}.png`) }); // primeira dobra, com movimento normal
+  // kit base, hover/foco e páginas internas (depois da rolagem completa: os títulos já foram divididos e as faixas montadas)
+  if (nome === '1440') {
+    d.kitDispensado = await p.evaluate(() => document.documentElement.dataset.kitDispensado || '');
+    d.kit = await detectarComponentes(p).catch(e => ({ ids: [], declarados: [], detalhes: {}, erro: String(e.message).slice(0, 80) }));
+    d.interacao = await medirInteracao(p).catch(() => ({ hover: [], foco: [] }));
+    d.paginasInternas = await p.evaluate(() => [...new Set([...document.querySelectorAll('a[href]')].map(a => { try { return new URL(a.href, location.href); } catch { return null; } }).filter(u => u && u.origin === location.origin && u.pathname !== location.pathname && !/\.(pdf|jpe?g|png|webp|avif|gif|zip|mp4|svg|xml|txt)$/i.test(u.pathname)).map(u => u.pathname))].slice(0, 5));
+  }
   d.errosConsole = errosConsole.slice(0, 5); d.requisicoesFalhas = falhas.slice(0, 5);
   // movimento reduzido: nada de texto escondido
   const ctx2 = await navegador.newContext({ viewport: { width: w, height: h }, reducedMotion: 'reduce' }); const p2 = await ctx2.newPage();
@@ -261,7 +326,51 @@ for (const [nome, w, h, movel] of VPS) {
     identidadeAtual = d.identidade;
     if (d.imgs < 4 && d.videos === 0) reg(nome, 'WARN', 'poucas-imagens', `só ${d.imgs} imagem(ns): sites premiados sustentam a identidade com imagem real`);
     if (!d.lang) reg(nome, 'FAIL', 'lang', 'falta <html lang>'); if (!d.titulo) reg(nome, 'FAIL', 'title', 'falta <title>'); if (!d.desc) reg(nome, 'WARN', 'description', 'falta meta description');
+    // ---- kit base (references/kit-base.md) ----
+    const k = d.kit || { ids: [], declarados: [], detalhes: {} }, ids = KIT.itens.map(i => i.id);
+    const semEfeito = k.declarados.filter(x => (x === 'cursor' || x === 'magnetico') && k.detalhes[x] === false && !k.erro);
+    const validos = new Set([...k.declarados.filter(x => ids.includes(x) && !semEfeito.includes(x)), ...k.ids.filter(x => ids.includes(x))]);
+    d.kitContagem = { itens: [...validos], faltam: ids.filter(x => !validos.has(x)), semEfeito };
+    if (semEfeito.length) reg(nome, 'WARN', 'kit-sem-efeito', `declarado com data-kit mas sem efeito medido: ${semEfeito.join(', ')} (cursor não segue o mouse / botão não se mexe). Não conta no kit.`);
+    // dispensa explícita no próprio site: <html data-kit-dispensado="motivo"> (vira WARN; registre em design/DECISOES.md). Sites antigos: --sem-kit.
+    if (!args['sem-kit'] && d.kitDispensado) reg(nome, 'WARN', 'kit-dispensado', `kit base dispensado no próprio site (data-kit-dispensado="${d.kitDispensado}"): ${validos.size} de ${ids.length} itens. Registre o motivo em design/DECISOES.md.`);
+    else if (!args['sem-kit'] && validos.size < KIT.minimo) reg(nome, 'FAIL', 'kit-incompleto', `kit base com ${validos.size} de ${ids.length} itens (mínimo ${KIT.minimo}): tem ${[...validos].join(', ') || 'nenhum'}; faltam ${d.kitContagem.faltam.join(', ')}. Use os módulos 12–22 (criar-projeto.mjs já liga; references/kit-base.md).`);
+    // hover e foco
+    const hv = d.interacao?.hover || [], fc = d.interacao?.foco || [], nivelI = args['sem-kit'] ? 'WARN' : 'FAIL';
+    const mortos = hv.filter(h => !h.muda);
+    if (hv.length >= 3 && mortos.length / hv.length > 0.5) reg(nome, nivelI, 'hover-morto', `${mortos.length} de ${hv.length} links/botões não mudam no hover (ex.: ${mortos.slice(0, 3).map(m => m.el).join('; ')}). Todo link e botão reage: cor, sublinhado que cresce, preenchimento, deslocamento.`);
+    else if (mortos.length) reg(nome, 'WARN', 'hover-morto', `${mortos.length} de ${hv.length} links/botões sem mudança no hover: ${mortos.slice(0, 3).map(m => m.el).join('; ')}`);
+    const semFoco = fc.filter(f => !f.visivel);
+    if (fc.length && semFoco.length === fc.length) reg(nome, nivelI, 'foco-invisivel', `nenhum dos ${fc.length} primeiros elementos focáveis mostra foco no teclado: ponha :focus-visible com outline de 2 px na cor do texto.`);
+    else if (semFoco.length) reg(nome, 'WARN', 'foco-invisivel', `${semFoco.length} de ${fc.length} elementos sem foco visível: ${semFoco.slice(0, 4).map(f => f.el).join(', ')}`);
+    // transição entre páginas: só quando há outra página para ir
+    if (d.paginasInternas?.length && !validos.has('transicao')) reg(nome, args['sem-kit'] ? 'WARN' : 'FAIL', 'sem-transicao-paginas', `o site leva a outras páginas (${d.paginasInternas.join(', ')}) sem transição: use o módulo 13-transicao-paginas (data-kit="transicao").`);
+    // escala tipográfica
+    const e = d.escala || {};
+    if (e.h1 && e.corpo) {
+      const razao = e.h1 / e.corpo;
+      if (razao < 2.5) reg(nome, 'FAIL', 'escala-tipografica', `título (${e.h1}px) só ${razao.toFixed(1)}× o corpo (${e.corpo}px): a hierarquia some. Alvo: h1 ≥ 4× o corpo; mínimo 2,5×.`);
+      else if (razao < 4) reg(nome, 'WARN', 'escala-tipografica', `título ${razao.toFixed(1)}× o corpo (alvo ≥ 4× nos premiados de título grande)`);
+      if (e.h2 && e.h2 >= e.h1) reg(nome, 'WARN', 'escala-tipografica', `h2 (${e.h2}px) do tamanho do h1 (${e.h1}px) ou maior`);
+      if (e.h2 && e.h2 < e.corpo * 1.3) reg(nome, 'WARN', 'escala-tipografica', `h2 (${e.h2}px) quase do tamanho do corpo (${e.corpo}px)`);
+    }
+    if (e.tamanhos > 12) reg(nome, 'WARN', 'escala-solta', `${e.tamanhos} tamanhos de texto diferentes: use uma escala de 5 a 8 passos (tokens --fs-*)`);
     if (!d.viewportMeta) reg(nome, 'FAIL', 'viewport', 'falta meta viewport'); if (!d.temMain) reg(nome, 'WARN', 'main', 'falta <main>'); if (!d.focoVisivel) reg(nome, 'WARN', 'foco', 'nenhuma regra :focus-visible encontrada');
+  }
+}
+// ---- folha lado a lado com a referência (--referencia) ----
+let ladoALado = null;
+if (args.referencia) {
+  const ref = acharReferencia(String(args.referencia));
+  if (!ref || !ref.d) reg('1440', 'WARN', 'referencia', `referência "${args.referencia}" sem captura (slug do acervo, pasta com recaptura-d-1.jpg/desktop.jpg ou uma imagem). Rode recapturar.mjs antes.`);
+  else {
+    if (!/recaptura-/.test(path.basename(ref.d))) reg('1440', 'WARN', 'referencia-antiga', `a captura da referência (${path.basename(ref.d)}) é a da coleta antiga e pode mostrar só o preloader: rode scripts/acervo/recapturar.mjs --slug ${ref.nome} --folha (e --largura 390) antes de comparar.`);
+    const b64 = f => f && fs.existsSync(f) ? `data:image/${/png$/i.test(f) ? 'png' : 'jpeg'};base64,${fs.readFileSync(f).toString('base64')}` : null;
+    const celula = (src, rot, w) => src ? `<figure style="margin:0;width:${w}px"><figcaption style="font:600 14px system-ui;color:#eee;padding:6px 0">${rot}</figcaption><img src="${src}" style="width:${w}px;display:block"></figure>` : `<div style="width:${w}px;color:#888;font:14px system-ui;padding:8px">${rot}: sem captura</div>`;
+    const linhas = [[b64(path.join(saida, 'dobra-1440.png')), b64(ref.d), 640, '1440'], [b64(path.join(saida, 'dobra-390.png')), b64(ref.m), 260, '390']];
+    const html = `<body style="margin:0;background:#111;padding:16px;display:grid;gap:20px">${linhas.map(([a, b, w, vp]) => `<div style="display:flex;gap:16px;align-items:flex-start">${celula(a, 'Este site · ' + vp, w)}${celula(b, 'Referência (' + ref.nome + ') · ' + vp, w)}</div>`).join('')}</body>`;
+    const pg = await navegador.newPage({ viewport: { width: 1340, height: 10 } }); await pg.setContent(html); await pg.waitForTimeout(400);
+    ladoALado = path.join(saida, 'lado-a-lado.jpg'); await pg.screenshot({ path: ladoALado, type: 'jpeg', quality: 80, fullPage: true }); await pg.close();
   }
 }
 await navegador.close();
@@ -313,6 +422,8 @@ const fails = itens.filter(i => i.nivel === 'FAIL'), warns = itens.filter(i => i
 const agrupa = lista => { const m = new Map(); for (const i of lista) { const k = i.id + '|' + i.msg.replace(/\d+/g, '#'); if (!m.has(k)) m.set(k, { ...i, vps: [i.vp] }); else m.get(k).vps.push(i.vp); } return [...m.values()]; };
 const linhas = [`# Verificação — ${url}`, '', `Resultado: **${fails.length ? 'REPROVADO' : 'APROVADO'}** · ${new Set(fails.map(f => f.id)).size} tipo(s) de FAIL (${fails.length} ocorrência(s) somando as telas) · ${new Set(warns.map(f => f.id)).size} tipo(s) de WARN · capturas em ${saida}`, ''];
 const d14 = dados['1440']; linhas.push(`Medidas (1440): ${d14.fps !== undefined ? 'rolagem a ' + d14.fps + ' fps, ' : ''}${d14.secoes} seções, ${d14.palavras} palavras, ${d14.imgs} imagens, ${d14.videos} vídeos, ${d14.comMovimento} elementos com movimento, fontes: ${d14.familias.join(', ')}.`, '');
+if (d14.kitContagem) linhas.push(`Kit base: ${d14.kitContagem.itens.length} de ${KIT.itens.length} itens (${d14.kitContagem.itens.join(', ') || 'nenhum'})${d14.kitContagem.faltam.length ? `; faltam: ${d14.kitContagem.faltam.join(', ')}` : ''}. Hover: ${(d14.interacao?.hover || []).filter(h => h.muda).length}/${(d14.interacao?.hover || []).length} reagem. Foco: ${(d14.interacao?.foco || []).filter(f => f.visivel).length}/${(d14.interacao?.foco || []).length} visíveis. Escala: h1 ${d14.escala?.h1}px · h2 ${d14.escala?.h2}px · corpo ${d14.escala?.corpo}px (${d14.escala?.tamanhos} tamanhos).`, '');
+if (ladoALado) linhas.push(`Folha lado a lado com a referência: ${ladoALado} (olhe acabamento, escala e composição; não copie o conteúdo).`, '');
 if (fails.length) { linhas.push('## FAIL (corrigir antes de entregar)'); agrupa(fails).forEach(i => linhas.push(`- **${i.id}** [${i.vps.join(', ')}] ${i.msg}`)); linhas.push(''); }
 if (warns.length) { linhas.push('## WARN (verificar e justificar)'); agrupa(warns).forEach(i => linhas.push(`- **${i.id}** [${i.vps.join(', ')}] ${i.msg}`)); linhas.push(''); }
 if (Object.keys(lh).length) { linhas.push('## Lighthouse', '', '| | Desempenho | Acessibilidade | Boas práticas | SEO | LCP | TBT | CLS | Índice de CPU |', '|---|---|---|---|---|---|---|---|---|'); for (const [m, v] of Object.entries(lh)) linhas.push(`| ${m} | ${v.desempenho} | ${v.acessibilidade} | ${v.boasPraticas} | ${v.seo} | ${v.lcp} | ${v.tbt} | ${v.cls} | ${v.cpu || '?'}${v.cpu && v.cpu < 1000 ? ' (lenta)' : ''} |`); linhas.push(''); }

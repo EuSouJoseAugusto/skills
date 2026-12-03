@@ -1,0 +1,8 @@
+/* Kit base · transição entre páginas. Cor da cortina: --kit-transicao-cor (padrão: cor do texto). */
+.kit-transicao { position: fixed; inset: 0; z-index: 200; display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; pointer-events: none; }
+.kit-transicao > i { display: block; background: var(--kit-transicao-cor, var(--text, #111)); transform: scaleY(0); transform-origin: bottom; }
+.kit-transicao-cobrindo { pointer-events: auto; }
+.kit-transicao-cobrindo > i { transform: scaleY(1); transition: transform var(--kit-transicao-dur, 650ms) cubic-bezier(.76, 0, .24, 1) calc(var(--i) * 60ms); }
+.kit-transicao-coberta > i { transform: scaleY(1); transition: none; }
+.kit-transicao-revelando > i { transform: scaleY(0); transform-origin: top; transition: transform var(--kit-transicao-dur, 650ms) cubic-bezier(.76, 0, .24, 1) calc(var(--i) * 60ms); }
+@media (prefers-reduced-motion: reduce) { .kit-transicao { display: none; } }

@@ -1,0 +1,2 @@
+/* Kit base · texto que se revela: nada além do texto grande do projeto. As palavras divididas não quebram a hifenização. */
+[data-kit~="revela"] .kit-palavra { will-change: opacity; }

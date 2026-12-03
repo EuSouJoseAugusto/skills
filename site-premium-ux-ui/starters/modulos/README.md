@@ -1,6 +1,6 @@
 # Módulos reutilizáveis (starters/modulos)
 
-Onze peças que se repetem nos nossos sites de galeria e nos sites imersivos analisados, extraídas com os números medidos neles. Código reescrito a partir dos nossos sites (BRUMA, OLEA, POLPA, TAINÁ); nada vem de sites de terceiros.
+Vinte e duas peças (11 de gesto e o kit base 12–22) que se repetem nos nossos sites de galeria e nos sites imersivos analisados, extraídas com os números medidos neles. Código reescrito a partir dos nossos sites (BRUMA, OLEA, POLPA, TAINÁ); nada vem de sites de terceiros.
 
 | Pasta | Módulo | Medido em |
 |---|---|---|
@@ -16,12 +16,31 @@ Onze peças que se repetem nos nossos sites de galeria e nos sites imersivos ana
 | `10-abertura` | **obrigatório em todo site**: barra de carga real (bytes) + vídeo de transição surreal que termina no quadro do hero; pula na revisita e com movimento reduzido | os 13 sites imersivos de 2026-11 ([abertura.md](../../references/abertura.md)) |
 | `11-scroll-video` | vídeo ligado à rolagem com **ritmo constante** (tabela do `revisar-video.mjs`), capítulos com texto legível sobre qualquer quadro | sites imersivos 2026-11 e teste Alto Neblina |
 
-Cada pasta tem: `README.md` (quando usar, parâmetros, armadilhas), `modulo.html`, `modulo.css`, `modulo.js` e `exemplo/` (página mínima que roda).
+### Kit base obrigatório (12–22)
+Acabamento mínimo de site premiado ([kit-base.md](../../references/kit-base.md)). O `criar-projeto.mjs` liga todos (`--sem-kit item,item` desliga). Cada um marca o DOM com `data-kit="<id>"`, que o verificador conta (mínimo 6). Cada pasta traz `modulo.js` (`iniciar...()` devolve `destruir()`), `modulo.css`, `modulo.html`, `next.js` (componente cliente) e README; a lista está em `kit.json`.
+
+| Pasta | Item (`data-kit`) | Peso |
+|---|---|---|
+| `12-preloader-contador` | contador de odômetro lendo a carga real (`preloader-contador`) | ~1,2 KB |
+| `13-transicao-paginas` | cortina em colunas entre páginas (`transicao`) | ~1,6 KB |
+| `14-split-titulos` | títulos por linha com máscara, GSAP SplitText (`split`) | ~0,9 KB |
+| `15-texto-revela` | palavras que acendem com a rolagem (`revela`) | ~0,8 KB |
+| `16-botao-magnetico` | botão puxado pelo mouse + preenchimento (`magnetico`) | ~1,1 KB |
+| `17-cursor-proprio` | ponto + anel, só `pointer: fine` (`cursor`) | ~1,4 KB |
+| `18-marquee` | faixa sem fim, com pausa e botão de pausa (`marquee`) | ~1,3 KB |
+| `19-lista-imagem-hover` | lista de projetos com imagem no hover (`lista-imagem`) | ~1,6 KB |
+| `20-textura-grao` | ruído em camada absoluta, nunca fixa (`grao`) | ~0,6 KB |
+| `21-linhas-grid` | colunas à vista e régua de rolagem (`grid`) | ~1,2 KB |
+| `22-rodape-grande` | marca do tamanho da tela, letras que sobem (`rodape`) | ~1,2 KB |
+
+Os módulos 12–22 não têm pasta `exemplo/` própria: o exemplo é o projeto que o `criar-projeto.mjs` gera (`node scripts/criar-projeto.mjs ... --instalar`, depois `verificar-site.mjs`).
+
+Cada pasta (1–11) tem: `README.md` (quando usar, parâmetros, armadilhas), `modulo.html`, `modulo.css`, `modulo.js` e `exemplo/` (página mínima que roda).
 
 ## Como usar um módulo num projeto
 1. Copie `modulo.css` e `modulo.js` para `src/` (ou importe-os) e cole o trecho de `modulo.html` na página.
 2. Ajuste pelos `data-*` do HTML e pelas variáveis CSS; o JS não precisa mudar.
-2b. Verificar um exemplo de módulo: `node ../../scripts/verificar-site.mjs <url> --sem-roteiro` (exemplo não é site: sem abertura nem scroll obrigatórios).
+2b. Verificar um exemplo de módulo: `node ../../scripts/verificar-site.mjs <url> --sem-roteiro --sem-kit` (exemplo não é site: sem abertura, scroll nem kit obrigatórios).
 3. Dependências: `gsap` (e `lenis` se o projeto já usa). Os módulos 4, 5, 8, 9 e 10 não dependem de GSAP (o 11 usa GSAP + ScrollTrigger).
 4. Rode `node ../../scripts/verificar-site.mjs <url>`: 0 FAIL.
 

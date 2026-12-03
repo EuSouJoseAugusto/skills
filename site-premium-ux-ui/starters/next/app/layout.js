@@ -2,6 +2,7 @@
 import './tokens.css';
 import './abertura.css'; // antes do globals.css, para o site poder ajustar a abertura
 import './globals.css';
+import './kit.css'; // kit base: gerado pelo criar-projeto.mjs (vazio no starter)
 
 export const metadata = {
   title: '{{NOME}} — {{TEMA}}',

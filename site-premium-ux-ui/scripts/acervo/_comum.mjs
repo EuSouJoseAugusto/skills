@@ -39,6 +39,25 @@ export async function abrirNavegador() {
 export const slugDe = s => String(s).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/^https?:\/\/(www\.)?/, '').replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 60) || 'site';
 export const dormir = ms => new Promise(r => setTimeout(r, ms));
 
+// Espera o preloader sumir: nenhuma camada fixa/absoluta de tela cheia por cima (nome load/preload/intro/splash/curtain/cover/loader ou z-index alto com pouco texto).
+// Devolve ms esperados. Depois dele, rode esperarEstabilizar e rolarTudo antes de capturar.
+export async function esperarPreloader(page, max = 15000) {
+  const t0 = Date.now(); let livres = 0;
+  while (Date.now() - t0 < max) {
+    const tem = await page.evaluate(() => { const vw = innerWidth, vh = innerHeight; for (const el of document.querySelectorAll('body *')) { const s = getComputedStyle(el); if (s.position !== 'fixed' && s.position !== 'absolute') continue; const r = el.getBoundingClientRect(); if (r.width < vw * .9 || r.height < vh * .9 || r.top > 5 || r.left > 5) continue; if (s.visibility === 'hidden' || s.display === 'none' || +s.opacity < .3 || s.pointerEvents === 'none' && !/load|preload|intro|splash/.test(String(el.className).toLowerCase())) continue; const c = `${el.id} ${el.className}`.toLowerCase(), txt = (el.innerText || '').trim(); if (/load|preload|intro|splash|curtain|loader|abertura/.test(c) || (txt.length < 120 && +s.zIndex > 50 && !el.querySelector('main, section, h1, h2'))) return true; } return false; }).catch(() => false);
+    livres = tem ? 0 : livres + 1; if (livres >= 2) return Date.now() - t0;
+    await dormir(500);
+  }
+  return Date.now() - t0;
+}
+
+// Rola a página inteira devagar (dispara revelações e imagens preguiçosas) e volta ao topo.
+export async function rolarTudo(page, { passo = 0.8, pausa = 260, max = 40 } = {}) {
+  const h = await page.evaluate(() => innerHeight).catch(() => 900);
+  for (let i = 0; i < max; i++) { const fim = await page.evaluate(() => scrollY + innerHeight >= document.documentElement.scrollHeight - 4).catch(() => true); if (fim) break; await page.mouse.wheel(0, h * passo); await dormir(pausa); }
+  await page.evaluate(() => scrollTo(0, 0)).catch(() => {}); await page.mouse.wheel(0, -100000).catch(() => {}); await dormir(800);
+}
+
 // Espera a página parar de mudar (preloader/intro): compara 2 amostras do tamanho do documento e do texto visível.
 export async function esperarEstabilizar(page, max = 12000) {
   const t0 = Date.now(); let ant = '';

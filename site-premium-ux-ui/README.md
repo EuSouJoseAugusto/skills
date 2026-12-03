@@ -35,7 +35,8 @@ Faça as perguntas, me mostre as opções e o custo dos vídeos antes de gerar.
 
 ## Portões
 ```bash
-node scripts/verificar-site.mjs <url> --saida ./verificacao --projeto "<Marca>"   # 0 FAIL
+node scripts/verificar-site.mjs <url> --saida ./verificacao --projeto "<Marca>"   # 0 FAIL (kit base: mínimo 6 itens; exemplos e sites antigos: --sem-kit)
+node scripts/continuidade-video.mjs <video.mp4> --saida ./revisao                   # cortes e tira de quadros (um plano só)
 node scripts/revisar-video.mjs qualidade|emenda|ritmo ...                          # vídeos
 ```
 Depois, a [revisão final](references/revisao-final.md), que é olhada. O Lighthouse (`--lighthouse`) roda uma vez, na entrega. O juiz independente é opcional.
@@ -45,8 +46,8 @@ Depois, a [revisão final](references/revisao-final.md), que é olhada. O Lighth
 |---|---|
 | `SKILL.md` | o fluxo (comece por aqui) |
 | `references/` | detalhe de cada passo; índice em [mapa-da-skill.md](references/mapa-da-skill.md) |
-| `scripts/` | opções, paleta, brief, criador de projeto, verificador, revisão de vídeo, juiz |
-| `starters/` | projetos-base HTML+GSAP e Next+GSAP (com a abertura) e 11 módulos |
+| `scripts/` | opções, paleta, brief, criador de projeto (com kit base), escolha de componentes da biblioteca, verificador, continuidade de vídeo, revisão de vídeo, juiz |
+| `starters/` | projetos-base HTML+GSAP e Next+GSAP (com a abertura e o **kit base**) e 22 módulos (11 de gesto + kit 12–22) |
 | `replica/` | protocolo para refazer um site de referência |
 | `galeria/`, `teste-cego/` | exemplos antigos (opcionais) |
 

@@ -34,7 +34,7 @@ export function iniciarAbertura({ raiz = document.querySelector('[data-abertura]
   };
   const baixar = async (url, i) => {
     try {
-      const r = await fetch(url); if (!r.ok || !r.body) throw 0;
+      const r = await fetch(url); if (!r.ok || !r.body) { r.body?.cancel?.(); throw 0; } // cancela o corpo: 404 com página grande (Next) deixava a rede "ocupada" e o networkidle do verificador não fechava
       prog[i].total = +r.headers.get('content-length') || 0;
       const leitor = r.body.getReader(), pedacos = [];
       for (;;) { const { done, value } = await leitor.read(); if (done) break; pedacos.push(value); prog[i].feito += value.length; desenhar(); }

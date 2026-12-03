@@ -1,9 +1,10 @@
 // Recaptura um site em profundidade, esperando o intro acabar: hero + N pontos da rolagem (desktop 1440 ou celular 390).
-// Uso: node recapturar.mjs --slug bennett-and-clive [--fonte awwwards] [--espera 12000] [--pontos 5] [--largura 390] [--folha]
+// Antes de capturar: espera o preloader sumir, a página estabilizar e rola a página inteira uma vez (--sem-rolar desliga).
+// Uso: node recapturar.mjs --slug bennett-and-clive [--fonte awwwards] [--espera 15000] [--pontos 5] [--largura 390] [--folha] [--sem-rolar]
 //      node recapturar.mjs --url https://exemplo.com --nome ref-nova [--fonte awwwards]
 import fs from 'node:fs';
 import path from 'node:path';
-import { args, abrirNavegador, pastaFonte, slugDe, dormir, esperarEstabilizar } from './_comum.mjs';
+import { args, abrirNavegador, pastaFonte, slugDe, dormir, esperarEstabilizar, esperarPreloader, rolarTudo } from './_comum.mjs';
 
 const a = args(); const fonte = a.fonte || 'awwwards';
 let url = a.url, slug = a.slug || a.nome || (url && slugDe(url));
@@ -15,7 +16,10 @@ const nav = await abrirNavegador();
 const ctx = await nav.newContext({ viewport: { width: largura, height: mobile ? 844 : 900 }, isMobile: mobile, hasTouch: mobile });
 const page = await ctx.newPage();
 await page.goto(url, { waitUntil: 'domcontentloaded', timeout: 45000 });
-const t = await esperarEstabilizar(page, +a.espera || 12000);
+// 1) o preloader some, 2) a página para de mudar, 3) rola tudo (revelações e imagens preguiçosas) e volta ao topo, 4) estabiliza de novo
+const tPre = await esperarPreloader(page, +a.espera || 15000);
+const t = tPre + await esperarEstabilizar(page, 8000);
+if (!a['sem-rolar']) { await rolarTudo(page); await esperarEstabilizar(page, 4000); }
 const altura = await page.evaluate(() => innerHeight);
 const arquivos = [];
 for (let i = 0; i < pontos; i++) {
@@ -33,4 +37,4 @@ if (a.folha) {
   await folha.screenshot({ path: path.join(pasta, `${prefixo}-folha.jpg`), type: 'jpeg', quality: 78, fullPage: true });
 }
 await nav.close();
-console.log(`${pontos} capturas em ${pasta}${a.folha ? ` + ${prefixo}-folha.jpg` : ''} (intro esperou ${Math.round(t / 1000)} s)`);
+console.log(`${pontos} capturas em ${pasta}${a.folha ? ` + ${prefixo}-folha.jpg` : ''} (preloader ${Math.round(tPre / 1000)} s, total ${Math.round(t / 1000)} s${a['sem-rolar'] ? '' : ', página rolada antes'})`);

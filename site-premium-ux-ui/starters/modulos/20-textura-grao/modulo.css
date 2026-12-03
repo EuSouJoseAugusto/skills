@@ -1,0 +1,5 @@
+/* Kit base · textura de grão: camada absoluta (rola junto), nunca fixa. Mais forte em fundos escuros: --kit-grao-opacidade: .1 */
+.kit-grao { position: relative; }
+.kit-grao::after { content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none; background-image: var(--kit-grao); background-size: 128px; opacity: var(--kit-grao-opacidade, .07); }
+@media (pointer: coarse) { .kit-grao::after { opacity: calc(var(--kit-grao-opacidade, .07) * .7); } }
+@media print { .kit-grao::after { display: none; } }

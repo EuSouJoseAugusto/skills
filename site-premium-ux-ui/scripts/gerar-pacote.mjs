@@ -34,7 +34,7 @@ const md = `# ${nome}: pacote do site
 npm install
 npm run build        # gera public/app.js
 npm run serve        # http://localhost:${porta}/
-PLAYWRIGHT_CORE=/opt/node-tools/node_modules/playwright-core node ../../scripts/verificar-site.mjs http://localhost:${porta}/ --espera 4000   # precisa dar 0 FAIL
+PLAYWRIGHT_CORE=/opt/node-tools/node_modules/playwright-core node ../../scripts/verificar-site.mjs http://localhost:${porta}/ --espera 4000 --sem-kit   # precisa dar 0 FAIL (site anterior ao kit base: sem-kit)
 \`\`\`
 
 ## Mapa de arquivos

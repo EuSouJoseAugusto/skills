@@ -1,6 +1,6 @@
 # Status da finalização da skill
 
-Cada sessão lê este arquivo primeiro e o atualiza no fim. Plano em `PROMPT-FINALIZAR-SKILL.md`. **As sessões A a E terminaram**; o resumo da skill pronta está logo abaixo da tabela.
+Cada sessão lê este arquivo primeiro e o atualiza no fim. Plano em `PROMPT-FINALIZAR-SKILL.md`. **As sessões A a F terminaram**; o resumo da skill pronta está logo abaixo da tabela.
 
 | Sessão | Itens | Modelo | Situação |
 |---|---|---|---|
@@ -123,6 +123,27 @@ Cada sessão lê este arquivo primeiro e o atualiza no fim. Plano em `PROMPT-FIN
 - GQ Lab e TURMALINA têm conteúdo em `src/roteiro.js` e `src/capitulos.js`; só limiares e tempos foram para `data-*`.
 - Imagens essenciais continuam sendo do usuário (`galeria/IMAGENS-PARA-GERAR.md`); TAINÁ, POLPA, AURA, GQ Lab e TURMALINA não têm seção própria lá (usam renders nossos ou fotos provisórias).
 - Avisos (WARN) do verificador mantidos, sem FAIL.
+
+## Sessão F: kit base, ponte acervo→biblioteca e juiz de coerência (2026-12-01)
+
+**Entregue**
+- **Kit base obrigatório** (`references/kit-base.md`): módulos `starters/modulos/12–22` (preloader com contador, transição entre páginas, split-text, texto que se revela, botão magnético, cursor próprio, marquee, lista com imagem, grão, grid, rodapé grande), em HTML e Next, com `destruir()`; lista em `kit.json`. `scripts/kit.mjs` os copia e liga; `criar-projeto.mjs` inclui por padrão e aceita `--sem-kit item,item|tudo`. Os dois starters já trazem a marcação com `data-kit`.
+- **Ponte acervo → biblioteca:** `scripts/escolher-componentes.mjs` (um componente da biblioteca local por seção, em `brief.json > secoes[].componente`).
+- **Acervo:** `recapturar.mjs` espera o preloader e rola antes de capturar; `detectar-componentes.mjs` + coleta gravam `dados.json > componentes`; `buscar.mjs --componente` (acervo antigo: deduzido do `estrutura.json`).
+- **Verificador:** `kit-incompleto` (FAIL com menos de 6 itens), `kit-sem-efeito`, `hover-morto`, `foco-invisivel`, `sem-transicao-paginas`, `escala-tipografica`, `look-shadcn-padrao`, folha `--referencia`; `--sem-kit` (exemplos e sites antigos) e `<html data-kit-dispensado="motivo">` (vira WARN).
+- **Fontes gratuitas:** `catalogo-animista.md`, `icones-e-funcionais.md` (Phosphor, um peso por site; shadcn só funcional, visual padrão = look proibido em `anti-cliches.md`). Licenças conferidas em 2026-12-01 nas páginas oficiais: Phosphor MIT, shadcn MIT, Animista FreeBSD.
+- **Juiz de coerência:** critério "Coerência da experiência" (25%; pesos 30/20/20/25/5; liberação exige ≥ 7), tetos, `juiz.mjs` com tiras de quadros por cena (desktop e celular) e fatos de corte e ritmo, `continuidade-video.mjs`, etapa obrigatória em `revisao-final.md`, casos em `juiz-calibracao.md`. Correção de passagem: `abertura.js` cancela o corpo da resposta com falha (404 grande travava o `networkidle`).
+
+**Testado**
+- `node starters/modulos/testar-todos.mjs`: 01 a 11 `OK (FAIL 0)` com `--sem-roteiro --sem-kit` (o script agora só roda pastas com `exemplo/`).
+- Projeto HTML criado em pasta temporária: build, navegador e `verificar-site.mjs` com 11 de 11 itens; o mesmo com `--sem-kit tudo` reprova com `kit-incompleto`. Projeto Next: `npm install`, `next build` e verificador com 10 de 11 (grid desligado de propósito).
+- Coleta em 3 sites (acervo temporário), `buscar.mjs --componente`, `recapturar.mjs` (captura pós-preloader), `juiz.mjs` no exemplo do módulo 11 e `continuidade-video.mjs` em 3 vídeos (corte inserido detectado, 0,309; limite 0,20).
+
+**Não testado / pendente**
+- Nenhum subagente juiz rodou com o critério novo: os tetos de coerência são hipóteses (`juiz-calibracao.md`, casos A–F são descrição). Recalibrar com V (TAINÁ), Y (AURA) e Z.
+- Os sites de `galeria/` e `teste-cego/` são anteriores ao kit: os `CLAUDE.md` da galeria agora mandam `--sem-kit`. Não foram reexecutados no verificador novo.
+- Celular real; hover, cursor e magnético só medidos por script; módulos 12–22 sem `exemplo/` próprio (valem pelo projeto gerado).
+- As capturas antigas do acervo mostram só o preloader: recapture a referência antes de usar `--referencia`.
 
 ## Fechamento (pós-E)
 - Scripts do acervo escritos no repositório (`scripts/acervo/`: listar-awwwards, coletar, extrair-estrutura, recapturar, buscar) e testados de ponta a ponta em sites locais. A listagem ao vivo do Awwwards não foi testada (conexão recusada na nuvem).

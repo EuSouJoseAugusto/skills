@@ -2,6 +2,7 @@
 // Uso:  node coletar.mjs --lista sites.json --fonte awwwards [--limite 100] [--abas 2] [--espera 10000] [--pausa 2500]
 //   sites.json = [{ "titulo": "Nome", "url": "https://...", "ano": 2024, "nicho": "Fashion", "generos": [], "estilos": [] }, ...]
 //   ou um .txt com uma URL por linha.   --fonte: awwwards | onepagelove (nome da pasta; use o que combinar com a origem da lista)
+// Grava em dados.json > componentes os itens do kit base achados na página (cursor, marquee, split, transicao, preloader-contador...).
 // Retoma sozinho: sites já coletados (com estrutura.json) são pulados. Salva acervo.json a cada site.
 import fs from 'node:fs';
 import path from 'node:path';
@@ -43,8 +44,8 @@ async function um(item) {
     const page = await ctx.newPage();
     const resp = await page.goto(item.url, { waitUntil: 'domcontentloaded', timeout: 45000 });
     reg.http = resp?.status() || 0; reg.urlFinal = page.url();
-    const { estrutura, libs, fontes } = await extrairEstrutura(page, { espera });
-    reg.tituloPagina = await page.title(); reg.libs = libs; reg.fontes = fontes;
+    const { estrutura, libs, fontes, componentes } = await extrairEstrutura(page, { espera });
+    reg.tituloPagina = await page.title(); reg.libs = libs; reg.fontes = fontes; reg.componentes = componentes || []; // busca: buscar.mjs --componente marquee
     reg.descricao = await page.evaluate(() => (document.querySelector('meta[name=description], meta[property="og:description"]')?.content || '').trim().slice(0, 300)).catch(() => '');
     reg.textoInicio = await page.evaluate(() => (document.body?.innerText || '').replace(/\s+/g, ' ').trim().slice(0, 400)).catch(() => '');
     await page.evaluate(() => scrollTo(0, 0)); await dormir(300);

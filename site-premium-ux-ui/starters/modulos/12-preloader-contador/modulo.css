@@ -1,0 +1,9 @@
+/* Kit base · preloader com contador. Ajuste o tamanho pela font-size do elemento. */
+.kit-contador { display: inline-flex; font-variant-numeric: tabular-nums; line-height: 1; height: 1em; overflow: hidden; font-feature-settings: "tnum"; }
+.kit-contador-casa { display: inline-block; height: 1em; overflow: hidden; }
+.kit-contador-rolo { display: block; transition: transform .45s var(--ease-out, cubic-bezier(.25, 1, .5, 1)); will-change: transform; }
+.kit-contador-rolo > span { display: block; height: 1em; }
+.kit-contador-casa:nth-child(2) .kit-contador-rolo { transition-delay: 40ms; }
+.kit-contador-casa:nth-child(3) .kit-contador-rolo { transition-delay: 80ms; }
+.kit-contador-reduzido .kit-contador-rolo { transition: none; }
+@media (prefers-reduced-motion: reduce) { .kit-contador-rolo { transition: none; } }

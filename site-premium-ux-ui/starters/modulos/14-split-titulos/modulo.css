@@ -1,0 +1,2 @@
+/* Kit base · split-text: a máscara de cada linha não pode cortar descendentes (g, p, j). */
+[data-kit~="split"] .kit-linha { padding-bottom: .08em; margin-bottom: -.08em; }

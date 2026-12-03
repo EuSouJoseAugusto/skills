@@ -13,6 +13,7 @@ Um look é uma combinação de fundo + acento + fonte + enfeite. Cada um já foi
 | **Terminal verde** (2026) | Quase preto com grade, verde/lima com brilho, selos monoespaçados "● v2.0", bloco de terminal falso | ✓ | Só em produto de terminal de verdade, e com a interface real |
 | **Vidro em tudo** | Cartões de vidro fosco com borda clara sobre bolhas desfocadas | ✓ | Vidro só onde há algo rico atrás (vídeo, foto), em 1–2 peças |
 | **Neon** | Botões e títulos com `box-shadow`/`text-shadow` colorido largo | ✓ | Brilho só se for a luz da cena (néon real fotografado no vídeo) |
+| **shadcn padrão** (2024–26) | Cinza neutro sem matiz, raio de ~0,6 rem em tudo, borda cinza-clara de 1 px, sombra `sm`, botão preto/branco, Inter/Geist, blocos prontos de hero/pricing | ✓ | shadcn só pela parte funcional (diálogo, abas, formulário), com tokens, fonte, raio e motion do site ([icones-e-funcionais.md](icones-e-funcionais.md)) |
 | **Cromo iridescente** | Bolha 3D metálica furta-cor como herói, sem relação com o produto | — | O objeto do tema, ultrarrealista |
 
 ## 2. Sinais soltos
@@ -27,6 +28,8 @@ Um look é uma combinação de fundo + acento + fonte + enfeite. Cada um já foi
 | Faixa colorida na borda esquerda de cartões e citações | ✓ | Citação por tipografia (tamanho, aspas grandes) |
 | Tudo centralizado | ✓ | Grade com assimetria, título alinhado a uma coluna |
 | Emoji ou ícone de biblioteca no lugar de imagem | ✓ | Foto, vídeo ou ilustração do tema |
+| Ícones em pesos misturados (Phosphor `fill` + `light`, ou duas bibliotecas) | — | Um peso por site ([icones-e-funcionais.md](icones-e-funcionais.md)) |
+| Site sem acabamento: sem cursor, sem marquee, sem transição, botão que não reage | ✓ kit | O kit base ([kit-base.md](kit-base.md)); o verificador reprova com menos de 6 itens |
 | Mesmo raio e mesma sombra suave em tudo | — | Um raio por estilo (zero no brutalismo); sombra só com elevação real |
 | Fade-up igual em cada bloco | — | 1 revelação + o scroll de assinatura; o resto parado |
 | Ordem fixa: hero → recursos → depoimentos → preço → FAQ → rodapé | — | A ordem segue a história do scroll (capítulos), ver [abertura.md](abertura.md) |

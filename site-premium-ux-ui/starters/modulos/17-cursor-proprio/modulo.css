@@ -1,0 +1,16 @@
+/* Kit base · cursor próprio. Cor: --kit-cursor-cor (padrão: cor do texto). Tamanho do anel: --kit-cursor-anel. */
+.kit-cursor { position: fixed; inset: 0 auto auto 0; z-index: 300; pointer-events: none; opacity: 0; transition: opacity .25s; }
+.kit-cursor.visivel { opacity: 1; }
+.kit-cursor.escondido { opacity: 0; }
+.kit-cursor-ponto, .kit-cursor-anel { position: fixed; left: 0; top: 0; border-radius: 50%; will-change: transform; }
+.kit-cursor-ponto { width: 6px; height: 6px; margin: -3px 0 0 -3px; background: var(--kit-cursor-cor, var(--text, #111)); }
+.kit-cursor-anel { width: var(--kit-cursor-anel, 36px); height: var(--kit-cursor-anel, 36px); margin: calc(var(--kit-cursor-anel, 36px) / -2) 0 0 calc(var(--kit-cursor-anel, 36px) / -2); display: grid; place-items: center; }
+.kit-cursor-anel::before { content: ""; position: absolute; inset: 0; border-radius: 50%; border: 1px solid var(--kit-cursor-cor, var(--text, #111)); transition: transform .35s cubic-bezier(.25, 1, .5, 1), background-color .3s, border-color .3s; }
+.kit-cursor.sobre-link .kit-cursor-anel::before { transform: scale(1.6); }
+.kit-cursor.clicando .kit-cursor-anel::before { transform: scale(.8); }
+.kit-cursor.com-rotulo .kit-cursor-anel::before { transform: scale(2.4); background: var(--kit-cursor-cor, var(--text, #111)); }
+.kit-cursor-rotulo { position: relative; font-size: 12px; letter-spacing: .02em; color: var(--bg, #fff); opacity: 0; transition: opacity .2s; white-space: nowrap; }
+.kit-cursor.com-rotulo .kit-cursor-rotulo { opacity: 1; }
+.kit-cursor.com-rotulo .kit-cursor-ponto { opacity: 0; }
+.kit-cursor-sem-nativo, .kit-cursor-sem-nativo * { cursor: none !important; }
+@media (pointer: coarse), (prefers-reduced-motion: reduce) { .kit-cursor { display: none; } }

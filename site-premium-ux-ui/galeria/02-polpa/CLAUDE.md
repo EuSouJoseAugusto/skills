@@ -5,7 +5,7 @@
 npm install
 npm run build        # gera public/app.js
 npm run serve        # http://localhost:3002/
-PLAYWRIGHT_CORE=/opt/node-tools/node_modules/playwright-core node ../../scripts/verificar-site.mjs http://localhost:3002/ --espera 4000   # precisa dar 0 FAIL
+PLAYWRIGHT_CORE=/opt/node-tools/node_modules/playwright-core node ../../scripts/verificar-site.mjs http://localhost:3002/ --espera 4000 --sem-kit   # precisa dar 0 FAIL (site anterior ao kit base: sem-kit)
 ```
 
 ## Mapa de arquivos

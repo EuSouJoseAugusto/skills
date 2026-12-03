@@ -7,10 +7,13 @@ import { SplitText } from 'gsap/SplitText';
 import Lenis from 'lenis';
 import './modulos/abertura.css';
 import { iniciarAbertura } from './modulos/abertura.js';
+import { iniciarKit } from './kit/index.js'; // kit base (references/kit-base.md): gerado pelo criar-projeto.mjs
 
 // abertura obrigatória: passe em recursos o vídeo do scroll (vira blob). Crie cenas de scroll depois de 'pronto'.
 export const abertura = iniciarAbertura({ recursos: [], minimo: 900, maximo: 2500 });
 abertura.pronto.then(() => ScrollTrigger.refresh());
+// kit base: contador, transição, split, revela, magnético, cursor, marquee, lista com imagem, grão, grid e rodapé (cada um se desliga sozinho com movimento reduzido)
+export const destruirKit = iniciarKit();
 
 gsap.registerPlugin(ScrollTrigger, SplitText);
 const reduzido = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -64,15 +67,9 @@ if (!reduzido) {
   // divisão de texto só quando a seção se aproxima
   const quandoPerto = (el, fn, margem) => new IntersectionObserver((es, obs) => { if (es[0].isIntersecting) { obs.disconnect(); fn(el); } }, { rootMargin: margem }).observe(el);
 
-  // manifesto: opacidade mínima .5 (texto grande precisa de 3:1 de contraste)
-  quandoPerto($('.manifesto-texto'), el => {
-    const m = SplitText.create(el, { type: 'words', wordsClass: 'palavra', aria: 'none' });
-    gsap.fromTo(m.words, { opacity: .5 }, { opacity: 1, stagger: .05, ease: 'none', scrollTrigger: { trigger: el, start: 'top 80%', end: 'bottom 45%', scrub: true } });
-    ScrollTrigger.refresh();
-  }, '100% 0px 100% 0px');
-
-  // títulos de seção entram por linha, na direção de data-entrada
-  $$('.colecao-cab h2, .escura h2, .passos h2, .contato h2').forEach(h => quandoPerto(h, el => {
+  // manifesto (data-kit="revela") e títulos (data-kit="split"): agora no kit base (src/kit/)
+  // títulos SEM data-kit="split" continuam entrando por linha, na direção de data-entrada
+  $$('.colecao-cab h2, .escura h2, .passos h2, .contato h2').filter(h => !h.matches('[data-kit~="split"]')).forEach(h => quandoPerto(h, el => {
     const s = SplitText.create(el, { type: 'lines', mask: 'lines', linesClass: 'linha-js', aria: 'none' });
     const v = de(el, 105, true); if (v) gsap.from(s.lines, { ...v, duration: 1.1, ease: 'power4.out', stagger: .1 });
   }, '0px 0px -12% 0px'));
@@ -95,13 +92,13 @@ if (!reduzido) {
   // passos entram um a um
   gsap.utils.toArray('.passos-lista li').forEach(li => { const v = de(li, 30); if (v) gsap.from(li, { ...v, duration: .9, ease: 'power3.out', scrollTrigger: { trigger: li, start: 'top 88%', once: true } }); });
 
-  // botão magnético (só com mouse)
-  if (fino) $$('.botao').forEach(b => {
+  // botão magnético: o kit cuida dos [data-kit~="magnetico"]; aqui só os outros .botao (só com mouse)
+  if (fino) $$('.botao:not([data-kit~="magnetico"])').forEach(b => {
     const x = gsap.quickTo(b, 'x', { duration: .4, ease: 'power3' }), y = gsap.quickTo(b, 'y', { duration: .4, ease: 'power3' });
     b.addEventListener('pointermove', e => { const r = b.getBoundingClientRect(); x((e.clientX - r.left - r.width / 2) * .25); y((e.clientY - r.top - r.height / 2) * .3); });
     b.addEventListener('pointerleave', () => { x(0); y(0); });
   });
 
-  const vMarca = de($('.rodape-marca'), 45, true); if (vMarca) gsap.from('.rodape-marca', { ...vMarca, opacity: 0, duration: 1.4, ease: 'power4.out', scrollTrigger: { trigger: '.rodape', start: 'top 90%', once: true } });
+  const vMarca = !$('[data-kit~="rodape"]') && de($('.rodape-marca'), 45, true); if (vMarca) gsap.from('.rodape-marca', { ...vMarca, opacity: 0, duration: 1.4, ease: 'power4.out', scrollTrigger: { trigger: '.rodape', start: 'top 90%', once: true } });
   document.fonts.ready.then(() => requestAnimationFrame(() => ScrollTrigger.refresh()));
 }

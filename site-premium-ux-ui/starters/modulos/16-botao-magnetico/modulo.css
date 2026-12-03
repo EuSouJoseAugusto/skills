@@ -1,0 +1,10 @@
+/* Kit base · botão magnético: preenchimento que sobe no hover + foco visível. Cores pelos tokens do projeto. */
+[data-kit~="magnetico"] { position: relative; isolation: isolate; overflow: hidden; will-change: transform; }
+[data-kit~="magnetico"]::before { content: ""; position: absolute; inset: 0; z-index: -1; border-radius: inherit; background: var(--kit-magnetico-hover, var(--text, #111)); transform: translateY(101%); transition: transform .45s cubic-bezier(.76, 0, .24, 1); }
+[data-kit~="magnetico"]:hover::before, [data-kit~="magnetico"]:focus-visible::before { transform: translateY(0); }
+/* no hover o fundo vira a cor do texto e o texto vira a cor do fundo: par que já passa no contraste */
+[data-kit~="magnetico"] { transition: color .3s .05s; }
+[data-kit~="magnetico"]:hover, [data-kit~="magnetico"]:focus-visible { color: var(--kit-magnetico-hover-texto, var(--bg, #fff)); }
+[data-kit~="magnetico"]:focus-visible { outline: 2px solid var(--text, currentColor); outline-offset: 4px; }
+.kit-magnetico-texto { display: inline-block; pointer-events: none; }
+@media (prefers-reduced-motion: reduce) { [data-kit~="magnetico"]::before { transition: none; } }

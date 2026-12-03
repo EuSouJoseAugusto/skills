@@ -2,6 +2,7 @@
 //   node extrair-estrutura.mjs <url> [--espera 8000]     → imprime o JSON
 import { args, abrirNavegador, esperarEstabilizar, dormir } from './_comum.mjs';
 import { fileURLToPath } from 'node:url';
+import { detectarComponentes } from '../detectar-componentes.mjs';
 
 // Roda cedo (logo após o carregamento) para flagrar o preloader.
 export function medirPreloader() {
@@ -122,7 +123,9 @@ export async function extrairEstrutura(page, { espera = 8000 } = {}) {
   await page.evaluate(() => scrollTo(0, 0)); await dormir(200);
   const fontes = await page.evaluate(() => [...new Set([...document.querySelectorAll('h1,h2,p,a,button')].slice(0, 200).map(e => getComputedStyle(e).fontFamily.split(',')[0].replace(/["']/g, '').trim()))].slice(0, 8));
   if (!rolou && r.pagina) r.pagina.rolagemVirtual = r.pagina.rolagemVirtual || h0 <= 1000;
-  return { estrutura: { versao: 3, ...r, preloader: pre }, libs, fontes };
+  // componentes do kit base presentes (cursor próprio, marquee, split-text, transição...): mesmos ids do data-kit (references/kit-base.md)
+  const comp = await detectarComponentes(page, { preloader: pre }).catch(() => ({ ids: [], detalhes: {} }));
+  return { estrutura: { versao: 3, ...r, preloader: pre, componentes: comp.ids }, libs, fontes, componentes: comp.ids };
 }
 
 if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1]) {

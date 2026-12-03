@@ -1,0 +1,11 @@
+/* Kit base · linhas de grid e régua. Cor: --kit-grade-cor (padrão: --line). Margem lateral: --gutter do projeto. */
+.kit-grade { position: fixed; inset: 0; z-index: 2; pointer-events: none; padding-inline: var(--gutter, 1.5rem); }
+.kit-grade-colunas { height: 100%; display: grid; grid-template-columns: repeat(var(--kit-grade-n, 12), 1fr); border-right: 1px solid var(--kit-grade-cor, var(--line, rgba(127, 127, 127, .18))); }
+.kit-grade-colunas > i { border-left: 1px solid var(--kit-grade-cor, var(--line, rgba(127, 127, 127, .18))); transform: scaleY(0); transform-origin: top; opacity: .55; }
+.kit-grade-pronta .kit-grade-colunas > i { transform: scaleY(1); transition: transform 1.4s cubic-bezier(.76, 0, .24, 1) calc(var(--i) * 45ms); }
+.kit-grade-regua { position: absolute; right: calc(var(--gutter, 1.5rem) / 2 - 6px); top: 50%; translate: 0 -50%; height: 32vh; width: 12px; display: flex; flex-direction: column; align-items: center;
+  background: repeating-linear-gradient(to bottom, var(--kit-grade-cor, var(--line, rgba(127, 127, 127, .4))) 0 1px, transparent 1px 10%) center / 6px 100% no-repeat; }
+.kit-grade-regua::before { content: ""; position: absolute; left: 50%; top: 0; width: 1px; height: 100%; background: var(--text, currentColor); transform-origin: top; transform: scaleY(var(--kit-grade-p, 0)); }
+.kit-grade-num { position: absolute; top: calc(100% + .5rem); font-size: 12px; font-variant-numeric: tabular-nums; letter-spacing: .04em; color: var(--text, currentColor); }
+@media (max-width: 700px) { .kit-grade-regua { display: none; } }
+@media (prefers-reduced-motion: reduce) { .kit-grade-colunas > i { transform: none; transition: none !important; } }

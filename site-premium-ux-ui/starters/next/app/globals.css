@@ -97,6 +97,10 @@ h2 { font-size: var(--fs-h2); } h3 { font-size: var(--fs-h3); line-height: 1.05;
 .rodape-marca { font-family: var(--font-display); font-size: clamp(4rem, 17vw, 20rem); line-height: .85; letter-spacing: -.04em; white-space: nowrap; }
 .rodape-linha { display: flex; justify-content: space-between; gap: 1rem; flex-wrap: wrap; margin-top: 2rem; color: var(--text-muted); font-size: .85rem; }
 
+/* kit base (references/kit-base.md): faixa do marquee e índice com imagem no hover */
+.faixa { border-block: 1px solid var(--line); font-family: var(--font-display); font-size: clamp(1.6rem, 4vw, 3.4rem); line-height: 1.1; padding-block: 1.1rem; }
+.indice { padding: var(--section) var(--gutter); max-width: var(--max); margin: 0 auto; display: grid; gap: 2.5rem; }
+
 /* abaixo da dobra: só renderiza ao se aproximar (ajuste contain-intrinsic-size para a altura real medida) */
 .passos, .contato, .rodape { content-visibility: auto; }
 .passos { contain-intrinsic-size: auto 810px; } .contato { contain-intrinsic-size: auto 780px; } .rodape { contain-intrinsic-size: auto 410px; }

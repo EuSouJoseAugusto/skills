@@ -1,0 +1,12 @@
+/* Kit base · marquee. Tamanho do texto pela font-size do .kit-marquee; espaço entre itens: --kit-marquee-gap. */
+.kit-marquee { position: relative; overflow: hidden; padding-block: .3em; }
+.kit-marquee-faixa { display: flex; width: max-content; gap: var(--kit-marquee-gap, .6em); white-space: nowrap; }
+.kit-marquee-faixa > * { flex: none; }
+.kit-marquee-pronta .kit-marquee-faixa { animation: kit-marquee var(--kit-marquee-dur, 30s) linear infinite; }
+.kit-marquee[data-direcao="direita"] .kit-marquee-faixa { animation-direction: reverse; }
+.kit-marquee:hover .kit-marquee-faixa, .kit-marquee:focus-within .kit-marquee-faixa, .kit-marquee-pausada .kit-marquee-faixa, .kit-marquee-fora .kit-marquee-faixa { animation-play-state: paused; }
+@keyframes kit-marquee { to { transform: translate3d(-50%, 0, 0); } }
+/* botão de pausa: invisível até receber foco pelo teclado */
+.kit-marquee-pausa { position: absolute; right: .5rem; top: 50%; translate: 0 -50%; min-height: 44px; padding: 0 1rem; border: 1px solid currentColor; border-radius: 999px; background: var(--bg, #fff); color: var(--text, #111); font: 500 14px/1 inherit; opacity: 0; pointer-events: none; }
+.kit-marquee-pausa:focus-visible { opacity: 1; pointer-events: auto; outline: 2px solid var(--text, #111); outline-offset: 2px; }
+@media (prefers-reduced-motion: reduce) { .kit-marquee-faixa { width: auto; flex-wrap: wrap; white-space: normal; animation: none !important; } }

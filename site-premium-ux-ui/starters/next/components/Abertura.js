@@ -14,7 +14,7 @@ export default function Abertura() {
     <div className="abertura" data-abertura="">
       <div className="abertura-carga" role="progressbar" aria-label="Carregando o site" aria-valuemin={0} aria-valuemax={100} aria-valuenow={0}>
         <span className="abertura-marca">{{NOME}}</span>
-        <span className="abertura-num" aria-hidden="true" suppressHydrationWarning>0</span>
+        <span className="abertura-num" aria-hidden="true" suppressHydrationWarning>0</span>{/* kit:preloader-contador troca este número pelo contador de odômetro */}
         <span className="abertura-trilho"><i className="abertura-barra"></i></span>
       </div>
       <video className="abertura-video" muted playsInline preload="none" aria-hidden="true" data-src="/video/abertura-d.mp4" data-src-movel="/video/abertura-m.mp4"></video>
