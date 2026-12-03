@@ -2,10 +2,8 @@
 
 Regra da skill: **todo elemento 3D segue [pipeline-3d.md](pipeline-3d.md)**: referências do usuário → imagens molde aprovadas → molde no Blender aprovado (opcional) → elemento só em Three.js (< 200 KB) aprovado. Esta página dá os prompts do molde e o fluxo da pergunta. Depois do 3D, sugira sempre o scroll animado ([scroll-avancado.md](scroll-avancado.md)).
 
-## A pergunta (sempre que o projeto tiver 3D)
-Ofereça duas opções (mais "Outro" para texto livre):
-1. **"Eu gero e você me passa o prompt"**: entrego o prompt abaixo preenchido (imagem e/ou vídeo); o usuário gera na ferramenta dele e salva em `referencias-3d/<objeto>/`.
-2. **"Você mesmo faz a referência"**: eu produzo uma imagem detalhada por vistas (diagrama, render de perfil, de cima, de baixo) ou um vídeo girando; se houver geração paga, peço autorização antes (custo).
+## Quando usar estes prompts
+A pergunta do 3D é a de [perguntas.md](perguntas.md) (bloco 3): primeiro as **imagens de referência do elemento** ("Vou enviar as imagens", "É um elemento inventado", "Procure você"). As imagens molde o agente faz sozinho, sem custo, em SVG ([pipeline-3d.md](pipeline-3d.md), etapa 1). Os prompts abaixo servem só quando o usuário **já tem um gerador de imagem ou vídeo e pede para usá-lo**: ele gera na ferramenta dele e salva em `referencias-3d/<objeto>/1-molde/`; geração paga pelo agente só com autorização (custo).
 
 O elemento-herói é, por padrão, **vídeo de IA** ([video-ia-scroll.md](video-ia-scroll.md)). Ofereça 3D em tempo real quando o usuário pedir ou a interação exigir (girar, arrastar, física); então use o `sugestao3d` do `opcoes.mjs` e o pipeline: só Three.js, < 200 KB, pôster + WebGL carregado tarde, plano B sem GPU.
 

@@ -1,7 +1,7 @@
 // Portão de qualidade automático: abre o site em 1440, 768 e 390 px e mede o que a rubrica exige. Gera relatório (md + json) e capturas.
 // Uso: node verificar-site.mjs http://localhost:3001/ [--saida ./verificacao] [--lighthouse] [--espera 1500] [--projeto nome] [--registrar nome] [--sem-roteiro]
 //        [--sem-kit] [--referencia <slug do acervo | pasta | imagem>]
-//   Kit base (references/kit-base.md): conta os itens (data-kit + detecção no DOM) e reprova com menos de 6; confere hover e foco em
+//   Kit base (references/kit-base.md): conta os itens (data-kit + detecção no DOM) e reprova com menos de 4; confere hover e foco em
 //   botões e links, transição entre páginas e escala tipográfica. --sem-kit: exemplo de módulo (não conta o kit; hover/foco viram WARN).
 //   --referencia: grava lado-a-lado.jpg (este site × a referência, 1440 e 390 px) para comparar acabamento e composição.
 //   --projeto: nome deste site (não se compara consigo no registro de identidades). --registrar: grava fontes e cores em registro/identidades.json (na entrega).

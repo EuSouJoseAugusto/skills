@@ -29,7 +29,7 @@ Um look é uma combinação de fundo + acento + fonte + enfeite. Cada um já foi
 | Tudo centralizado | ✓ | Grade com assimetria, título alinhado a uma coluna |
 | Emoji ou ícone de biblioteca no lugar de imagem | ✓ | Foto, vídeo ou ilustração do tema |
 | Ícones em pesos misturados (Phosphor `fill` + `light`, ou duas bibliotecas) | — | Um peso por site ([icones-e-funcionais.md](icones-e-funcionais.md)) |
-| Site sem acabamento: sem cursor, sem marquee, sem transição, botão que não reage | ✓ kit | O kit base ([kit-base.md](kit-base.md)); o verificador reprova com menos de 6 itens |
+| Site sem acabamento: títulos que não entram, sem revelação, sem transição, botão que não reage, rodapé genérico | ✓ kit | O kit base ([kit-base.md](kit-base.md)); o verificador reprova com menos de 4 itens |
 | Mesmo raio e mesma sombra suave em tudo | — | Um raio por estilo (zero no brutalismo); sombra só com elevação real |
 | Fade-up igual em cada bloco | — | 1 revelação + o scroll de assinatura; o resto parado |
 | Ordem fixa: hero → recursos → depoimentos → preço → FAQ → rodapé | — | A ordem segue a história do scroll (capítulos), ver [abertura.md](abertura.md) |

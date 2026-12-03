@@ -4,7 +4,7 @@ Fundos, cenários e áreas grandes **não** são feitos em 3D em tempo real: pes
 
 ## 1. Regras fixas
 1. **Todo vídeo é ULTRARREALISTA.** Nada de aparência de desenho, render barato ou "IA" óbvia. Se o resultado não for ultrarrealista, refaça; não entregue.
-2. **Sempre 2 vídeos:** um para **desktop (16:9, 1920×1080)** e outro para **celular (9:16, 1080×1920)**. Não recorte o vídeo de desktop para o celular: componha cada um para o seu formato.
+2. **Sempre 2 vídeos:** um para **desktop (16:9)** e outro para **celular (9:16)**, na **resolução nativa do gerador** (ex.: 1920×1080 e 1080×1920, ou 1280×720 e 720×1280 se o gerador entrega 720p). A versão 9:16 é gerada a partir do quadro 16:9 aprovado ([video-ia-scroll.md](video-ia-scroll.md) §2, item 3b). **Recortar o 16:9 para o celular é exceção**, só sem orçamento para o segundo vídeo: diga ao usuário e registre em `design/DECISOES.md`.
 3. **Encaixe exato com o site:** antes de produzir, desenhe o layout de cada formato e marque as **áreas livres** (escuras, calmas, sem objeto importante) onde ficam elementos do site: título/letreiro, botões, painéis, aviso legal, indicador de rolagem. O prompt descreve essas áreas com posição em porcentagem da tela. Nenhum objeto do vídeo passa por trás de texto do site com contraste ruim.
 4. **Peso:** meta de cerca de 1,2 MB, **sem mexer na qualidade**: resolução original e VMAF ≥ 95 contra o original (`revisar-video.mjs qualidade`). Se não couber, encurte a duração ou melhore a compressão (`-preset veryslow`, sem áudio); nunca baixe resolução ou qualidade para caber. Homogeneidade, emendas e ritmo: [video-ia-scroll.md](video-ia-scroll.md) §6b. Fundo escuro e câmera quase parada comprimem muito melhor.
 5. **Sem texto, sem logo, sem marca, sem pessoas reconhecíveis** dentro do vídeo. Textos ficam em HTML.
@@ -48,7 +48,7 @@ Quando o vídeo chegar (A, B ou C), o agente: confere realismo e áreas livres c
 ```bash
 # desktop, resolução original, sem áudio; confira VMAF >= 95 (revisar-video.mjs qualidade)
 ffmpeg -y -i bruto-desktop.mp4 -an -vf "fps=30" -c:v libx264 -preset veryslow -crf 24 -pix_fmt yuv420p -movflags +faststart fundo-desktop.mp4
-# celular 1080x1920 (ou 720x1280 se passar do peso)
+# celular 9:16, resolução nativa (não reduza para caber no peso: encurte ou comprima melhor)
 ffmpeg -y -i bruto-celular.mp4 -an -vf "fps=30" -c:v libx264 -preset veryslow -crf 24 -pix_fmt yuv420p -movflags +faststart fundo-celular.mp4
 # poster (primeiro quadro)
 ffmpeg -y -i fundo-desktop.mp4 -frames:v 1 -q:v 80 poster-desktop.webp

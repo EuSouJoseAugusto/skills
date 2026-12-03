@@ -17,7 +17,7 @@ Vinte e duas peças (11 de gesto e o kit base 12–22) que se repetem nos nossos
 | `11-scroll-video` | vídeo ligado à rolagem com **ritmo constante** (tabela do `revisar-video.mjs`), capítulos com texto legível sobre qualquer quadro | sites imersivos 2026-11 e teste Alto Neblina |
 
 ### Kit base obrigatório (12–22)
-Acabamento mínimo de site premiado ([kit-base.md](../../references/kit-base.md)). O `criar-projeto.mjs` liga todos (`--sem-kit item,item` desliga). Cada um marca o DOM com `data-kit="<id>"`, que o verificador conta (mínimo 6). Cada pasta traz `modulo.js` (`iniciar...()` devolve `destruir()`), `modulo.css`, `modulo.html`, `next.js` (componente cliente) e README; a lista está em `kit.json`.
+Acabamento mínimo de site premiado ([kit-base.md](../../references/kit-base.md)). O `criar-projeto.mjs` liga 8 por padrão (`--sem-kit item,item` desliga; cursor, grão e grid só com `--com-kit`). Cada um marca o DOM com `data-kit="<id>"`, que o verificador conta (mínimo 4). Cada pasta traz `modulo.js` (`iniciar...()` devolve `destruir()`), `modulo.css`, `modulo.html`, `next.js` (componente cliente) e README; a lista está em `kit.json`.
 
 | Pasta | Item (`data-kit`) | Peso |
 |---|---|---|

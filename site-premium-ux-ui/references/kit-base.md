@@ -1,6 +1,6 @@
 # Kit base obrigatório (acabamento nível Awwwards / One Page Love)
 
-**Por que existe:** os sites da skill saíam com a estrutura certa e sem os componentes que todo site premiado tem. Os 11 itens abaixo aparecem juntos, em proporções diferentes, nos premiados do acervo (cursor próprio, marquee, preloader com número, títulos por linha, rodapé tipográfico...). Eles **já entram em todo projeto** do `criar-projeto.mjs`; o verificador conta os itens e **reprova com menos de 6** (`kit-incompleto`).
+**Por que existe:** os sites da skill saíam com a estrutura certa e sem os componentes que todo site premiado tem. Os 11 itens abaixo aparecem juntos, em proporções diferentes, nos premiados do acervo (cursor próprio, marquee, preloader com número, títulos por linha, rodapé tipográfico...). Oito deles **já entram em todo projeto** do `criar-projeto.mjs`; **cursor próprio, grão e linhas de grid** ficam fora do padrão, porque são assinatura rara nos premiados (cursor customizado em 13% da base, [padroes-ux.md](padroes-ux.md)) e o princípio é um gesto só: entram com `--com-kit` quando o conceito pede. O verificador conta os itens e **reprova com menos de 4** (`kit-incompleto`).
 
 Regra de ouro: o kit é a **base**, não a identidade. Ele dá o acabamento mínimo; a assinatura do site continua sendo o gesto do `DIRECAO.md` e o efeito medido na referência (abaixo, "Efeito de assinatura"). Ajuste cada item aos tokens (`--text`, `--bg`, `--accent`, `--line`, `--gutter`, `--font-display`) e ao ritmo do site: o kit não pode deixar todos os sites iguais.
 
@@ -22,8 +22,8 @@ Regra de ouro: o kit é a **base**, não a identidade. Ele dá o acabamento mín
 Total ≈ 13 KB sem GSAP (que o projeto-base já tem). Todos devolvem `destruir()`: removem ouvintes, observadores, quadros de animação e o que criaram no DOM (no Next, chamado ao desmontar e a cada troca de rota).
 
 ## Como entra no projeto
-- `criar-projeto.mjs` copia os módulos e liga todos: HTML em `src/kit/` (`iniciarKit()` no `main.js`); Next em `components/kit/`, `components/Kit.js` (itens globais uma vez, itens da página a cada rota) e `app/kit.css`.
-- Desligar item por item: `--sem-kit cursor,grid` (ou `tudo`). Desligou abaixo de 6? Registre o motivo em `design/DECISOES.md`; o verificador reprova.
+- `criar-projeto.mjs` copia os módulos e liga os 8 do padrão (`kit.json`, itens sem `"padrao": false`): HTML em `src/kit/` (`iniciarKit()` no `main.js`); Next em `components/kit/`, `components/Kit.js` (itens globais uma vez, itens da página a cada rota) e `app/kit.css`.
+- Desligar item por item: `--sem-kit marquee` (ou `tudo`); ligar os de assinatura: `--com-kit cursor,grao,grid`. Ficou abaixo de 4? Registre o motivo em `design/DECISOES.md`; o verificador reprova.
 - Só o kit, num projeto que já existe: `node <skill>/scripts/kit.mjs --stack html|next --saida ./site [--sem-kit ...]` e cole a marcação dos `modulo.html` (faixa, índice, rodapé).
 - Lista dos ids: `node <skill>/scripts/kit.mjs --listar`.
 
@@ -47,7 +47,7 @@ Depois do estudo de referências (passo 3) e antes de construir: escolha **um** 
 | shadcn/ui ([icones-e-funcionais.md](icones-e-funcionais.md)) | só componentes funcionais (diálogo, abas, formulário, seletor) | sempre reestilizado; o visual padrão é look proibido ([anti-cliches.md](anti-cliches.md)) |
 
 ## O que o verificador confere (passo 5)
-- `kit-incompleto` (FAIL): menos de 6 itens, contando `data-kit` e detecção no DOM (cursor que segue o mouse, faixa animada, títulos divididos, cortina de transição, rodapé tipográfico...). Item declarado que não funciona sai da conta (`kit-sem-efeito`, WARN).
+- `kit-incompleto` (FAIL): menos de 4 itens, contando `data-kit` e detecção no DOM (cursor que segue o mouse, faixa animada, títulos divididos, cortina de transição, rodapé tipográfico...). Item declarado que não funciona sai da conta (`kit-sem-efeito`, WARN).
 - `hover-morto` / `foco-invisivel`: botões e links precisam mudar no hover e mostrar foco no Tab.
 - `sem-transicao-paginas` (FAIL): o site tem outra página e não tem transição.
 - `escala-tipografica`: h1 ≥ 2,5× o corpo (alvo 4×), h1 > h2 > corpo.

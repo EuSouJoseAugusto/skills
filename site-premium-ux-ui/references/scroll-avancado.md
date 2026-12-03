@@ -29,13 +29,16 @@ Medidos por `extrair-estrutura.mjs` (DOM, 1440 px). Os números são sinais obje
 ## A sugestão (sempre apresentar assim)
 Depois do 3D, pergunte **"Qual scroll animado?"** com a primeira opção "(Recomendado)" ligada ao tema e ao 3D escolhido, mais duas alternativas e "Outro". Mostre os sites de referência **com link clicável** ao lado de cada padrão (use os 7 acima ou sites do ranking `pesquisar-referencias.mjs --recursos scroll`).
 
+Padrão da skill: o elemento-herói é vídeo de IA ([SKILL.md](../SKILL.md), princípio 5), então o vídeo ligado ao scroll é o recomendado salvo nos casos abaixo. Esta tabela é a que o `opcoes.mjs` aplica (`sugestaoScroll`).
+
 | Situação | Recomendado |
 |---|---|
-| Há objeto 3D | **Pin + scrub**: a rolagem gira o objeto e muda o texto ao lado (padrão 1, ligado ao 3D) |
-| Portfólio, galeria, vitrine de vários itens | **Pilha sticky** (padrão 2) com `clip-path` na imagem (padrão 3) |
-| Produto com história (café, joia, vinho) | **Pin + scrub de sequência** com texto que acende (padrões 1 e 5) |
-| Institucional, evento, editorial | **Revelação por clip-path** + texto que acende (padrões 3 e 5) |
-| Há vídeo curto próprio | **Vídeo ligado ao scroll** (padrão 4) |
+| Há objeto 3D em tempo real | **Pin + scrub**: a rolagem gira o objeto e muda o texto ao lado (padrão 1) |
+| Portfólio, agência, arte (vários itens) | **Pilha sticky** (padrão 2) com `clip-path` na imagem (padrão 3) |
+| Institucional, saúde, educação, editorial, evento | **Revelação por clip-path dentro de uma cena presa (pin)** + texto que acende (padrões 3 e 5) |
+| Produto, comida, joia, lugar, imóvel e o resto (há vídeo de IA) | **Vídeo ligado ao scroll** (padrão 4), com texto que acende por capítulo |
+
+Em todos, o site precisa de ao menos uma cena presa guiada pela rolagem ([abertura.md](abertura.md), ato 4): uma revelação sem pin não basta.
 
 ## Receitas (GSAP 3.15 + ScrollTrigger + Lenis)
 
@@ -82,13 +85,7 @@ gsap.fromTo('.revela img', { scale: 1.25 }, { scale: 1, ease: 'none', scrollTrig
 ```
 
 ### 4. Vídeo ligado à rolagem
-```js
-const v = document.querySelector('#sequencia'); v.pause();
-v.addEventListener('loadedmetadata', () => {
-  gsap.to(v, { currentTime: v.duration, ease: 'none',
-    scrollTrigger: { trigger: '#palco', start: 'top top', end: '+=300%', scrub: true, pin: true } });
-});
-```
+Use o módulo [`11-scroll-video`](../starters/modulos/11-scroll-video/README.md): palco preso, `scrub: 0.6` e a tabela de ritmo de `revisar-video.mjs ritmo` (`video.currentTime = duração * interpolar(lut, progresso)`). Não anime `currentTime` direto com `scrub: true`: dá tranco em máquina lenta e herda as acelerações do vídeo de IA ([video-ia-scroll.md](video-ia-scroll.md) §6b e §7).
 Requisitos: vídeo curto (≤ 8 s por trecho), **mp4 H.264 com keyframes frequentes e sem quadros B** (`-g 4 -bf 0`), carregado inteiro como blob (sem isso, servidor sem `Range` não deixa pular no tempo), `muted playsinline preload="auto"`, pôster, ≤ 2 MB. Receita completa, viagem de câmera por cenas encadeadas e sequência de quadros em `<canvas>`: [video-ia-scroll.md](video-ia-scroll.md).
 
 ### 5. Texto que acende

@@ -1,17 +1,17 @@
 {
-  "descricao": "Kit base obrigatório (references/kit-base.md). Lido por scripts/criar-projeto.mjs (copia e liga os itens) e scripts/verificar-site.mjs (conta os itens; mínimo 6). Cada item marca o DOM com data-kit=\"<id>\".",
-  "minimo": 6,
+  "descricao": "Kit base obrigatório (references/kit-base.md). Lido por scripts/criar-projeto.mjs (copia e liga os itens) e scripts/verificar-site.mjs (conta os itens; mínimo 4). Itens com \"padrao\": false (assinatura rara nos premiados: cursor 13%, padroes-ux.md) só entram com --com-kit, se o conceito pedir. Cada item marca o DOM com data-kit=\"<id>\".",
+  "minimo": 4,
   "itens": [
     { "id": "preloader-contador", "pasta": "12-preloader-contador", "funcao": "iniciarPreloaderContador", "nome": "Preloader com contador", "pesoKb": 1.2, "gsap": false },
     { "id": "transicao", "pasta": "13-transicao-paginas", "funcao": "iniciarTransicao", "nome": "Transição entre páginas", "pesoKb": 1.6, "gsap": false },
     { "id": "split", "pasta": "14-split-titulos", "funcao": "iniciarSplit", "nome": "Split-text nos títulos", "pesoKb": 0.9, "gsap": true },
     { "id": "revela", "pasta": "15-texto-revela", "funcao": "iniciarRevela", "nome": "Texto que se revela ao rolar", "pesoKb": 0.8, "gsap": true },
     { "id": "magnetico", "pasta": "16-botao-magnetico", "funcao": "iniciarMagnetico", "nome": "Botão magnético", "pesoKb": 1.1, "gsap": false },
-    { "id": "cursor", "pasta": "17-cursor-proprio", "funcao": "iniciarCursorProprio", "nome": "Cursor próprio (só pointer: fine)", "pesoKb": 1.4, "gsap": false },
+    { "id": "cursor", "padrao": false, "pasta": "17-cursor-proprio", "funcao": "iniciarCursorProprio", "nome": "Cursor próprio (só pointer: fine)", "pesoKb": 1.4, "gsap": false },
     { "id": "marquee", "pasta": "18-marquee", "funcao": "iniciarMarquee", "nome": "Marquee", "pesoKb": 1.3, "gsap": false },
     { "id": "lista-imagem", "pasta": "19-lista-imagem-hover", "funcao": "iniciarListaImagem", "nome": "Lista com imagem no hover", "pesoKb": 1.6, "gsap": false },
-    { "id": "grao", "pasta": "20-textura-grao", "funcao": "iniciarGrao", "nome": "Textura de grão", "pesoKb": 0.6, "gsap": false },
-    { "id": "grid", "pasta": "21-linhas-grid", "funcao": "iniciarLinhasGrid", "nome": "Linhas de grid e medição", "pesoKb": 1.2, "gsap": false },
+    { "id": "grao", "padrao": false, "pasta": "20-textura-grao", "funcao": "iniciarGrao", "nome": "Textura de grão", "pesoKb": 0.6, "gsap": false },
+    { "id": "grid", "padrao": false, "pasta": "21-linhas-grid", "funcao": "iniciarLinhasGrid", "nome": "Linhas de grid e medição", "pesoKb": 1.2, "gsap": false },
     { "id": "rodape", "pasta": "22-rodape-grande", "funcao": "iniciarRodapeGrande", "nome": "Rodapé grande", "pesoKb": 1.2, "gsap": false }
   ]
 }

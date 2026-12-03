@@ -35,7 +35,7 @@ Faça as perguntas, me mostre as opções e o custo dos vídeos antes de gerar.
 
 ## Portões
 ```bash
-node scripts/verificar-site.mjs <url> --saida ./verificacao --projeto "<Marca>"   # 0 FAIL (kit base: mínimo 6 itens; exemplos e sites antigos: --sem-kit)
+node scripts/verificar-site.mjs <url> --saida ./verificacao --projeto "<Marca>"   # 0 FAIL (kit base: mínimo 4 itens; exemplos e sites antigos: --sem-kit)
 node scripts/continuidade-video.mjs <video.mp4> --saida ./revisao                   # cortes e tira de quadros (um plano só)
 node scripts/revisar-video.mjs qualidade|emenda|ritmo ...                          # vídeos
 ```

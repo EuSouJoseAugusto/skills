@@ -83,6 +83,7 @@ Só se o usuário escolheu o caminho com Blender.
   node <skill>/scripts/verificar-3d.mjs src/elemento --poster public/poster-elemento.webp
   ```
   `verificar-3d.mjs` tem que dar **0 FAIL**.
+- **Portão de igualdade com o alvo aprovado** (o elemento é estritamente igual ao molde): em cada vista, mesma silhueta e as mesmas proporções (altura, largura e posição de cada peça com diferença de no máximo 2%, medida na folha ou no SVG do molde), **mesmo número de peças** e mesmo material por peça. Se não bater, corrija o Three.js, nunca o molde. O SSIM do `comparar-vistas.mjs` é só apoio: um desenho em SVG e um render dão SSIM baixo mesmo quando a forma é igual. Anote as medidas conferidas no `README.md` do objeto.
 - Mostre a comparação e a página interativa (girar com o mouse) e **peça aprovação**. Se houver alterações, faça e mostre de novo.
 
 ## Depois das três aprovações

@@ -24,7 +24,7 @@ Interações à parte (tour com pontos clicáveis, provador): módulos `08-tour-
 - **Quadro inicial + quadro final** (modo "frames to video"). Duração: Omni 1.2 Flash, de 3 a 15 s à escolha (padrão do Flow desde 2026-11-21); Veo 3.1, 8 s fixos. Use 6–8 s para a abertura e 8–10 s para o scroll (até 10 s o preço por segundo é o menor).
 - **Custo:** informe antes de cada geração e espere o "sim". Tabela do Flow em 2026-11: **Omni 1.2 Flash 720p = 3 créditos/s até 10 s** (6 s = 18; 8 s = 24; 10 s = 30), depois 6/s; 360p = um terço (rascunho); Veo 3.1 Lite = 10; Veo 3.1 Fast (20) e Quality (100) saem em 5/12. Imagem (Nano Banana) = 0. Confira com `flow_status`, que traz a tabela atual. Uma geração por aprovação; não refaça sem pedir.
 - No prompt: "the object stays fully inside the frame with generous margin at all times", "locked camera" (ou o movimento exato), "no text, no logo", "no new objects appear", "background stays pure #020202". Peça movimento **contínuo e uniforme**: o scroll controla o tempo, e pausas viram trechos mortos de rolagem.
-- Gere desktop (16:9) e, se a composição mudar muito, celular (9:16). Se não houver orçamento para dois, recorte o 16:9 com folga e teste no celular.
+- Gere sempre desktop (16:9) e celular (9:16), o celular a partir do quadro 16:9 aprovado (§2, item 3b). **Recortar o 16:9 é exceção**, só sem orçamento para o segundo vídeo: recorte com folga, teste no celular, avise o usuário e registre em `design/DECISOES.md` ([video-fundo.md](video-fundo.md) §1).
 
 ## 4. Revisão quadro a quadro (obrigatória)
 ```bash
@@ -55,10 +55,12 @@ Viagem longa (30–40 s) **não** vai num arquivo só: um arquivo por capítulo,
 ## 6. Codificar para scrub
 Para o navegador pular para qualquer instante (ir e voltar), **todo quadro tem de estar perto de um keyframe**:
 ```bash
-# desktop 1280 de largura (ou 1920 se couber no peso), sem áudio
+# desktop: resolução nativa do gerador, sem áudio (crf inicial; ajuste pelo VMAF, item 3 abaixo)
 ffmpeg -i viagem.mp4 -an -c:v libx264 -preset veryslow -crf 26 -g 4 -bf 0 -pix_fmt yuv420p -movflags +faststart burger-desktop.mp4
-# celular: versão própria (recorte ou clipe 9:16), 720 de largura
-ffmpeg -i viagem.mp4 -an -vf "crop=ih*9/16:ih" -c:v libx264 -preset veryslow -crf 27 -g 4 -bf 0 -pix_fmt yuv420p -movflags +faststart burger-mobile.mp4
+# celular: o clipe 9:16 próprio, também na resolução nativa
+ffmpeg -i viagem-9x16.mp4 -an -c:v libx264 -preset veryslow -crf 26 -g 4 -bf 0 -pix_fmt yuv420p -movflags +faststart burger-mobile.mp4
+# só na exceção sem segundo clipe (registrada em DECISOES.md): recorte do 16:9, sem reduzir a altura
+# ffmpeg -i viagem.mp4 -an -vf "crop=ih*9/16:ih" -c:v libx264 -preset veryslow -crf 26 -g 4 -bf 0 -pix_fmt yuv420p -movflags +faststart burger-mobile.mp4
 # pôster (primeiro quadro)
 ffmpeg -i burger-desktop.mp4 -frames:v 1 -q:v 3 poster.jpg
 ```

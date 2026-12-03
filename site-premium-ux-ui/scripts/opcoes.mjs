@@ -1,5 +1,5 @@
 // Monta as OPÇÕES que o usuário escolhe antes de construir, na ordem em que a skill pergunta:
-//   1) SITES (acervo local: 1.819 coletados, 910 utilizáveis): A, B, C variados + E recomendada, cada um com LINK CLICÁVEL;
+//   1) SITES (acervo local: 1.819 coletados, ~884 válidos; por padrão só os de 2018 em diante, --desde): A, B, C variados + E recomendada, cada um com LINK CLICÁVEL;
 //      "Outro" (D) = o usuário sugere um site ou ideia e a skill reprocura.
 //   2) ESTILO: 3 dos 10 estilos de references/base-estilos/ (antiga skill estilos-paletas-design), cada um com a paleta de origem.
 //   3) PALETA: a do estilo + 3 geradas para o tema ESCURO + 3 para o CLARO (contraste conferido).
@@ -15,6 +15,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { perfilDe } from './layout.mjs';
+import { FONTES } from './fontes-estilo.mjs';
 
 const AQUI = path.dirname(fileURLToPath(import.meta.url));
 const { temas } = JSON.parse(fs.readFileSync(path.join(AQUI, 'temas.json'), 'utf8'));
@@ -81,7 +82,7 @@ for (const l of fs.readFileSync(path.join(AQUI, '..', 'references', 'base-estilo
 }
 const NOMES = { neomorphism: 'Neomorphism', minimalism: 'Minimalism', brutalism: 'Brutalism', glassmorphism: 'Glassmorphism', claymorphism: 'Claymorphism', 'bento-grid': 'Bento Grid', 'pixel-art': 'Pixel Art', 'typography-luxury': 'Typography Luxury', 'dark-mode': 'Dark Mode', cyberpunk: 'Cyberpunk' };
 const rank = node('escolher-estilo.mjs', ['--tema', args.tema, '--adjetivos', args.adjetivos || '', '--evitar', args.evitar || '']);
-const estilos = rank.ranking.slice(0, 3).map((e, i) => ({ id: e.id, nome: NOMES[e.id] || e.id, pontos: e.pontos, recomendado: i === 0, paletaDeOrigem: tabela[e.id] || null, guia: `references/base-estilos/${e.id}.md` }));
+const estilos = rank.ranking.slice(0, 3).map((e, i) => ({ id: e.id, nome: NOMES[e.id] || e.id, pontos: e.pontos, recomendado: i === 0, paletaDeOrigem: tabela[e.id] || null, fontesDoSite: (FONTES[e.id] || FONTES['dark-mode'])[0], guia: `references/base-estilos/${e.id}.md` }));
 
 // ---------- 3) paletas geradas por tom ----------
 // matizes com pelo menos 40° entre si; faltando, completa com complementar e análogos
@@ -134,8 +135,12 @@ const heroiVideo = HEROI_VIDEO[tema.id] || 'o objeto do tema numa cena impossív
 const sugestao3d = { elemento: SUGESTAO_3D[tema.id] || 'um único objeto simbólico do negócio, com geometria em código', regra: 'pipeline-3d.md: referências do usuário → imagens molde → Blender (opcional) → só Three.js, < 200 KB, com aprovação do usuário em cada etapa; pôster + WebGL tardio', prompts: 'references/prompts-3d.md', perguntar: 'Você me envia imagens de referência do elemento (vários ângulos)? Depois eu faço as imagens molde para você aprovar.' };
 
 // ---------- 4b) scroll animado avançado (sempre sugerir logo depois do 3D; ver references/scroll-avancado.md) ----------
-const SCROLL_REF = { 'pin+scrub': ['Tenztan https://www.tenztan.in/', 'The Art of Cinema https://www.theartofcinema.xyz/'], 'pilha sticky': ['Diego Liv https://www.diegoliv.works/', 'Collab Capitolium https://www.collabcapitolium.fr/', 'Rectangles FM https://rectangles.fm/'], 'clip-path': ['Zentry https://zentry.com/', 'Era Residence https://www.era-residence.com/'], 'vídeo no scroll': ['Zentry https://zentry.com/', 'Collab Capitolium https://www.collabcapitolium.fr/'] };
-const padraoScroll = (args.recursos || '').includes('3d') || /joia|produto|objeto|3d/i.test(args.tema + ' ' + (args.recursos || '')) ? 'pin+scrub' : (['portfolio', 'agencia'].includes(tema.id) ? 'pilha sticky' : 'vídeo no scroll');
+const SCROLL_REF = { 'pin+scrub': ['Tenztan https://www.tenztan.in/', 'The Art of Cinema https://www.theartofcinema.xyz/'], 'pilha sticky': ['Diego Liv https://www.diegoliv.works/', 'Collab Capitolium https://www.collabcapitolium.fr/', 'Rectangles FM https://rectangles.fm/'], 'clip-path': ['Zentry https://zentry.com/', 'Era Residence https://www.era-residence.com/', 'Collab Capitolium https://www.collabcapitolium.fr/'], 'vídeo no scroll': ['Zentry https://zentry.com/', 'Collab Capitolium https://www.collabcapitolium.fr/'] };
+// tabela "A sugestão" de references/scroll-avancado.md: vídeo no scroll é o padrão (herói em vídeo de IA)
+const padraoScroll = /3d/i.test(args.recursos || '') ? 'pin+scrub'
+  : ['portfolio', 'agencia', 'arte'].includes(tema.id) ? 'pilha sticky'
+  : ['corporativo', 'saude', 'educacao', 'editorial', 'eventos'].includes(tema.id) ? 'clip-path'
+  : 'vídeo no scroll';
 const sugestaoScroll = { recomendado: padraoScroll, referencias: SCROLL_REF[padraoScroll], alternativas: Object.keys(SCROLL_REF).filter(k => k !== padraoScroll).slice(0, 2).map(k => ({ padrao: k, referencias: SCROLL_REF[k] })), regra: 'um scroll de assinatura por página; só transform/opacity/clip-path; celular sem Lenis e pins curtos; movimento reduzido mostra o estado final', guia: 'references/scroll-avancado.md', perguntar: 'Qual scroll animado? (recomendado, 2 alternativas, você escolhe por mim, ou digitar)' };
 
 const perfilLayout = perfilDe(tema.id, args.tipo);
@@ -151,7 +156,7 @@ const plataformas = [
 
 const saida = {
   tema: tema.id, adjetivos: lista(args.adjetivos), nota: tema.nota,
-  ordemDasPerguntas: ['1 sites (A, B, C, recomendada, outro) com links', '2 stack (HTML+CSS+JS+GSAP ou Next.js+GSAP)', '3 estilo (3 opções + você escolhe + digitar)', '4 paleta (do estilo, geradas, você escolhe + digitar)', '5 se houver 3D: molde ultrarrealista primeiro (quem gera: prompt com comandos de barra ou eu faço) e 3D estritamente igual ao molde', '6 scroll animado avançado (sempre, logo depois do 3D)', '7 componentes das plataformas (sempre usar)'],
+  ordemDasPerguntas: ['bloco 1: o sistema (assunto, objetivo, público, páginas, material e provas, 3 adjetivos e o que evitar) e a stack (HTML+CSS+JS+GSAP ou Next.js+GSAP)', 'bloco 2: sites (A, B, C, E recomendada, Outro) com links', 'bloco 3: estilo (3 opções + você escolhe + digitar), mostrado na página do escolhas.mjs', 'bloco 3: paleta (recomendada, geradas, digitar)', 'bloco 3: elemento-herói em vídeo de IA; 3D em tempo real só se o usuário pedir: primeiro as imagens de referência do usuário, depois o pipeline com aprovação em cada etapa (pipeline-3d.md)', 'bloco 3: cena de abertura (3 conceitos)', 'bloco 3: scroll imersivo (sempre)'],
   sites, estilos, paletas, paletaRecomendada, sugestao3d, sugestaoScroll, componentesSugeridos, plataformas,
   proximosPassos: 'Mostre os sites com links clicáveis e pergunte qual agrada mais. Em "Outro", rode de novo com --sugestao. Para "mostre outros", repita com --excluir <slugs já mostrados>.',
 };
@@ -168,8 +173,8 @@ if (sites.recomendada) console.log(linha(sites.recomendada, 'E (recomendada).'))
 console.log(`- **Outro:** escreva um site, estilo ou ideia e eu pesquiso de novo.`);
 if (sugestao) { console.log(`  Entrada: "${sugestao.entrada}"`); sugestao.noAcervo.forEach(r => console.log(`  → [${r.titulo}](${r.url}) (${r.ano ?? '?'}, ${r.fonte})`)); if (sugestao.aviso) console.log('  ' + sugestao.aviso); }
 console.log('\n## 2. Estilos (com a paleta de origem de cada um)\n');
-console.log('| Estilo | Fundo | Acento | Texto | Fonte | Observação |\n|---|---|---|---|---|---|');
-for (const e of estilos) console.log(`| ${e.nome}${e.recomendado ? ' (recomendado)' : ''} | ${e.paletaDeOrigem?.fundo || '-'} | ${e.paletaDeOrigem?.acento || '-'} | ${e.paletaDeOrigem?.texto || '-'} | ${e.paletaDeOrigem?.fonte || '-'} | ${e.pontos} pts${e.cliche.length ? ' · ⚠ paleta de origem = look de IA (' + e.cliche.join('; ') + '): use o estilo com paleta e fontes próprias' : ''} |`);
+console.log('| Estilo | Fundo | Acento | Texto | Fonte de origem | Fontes do site (título, corpo, detalhe) | Observação |\n|---|---|---|---|---|---|---|');
+for (const e of estilos) console.log(`| ${e.nome}${e.recomendado ? ' (recomendado)' : ''} | ${e.paletaDeOrigem?.fundo || '-'} | ${e.paletaDeOrigem?.acento || '-'} | ${e.paletaDeOrigem?.texto || '-'} | ${e.paletaDeOrigem?.fonte || '-'} | ${e.fontesDoSite.join(', ')} | ${e.pontos} pts${e.cliche.length ? ' · paleta de origem não entra no site (look de IA: ' + e.cliche.join('; ') + '): o estilo usa a paleta escolhida na seção 3 e as fontes do site' : ''} |`);
 console.log('\nAlém destes: "você escolhe por mim" ou digitar o estilo desejado.\n');
 console.log('## 3. Paletas geradas para o tema\n');
 for (const tom of ['escuro', 'claro']) {

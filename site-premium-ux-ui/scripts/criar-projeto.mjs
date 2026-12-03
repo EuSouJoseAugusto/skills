@@ -3,8 +3,8 @@
 // Uso:
 //   node criar-projeto.mjs --stack html|next --nome "Marca" --tema "cafeteria artesanal" --adjetivos "elegante,raro" --publico "..." \
 //        --descricao "frase de até 155 caracteres" --saida ./meu-site [--recursos "tipografia,scroll"] [--cores "fundo=#..,texto=#..,acento=#.."] [--fontes "Título,Corpo,Detalhe"]
-//        [--entrada sobe|desce|da-esquerda|da-direita|opacidade|nenhuma] [--porta 3005] [--sem-kit cursor,marquee|tudo] [--instalar]
-// --sem-kit: o kit base (references/kit-base.md, módulos 12–22) entra por padrão; desligue item por item (ids: node kit.mjs --listar).
+//        [--entrada sobe|desce|da-esquerda|da-direita|opacidade|nenhuma] [--porta 3005] [--sem-kit marquee|tudo] [--com-kit cursor,grao,grid] [--instalar]
+// --sem-kit: o kit base (references/kit-base.md, módulos 12–22) entra por padrão; desligue item por item (ids: node kit.mjs --listar). --com-kit liga cursor, grao e grid (fora do padrão).
 // Com --instalar roda npm install (e o build, no HTML). Sem ele, só gera os arquivos.
 // --entrada: direção em que títulos, itens e o hero entram (data-entrada no <html>); escolha a que a ideia central pede. Padrão: sobe.
 // --porta: porta do servidor (HTML: npm run serve; Next: npm run dev/start). Padrão 3001 (HTML) ou 3000 (Next).
@@ -98,8 +98,8 @@ const tokensDestino = stack === 'next' ? path.join(saida, 'app', 'tokens.css') :
 fs.writeFileSync(tokensDestino, tokens);
 const alvos = stack === 'next' ? ['app/layout.js', 'app/page.js', 'components/Abertura.js', 'package.json'] : ['public/index.html', 'package.json', 'servir.mjs'];
 alvos.forEach(a => trocar(path.join(saida, a)));
-// kit base obrigatório (references/kit-base.md): módulos 12–22 ligados por padrão; --sem-kit "cursor,marquee" desliga item por item ("tudo" desliga todos)
-const kit = montarKit({ stack, saida, sem: args['sem-kit'] });
+// kit base obrigatório (references/kit-base.md): módulos 12–22 ligados por padrão, menos cursor, grao e grid (--com-kit liga); --sem-kit "marquee" desliga item por item ("tudo" desliga todos)
+const kit = montarKit({ stack, saida, sem: args['sem-kit'], com: args['com-kit'] });
 console.log(`   kit base: ${kit.ligados.length} de ${KIT.itens.length} itens ligados${kit.desligados.length ? ` (desligados: ${kit.desligados.join(', ')})` : ''}`);
 if (kit.ligados.length < KIT.minimo) console.log(`   AVISO: com menos de ${KIT.minimo} itens do kit o verificar-site.mjs reprova (kit-incompleto). Registre o motivo em design/DECISOES.md.`);
 const pkg = path.join(saida, 'package.json'); let pj = fs.readFileSync(pkg, 'utf8'); fs.writeFileSync(pkg, pj.replace('"name": "projeto-base"', `"name": "${String(args.nome).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'site'}"`));

@@ -22,14 +22,14 @@
 | `escolher-estilo.mjs` | estilo principal e secundário (10 estilos) |
 | `gerar-paleta.mjs` | paleta OKLCH com contraste, por tema e tom |
 | `montar-brief.mjs` | `brief.json` + `tokens.css` + fontes por estilo |
-| `criar-projeto.mjs` | projeto do zero: brief, tokens, `--cores`, fontes locais, paleta escura, projeto-base, `--entrada`, `--porta`, **kit base ligado** (`--sem-kit item,item` desliga) |
+| `criar-projeto.mjs` | projeto do zero: brief, tokens, `--cores`, fontes locais, paleta escura, projeto-base, `--entrada`, `--porta`, **kit base ligado** (8 itens; `--sem-kit item,item` desliga, `--com-kit cursor,grao,grid` liga) |
 | `kit.mjs` | copia e liga os módulos 12–22 num projeto (`--listar`, `--sem-kit`); lê `starters/modulos/kit.json` |
 | `escolher-componentes.mjs` | ponte acervo → biblioteca: um componente por seção, a partir do tipo e das referências, em `brief.json > secoes[].componente` |
 | `detectar-componentes.mjs` | detecta os itens do kit numa página (usado pelo verificador e pela coleta do acervo) |
 | `continuidade-video.mjs` | cortes, picos e saltos de luz de um vídeo (ffmpeg) + tira de quadros: continuidade da cena de rolagem |
 | `baixar-fontes.mjs` | fontes do Google no próprio site (woff2 latin + `fonts.css` + preload) |
 | `revisar-video.mjs` | qualidade (VMAF ≥ 95), emendas (SSIM ≥ 0,95) e ritmo com tabela para scrub linear |
-| `verificar-site.mjs` | portão automático em 1440, 768 e 390 px (lista em `rubrica.md` §6); espera a abertura, reprova sem roteiro, mede a cara de IA, compara a identidade com `registro/identidades.json` (`--projeto`, `--registrar`, `--sem-roteiro`); **conta o kit base (mínimo 6), hover e foco, transição de páginas, escala tipográfica e a folha `--referencia`** (`--sem-kit` para exemplos); avisa efeitos caros e mostra o índice de CPU no Lighthouse |
+| `verificar-site.mjs` | portão automático em 1440, 768 e 390 px (lista em `rubrica.md` §6); espera a abertura, reprova sem roteiro, mede a cara de IA, compara a identidade com `registro/identidades.json` (`--projeto`, `--registrar`, `--sem-roteiro`); **conta o kit base (mínimo 4), hover e foco, transição de páginas, escala tipográfica e a folha `--referencia`** (`--sem-kit` para exemplos); avisa efeitos caros e mostra o índice de CPU no Lighthouse |
 | `escolhas.mjs` | página visual das escolhas: 3 estilos com fotos da base (`base-estilos/img/`) e paletas em quadradinhos com hex (`--servir`) |
 | `juiz.mjs` | material do juiz: folha de 6 a 8 telas, **tiras de quadros por cena (desktop e celular)**, fatos medidos (cortes, ritmo) e `PEDIDO-AO-JUIZ.md` |
 | `tematizar.mjs` | cores por papel e temas `?tema=` com a mesma luminância |

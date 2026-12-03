@@ -1,13 +1,13 @@
 # Portão de qualidade (rubrica de entrega)
 
-Passe o site por esta rubrica **antes** de dizer que está pronto. A avaliação final, quando o usuário quiser, é feita por um juiz independente (subagente limpo, opcional) com os critérios objetivos e os tetos de [juiz.md](juiz.md): libera só com média ponderada ≥ 7,5 e nenhum critério abaixo de 6. Esta rubrica é a lista de conferência de quem constrói. Ela segue os critérios do júri do Awwwards (Design, Usabilidade, Criatividade e Conteúdo) mais os requisitos técnicos. Dê uma nota de 0 a 10 a cada critério, **com a evidência** (captura, medição ou trecho de código). Abaixo de 7 em qualquer item = corrigir e repetir.
+Passe o site por esta rubrica **antes** de dizer que está pronto. A avaliação final, quando o usuário quiser, é feita por um juiz independente (subagente limpo, opcional) com os critérios objetivos e os tetos de [juiz.md](juiz.md): libera só com média ponderada ≥ 7,5, nenhum critério abaixo de 6 e Coerência da experiência ≥ 7. Esta rubrica é a lista de conferência de quem constrói, **com os mesmos critérios e pesos do juiz**: os do júri do Awwwards (Design, Usabilidade, Criatividade e Conteúdo), mais a Coerência da experiência e os requisitos técnicos. Dê uma nota de 0 a 10 a cada critério, **com a evidência** (captura, medição ou trecho de código). Abaixo de 7 em qualquer item = corrigir e repetir.
 
 ## 0. Roteiro e vídeo (antes das notas; um item reprovado trava a entrega)
 - [ ] Carga real, transição surreal e ultrarrealista, cena guiada pela rolagem e fecho na ação ([abertura.md](abertura.md)). Sem gerador de vídeo, a entrega declara o nível menor.
 - [ ] [Revisão final](revisao-final.md) feita: qualidade, emendas e ritmo dos vídeos medidos; um mundo só no desktop e no celular; texto legível sobre cada quadro.
 - [ ] Identidade única ([identidade.md](identidade.md)) e sem "cara de IA" ([anti-cliches.md](anti-cliches.md)).
 
-## 1. Design (peso 40%)
+## 1. Design (peso 30%)
 - [ ] A identidade é própria e coerente (paleta, tipografia, forma, motion) e bate com `brief.json`.
 - [ ] Escala tipográfica dramática: o maior texto é ≥ 4× o corpo; no máximo 2 famílias + 1 detalhe.
 - [ ] Um acento de cor; neutros tingidos; contraste AA (texto 4,5:1; grande 3:1).
@@ -16,7 +16,7 @@ Passe o site por esta rubrica **antes** de dizer que está pronto. A avaliação
 - [ ] Passou na lista de [anti-clichês](anti-cliches.md).
 - [ ] Comparado lado a lado com 2 referências do acervo: nível de acabamento equivalente, aparência **diferente**.
 
-## 2. Usabilidade (peso 30%)
+## 2. Usabilidade (peso 20%)
 - [ ] Navegação clara em ≤ 5 itens visíveis; menu funciona em teclado e toque.
 - [ ] Foco visível; ordem de tabulação lógica; alvos de toque ≥ 44 px.
 - [ ] `prefers-reduced-motion` desliga/reduz todo movimento; nada essencial depende de hover.
@@ -33,13 +33,19 @@ Passe o site por esta rubrica **antes** de dizer que está pronto. A avaliação
 - [ ] **Todo elemento 3D passou pelo pipeline ([pipeline-3d.md](pipeline-3d.md)): imagens molde e Three.js aprovados pelo usuário (e o Blender aprovado ou dispensado por ele), `verificar-3d.mjs` com 0 FAIL (só Three.js, < 200 KB). Ultrarrealista (PBR, ambiente, sombras); imagem recortada = nota 0.** **Todo objeto 3D tem referência visual detalhada** (imagem com várias vistas ou vídeo) em `referencias-3d/<objeto>/`, e o render foi **comparado** com ela (silhueta, proporção, material, luz). Sem referência = nota 0 neste item.
 - [ ] Teste da logo coberta: reconhece-se a marca/tema pelo visual e pelo texto.
 
-## 4. Conteúdo (peso 10%)
+## 4. Conteúdo (peso 5%)
 - [ ] O scroll conta uma história com começo, meio e fim (não é uma pilha de seções soltas).
 - [ ] Títulos concretos e específicos; microcopy com personalidade; sem texto de enchimento.
 - [ ] Prova real (números, nomes, casos), não genérica.
 - [ ] Contagens e nomes batem com a imagem (rodada 3b: "4 peças" com 5 na vista explodida), e a sequência de passos tem fim visível.
 - [ ] Textos que mudam com a rolagem (rótulo do passo, regulagem, legenda) batem com a legenda fixa e entre si (teste cego, rodada 3: "5 · médio, para peixes" contra a legenda "3–5 saladas, ovos, legumes").
 - [ ] Direitos de imagem/fonte/ícone conferidos; créditos quando exigido.
+
+## 4b. Coerência da experiência (peso 25%; nota mínima 7)
+- [ ] É uma experiência, não um site: abertura, hero e cena da rolagem formam um plano só, sem corte brusco nem objeto surgindo do nada ([revisao-final.md](revisao-final.md) §2b).
+- [ ] Cada seção depois da abertura tem um gesto (cena, revelação, lista com imagem, trecho fixo); seção só de texto vira correção.
+- [ ] Mesmo objeto, mesma luz e mesmo mundo do primeiro ao último quadro, no desktop e no celular.
+- [ ] Ritmo constante na rolagem (tabela de `revisar-video.mjs ritmo`) e texto legível sobre cada quadro.
 
 ## 5. Requisitos técnicos (obrigatórios)
 | Item | Meta | Como medir |
