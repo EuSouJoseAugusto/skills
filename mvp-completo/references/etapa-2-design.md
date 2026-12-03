@@ -2,7 +2,7 @@
 
 **Objetivo:** definir *como* o sistema funciona e *como* ele se apresenta, antes de programar. Cobre arquitetura, dados, experiência do usuário, identidade visual (logo e ativos-chave), motion e mídia.
 
-**Skills:** `criatividade` (obrigatória, ver 2.0), `site-premium-ux-ui` (já inclui design-completo e estilos-paletas-design); `scroll-craft` (sites com scroll e animações) e `humanizer` (textos do design), ambas opcionais, ver 2.0.1. **Entrada:** `docs/01-requisitos.md` aprovado. **Saída:** `docs/02-design/` aprovado.
+**Skills:** `criatividade` (obrigatória, ver 2.0), `site-premium-ux-ui` (obrigatória quando há interface, ver 2.0 item 3; já inclui design-completo e estilos-paletas-design); `scroll-craft` (sites com scroll e animações) e `humanizer` (textos do design), ambas opcionais, ver 2.0.1. **Entrada:** `docs/01-requisitos.md` aprovado. **Saída:** `docs/02-design/` aprovado.
 
 ## 2.0 Mentalidade, criatividade e prompts para o usuário (obrigatório)
 
@@ -10,7 +10,12 @@
 
 1. **Use `criatividade` também no design.** Gere alternativas (segura, ousada, fora da caixa) para a identidade, a experiência de contratação e os momentos de valor da IA, sempre servindo ao objetivo do projeto: **prestar um serviço e receber por ele (SaaS + IA)**. Priorize telas e componentes que levam ao pagamento: página de oferta, planos e preços, checkout/assinatura, *onboarding* até o primeiro resultado da IA, painel de uso e créditos, e tela de renovação ou upgrade.
 2. **Quem gera os ativos visuais é o usuário.** Claude **não gera** logo, ícones, imagens, vídeos nem moldes de componentes 3D. Claude **entrega os prompts prontos** (um bloco copiável por ativo, ver 2.4.6) e o usuário os gera em suas ferramentas e devolve os arquivos. Só depois disso Claude vetoriza, integra e revisa.
-3. **Use as skills de design:** `site-premium-ux-ui` (modo A, do zero) conduz o design, com referência, estilo, paleta, 3D e scroll, e já traz os tokens. **Ordem obrigatória:** (1) primeiro a **logo** e os **componentes 3D** (se houver), com os prompts entregues ao usuário (2.4); (2) **depois** monte o **estilo e a paleta** do sistema com `site-premium-ux-ui` (2.5), derivados da logo aprovada; (3) só então o layout.
+3. **`site-premium-ux-ui` é obrigatória em todo MVP com interface.** Carregue-a ao iniciar a etapa. Se ela não estiver instalada, **pare a Etapa 2 e avise o usuário**; não faça o design sem ela. O alcance depende do tipo de tela:
+   - **Páginas públicas** (landing, institucional, loja, página de oferta): roteiro completo da skill, com abertura, scroll imersivo, kit base e verificador.
+   - **Telas internas** (login, painel, dashboard, checkout, formulários longos): só referência, estilo, paleta, UX/UI e portão de qualidade, **sem o roteiro imersivo**. Verifique com `verificar-site.mjs <url> --sem-roteiro --sem-kit` e registre a dispensa em `design/DECISOES.md`.
+   - **API sem interface:** dispensada; registre em `docs/00-escopo.md`.
+
+   `site-premium-ux-ui` (modo A, do zero) conduz o design, com referência, estilo, paleta, 3D e scroll, e já traz os tokens. **Ordem obrigatória:** (1) primeiro a **logo** e os **componentes 3D** (se houver), com os prompts entregues ao usuário (2.4); (2) **depois** monte o **estilo e a paleta** do sistema com `site-premium-ux-ui` (2.5), derivados da logo aprovada; (3) só então o layout.
 4. Não avance para o layout de alta fidelidade antes de o usuário devolver e aprovar a logo e os ativos-chave.
 
 ## 2.0.1 Skills `scroll-craft` e `humanizer` (usar quando se aplicam)
@@ -237,6 +242,7 @@ performance.md   (orçamento e plano de medição)
 
 ## 2.11 Critério de pronto e portão
 
+- [ ] Se há interface: design conduzido com `site-premium-ux-ui` (roteiro completo nas páginas públicas; dispensa registrada em `design/DECISOES.md` nas telas internas).
 - [ ] Arquitetura recomendada com ADR e custos.
 - [ ] Modelo de dados com dados pessoais marcados.
 - [ ] Fluxos principais e estados de tela cobertos.
