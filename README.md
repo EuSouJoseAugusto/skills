@@ -21,7 +21,7 @@ Agentes de código escrevem rápido, mas repetem erros previsíveis: falhas de s
 | [`seguranca-completa`](seguranca-completa/SKILL.md) | Evitar, detectar e corrigir falhas de software: código gerado por IA, front-end, APIs, pagamentos, agentes/LLMs e infraestrutura | 92 falhas catalogadas |
 | [`site-premium-ux-ui`](site-premium-ux-ui/SKILL.md) | Cria ou reajusta sites imersivos nível Awwwards / One Page Love: carga real, transição, vídeo de IA ligado à rolagem, referência, estilo e paleta escolhidos por você, kit de acabamento, 3D opcional e portões medidos | Fluxo de 6 passos, 10 estilos, 2 projetos-base, 22 módulos, verificador e juiz. [Leia o README da skill](site-premium-ux-ui/README.md) |
 | [`criatividade`](criatividade/SKILL.md) | Gerar ideias fora da caixa com método e entregar soluções viáveis | 5 fases, 3 intensidades |
-| [`mvp-completo`](mvp-completo/SKILL.md) | Conduzir qualquer MVP do requisito ao teste de carga, com portões de aprovação entre as etapas | 7 etapas, 8 referências |
+| [`mvp-completo`](mvp-completo/SKILL.md) | Conduzir qualquer MVP do requisito ao preço final, com portões de aprovação entre as etapas | 8 etapas, 10 referências |
 | [`judicial-sistema`](judicial-sistema/SKILL.md) | Transformar a lei brasileira em requisitos e documentos para reduzir o risco de processos e multas | 8 áreas jurídicas, 10 referências |
 | [`velocidade-sistema`](velocidade-sistema/SKILL.md) | Auditar e otimizar a velocidade de sites e apps web (front-end, API, banco, infra) com um checklist priorizado | 31 técnicas, 4 áreas + medição |
 | [`prompt-creator`](prompt-creator/SKILL.md) | Criar, melhorar e revisar prompts, entrevistando o usuário antes de escrever | 7 passos, 3 referências |
@@ -66,22 +66,23 @@ Veja o [exemplo completo](criatividade/references/exemplo-completo.md), um caso 
 
 ## 🚀 mvp-completo
 
-Conduz **qualquer MVP** (loja virtual, SaaS, API, site com painel) em **sete etapas**, cada uma com entradas, atividades, entregáveis, critério de pronto e **portão de aprovação**: o agente só avança com a confirmação do usuário, e ações externas (deploy, DNS, tráfego de teste) exigem confirmação específica.
+Conduz **qualquer MVP** (loja virtual, SaaS, API, site com painel) em **oito etapas**, cada uma com entradas, atividades, entregáveis, critério de pronto e **portão de aprovação**: o agente só avança com a confirmação do usuário, e ações externas (deploy, DNS, tráfego de teste) exigem confirmação específica.
 
 | # | Etapa | Entregável principal |
 |---|---|---|
-| 1 | Requisitos, segurança e questões jurídicas | Escopo MoSCoW, RF/RNF com números, inventário de dados, modelagem de ameaças (STRIDE) e matriz jurídica |
+| 1 | Requisitos, segurança e questões jurídicas | Escopo MoSCoW, RF/RNF com números, inventário de dados, modelagem de ameaças (STRIDE), matriz jurídica e **estimativa de preço com mensalidade prevista** |
 | 2 | Design do sistema | Arquitetura, modelo de dados, **logo futurista e ativos-chave (ícones, 3D, motions) aprovados antes do layout**, design system claro/escuro com contraste AA, storyboard de scrollytelling com GSAP e briefs de mídia |
 | 3 | API segura | Estrutura MVC + Service Layer, mapa OWASP API Top 10 (2023) com testes, bcrypt, JWT, validação, rate limit e endpoints da LGPD |
 | 4 | Otimização de velocidade | `docs/04-performance.md` com métricas antes/depois e o checklist de 31 técnicas da skill `velocidade-sistema` |
 | 5 | Documentação da API | OpenAPI 3.1, guia de uso, catálogo de erros, lint da spec e testes de contrato |
 | 6 | Deploy e DNS no Cloudflare | Pré-voo, CI/CD, troca segura de DNS (TTL, exportação, rollback), SSL Full (strict), DNSSEC, WAF, rate limit e headers de segurança |
 | 7 | Teste de carga com k6 | Cenários smoke, load, stress, spike e soak, thresholds, script-base e relatório de capacidade |
+| 8 | Valor do sistema e mensalidade | `docs/08-valor/`: inventário do que foi entregue, estimado × real, preço final, custos mensais, planos de manutenção e proposta |
 
 - **Prompts de mídia com IA** (`media-prompts.md`): estrutura de prompt para imagens e vídeos ultrarrealistas, com comandos de realismo, exemplo completo e **compressão com ffmpeg para vídeos abaixo de ~1,4 MB**.
 - **Credenciais:** nunca pede nem aceita senhas, tokens ou chaves no chat; o usuário cria tokens com escopo mínimo e os guarda em variáveis de ambiente.
 - Diferencia sempre o que foi *planejado*, *aprovado*, *implementado*, *testado* e *publicado*.
-- Funciona sozinha e se integra com `judicial-sistema` (Etapas 1 e 6), `seguranca-completa` (Etapa 3) e `velocidade-sistema` (Etapa 4).
+- Funciona sozinha e se integra com `judicial-sistema` (Etapas 1, 6 e 8), `seguranca-completa` (Etapa 3) e `velocidade-sistema` (Etapa 4). Outras skills citadas (`seguranca-agentes-ia`, as do mattpocock, `scroll-craft`, `humanizer`) são opcionais e não vêm neste repositório.
 
 ## ⚖️ judicial-sistema
 

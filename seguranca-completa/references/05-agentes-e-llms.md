@@ -4,6 +4,8 @@ Vale para chatbots, assistentes, RAG, agentes com ferramentas (tool calling, fun
 
 Princípio central: **o modelo não distingue instrução de dado.** Tudo que entra no contexto (mensagem do usuário, e-mail, página web, documento, resultado de ferramenta, descrição de ferramenta) pode mudar o comportamento dele. A segurança tem de estar **fora** do modelo: em permissões, validações e confirmações.
 
+Este arquivo é o catálogo de falhas. Para implementar as proteções em um agente de um sistema, com código pronto e bateria de ataques, use, se instalada, a skill opcional `seguranca-agentes-ia` (não vem neste repositório).
+
 ## Sumário
 - AGT-01 Prompt injection (direta e indireta)
 - AGT-02 Permissões excessivas

@@ -41,7 +41,7 @@ Aplique as prevenções **enquanto escreve**, não depois. Antes de codar uma fe
 Rode `references/checklist-pre-deploy.md` inteira para o nível escolhido. Cada item marcado como OK precisa de evidência (arquivo e linha, saída de comando, resultado de teste). "Parece certo" não conta como evidência.
 
 ### Modo D — Configurar ou revisar um agente de IA
-Carregue `references/05-agentes-e-llms.md`. Se o agente escreve código ou tem acesso a terminal/banco, carregue também as entradas IA-13 e OPS-01 a OPS-03.
+Carregue `references/05-agentes-e-llms.md`. Se o agente escreve código ou tem acesso a terminal/banco, carregue também as entradas IA-13 e OPS-01 a OPS-03. Se o agente faz parte de um sistema (chatbot, atendente, RAG), use também, se instalada, a skill opcional **`seguranca-agentes-ia`** (não vem neste repositório) para implementar os guardrails e rodar a bateria de ataques.
 
 ### Modo E — Investigar um incidente
 Carregue `references/casos-reais.md` para comparar com padrões conhecidos, depois a área do sintoma. Siga: conter o dano → preservar evidências (logs) → achar a causa raiz → corrigir → criar o teste que impede a volta → registrar o postmortem.
@@ -55,7 +55,7 @@ Carregue `references/casos-reais.md` para comparar com padrões conhecidos, depo
 | API / back-end | `03-back-end-e-apis.md`, `06-infra-e-operacao.md` |
 | App com Supabase/Firebase direto do front | `01-codigo-gerado-por-ia.md` (IA-01, IA-02), `02-front-end.md`, `linguagens/sql-e-bancos.md` |
 | Pagamentos, carteira, saldo, Pix, assinaturas | `04-pagamentos-e-financeiro.md` + `03-back-end-e-apis.md` (sempre nível 2 sugerido) |
-| Chatbot, RAG, agente com ferramentas, MCP | `05-agentes-e-llms.md` + `03-back-end-e-apis.md` |
+| Chatbot, RAG, agente com ferramentas, MCP | `05-agentes-e-llms.md` + `03-back-end-e-apis.md` + skill `seguranca-agentes-ia` (opcional) |
 | Automação / integração / webhooks | `03-back-end-e-apis.md` (API-12, API-13, API-18), `04-pagamentos-e-financeiro.md` (FIN-04) |
 | Qualquer projeto feito com ajuda de IA | some `01-codigo-gerado-por-ia.md` ao que já foi escolhido |
 | Deploy, CI/CD, banco em produção | `06-infra-e-operacao.md` |

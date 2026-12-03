@@ -2,7 +2,7 @@
 
 **Objetivo:** definir *como* o sistema funciona e *como* ele se apresenta, antes de programar. Cobre arquitetura, dados, experiência do usuário, identidade visual (logo e ativos-chave), motion e mídia.
 
-**Skills:** `criatividade` (obrigatória, ver 2.0), `site-premium-ux-ui`. **Entrada:** `docs/01-requisitos.md` aprovado. **Saída:** `docs/02-design/` aprovado.
+**Skills:** `criatividade` (obrigatória, ver 2.0), `site-premium-ux-ui` (já inclui design-completo e estilos-paletas-design); `scroll-craft` (sites com scroll e animações) e `humanizer` (textos do design), ambas opcionais, ver 2.0.1. **Entrada:** `docs/01-requisitos.md` aprovado. **Saída:** `docs/02-design/` aprovado.
 
 ## 2.0 Mentalidade, criatividade e prompts para o usuário (obrigatório)
 
@@ -10,8 +10,22 @@
 
 1. **Use `criatividade` também no design.** Gere alternativas (segura, ousada, fora da caixa) para a identidade, a experiência de contratação e os momentos de valor da IA, sempre servindo ao objetivo do projeto: **prestar um serviço e receber por ele (SaaS + IA)**. Priorize telas e componentes que levam ao pagamento: página de oferta, planos e preços, checkout/assinatura, *onboarding* até o primeiro resultado da IA, painel de uso e créditos, e tela de renovação ou upgrade.
 2. **Quem gera os ativos visuais é o usuário.** Claude **não gera** logo, ícones, imagens, vídeos nem moldes de componentes 3D. Claude **entrega os prompts prontos** (um bloco copiável por ativo, ver 2.4.6) e o usuário os gera em suas ferramentas e devolve os arquivos. Só depois disso Claude vetoriza, integra e revisa.
-3. **Use as skills de design:** `site-premium-ux-ui` (modo A, do zero) conduz o design e fornece estilos, paletas e tokens. **Ordem obrigatória:** (1) primeiro a **logo** e os **componentes 3D** (se houver), com os prompts entregues ao usuário (2.4); (2) **depois** monte o **estilo e a paleta** do sistema com `site-premium-ux-ui` (2.5), derivados da logo aprovada; (3) só então o layout.
+3. **Use as skills de design:** `site-premium-ux-ui` (modo A, do zero) conduz o design, com referência, estilo, paleta, 3D e scroll, e já traz os tokens. **Ordem obrigatória:** (1) primeiro a **logo** e os **componentes 3D** (se houver), com os prompts entregues ao usuário (2.4); (2) **depois** monte o **estilo e a paleta** do sistema com `site-premium-ux-ui` (2.5), derivados da logo aprovada; (3) só então o layout.
 4. Não avance para o layout de alta fidelidade antes de o usuário devolver e aprovar a logo e os ativos-chave.
+
+## 2.0.1 Skills `scroll-craft` e `humanizer` (usar quando se aplicam)
+
+São opcionais e não vêm neste repositório. Sem elas, siga os mesmos objetivos à mão.
+
+**`scroll-craft` — sites com scroll e animações melhores.** Use quando o sistema tiver landing page, página de oferta, site institucional ou qualquer narrativa guiada por scroll. Ela planeja a jornada do visitante, a gramática da página, o momento de pico e um movimento de assinatura, e verifica desktop, mobile e `prefers-reduced-motion` com navegador headless. Como usar aqui:
+
+- Conduza a **seção 2.6 (scrollytelling)** e o storyboard de motion (2.4.4) por ela, em conjunto com `site-premium-ux-ui` e as animações GSAP já previstas. Mantenha **uma ideia por cena** e poucos efeitos coerentes entre si.
+- **Não se aplica** a fluxos críticos (checkout, formulários longos, painel com login): ali, simplicidade e velocidade vêm antes do efeito.
+- Respeite as regras desta etapa: **o usuário gera os ativos visuais** (2.0, item 2). Use as fotos e vídeos que ele devolver. **Não configure nem use a geração por kie.ai** (`KIE_AI_API_KEY`, serviço pago) sem confirmação específica de custo, e nunca peça a chave no chat.
+- Pré-requisitos da skill: Node 18+, ffmpeg completo e `playwright-core` com Chrome. Rode o `doctor` dela e só instale o que faltar com autorização.
+
+**`humanizer` — textos do design bem escritos.** Escreva **todos os textos do design** com a skill e depois passe o rascunho por ela: títulos, subtítulos, CTAs, microcopy, planos e preços, e-mails de onboarding, mensagens de erro e vazio, posts, roteiros de vídeo e textos que entram em imagens. Objetivo: texto natural, específico e sem os cacoetes de texto de IA (contraste "não é X, é Y", fechamentos de uma linha, listas de três forçadas, excesso de travessões, linguagem de vendas inflada). Preserve o sentido e a voz da marca, e confirme que as promessas do texto são comprováveis (consumidor e LGPD, ver `judicial-sistema`). Se o usuário tiver um texto próprio de exemplo, use-o para calibrar a voz.
+
 ## 2.1 Arquitetura proporcional
 
 1. **Escolha o menor desenho que atende os RNF.** Monólito modular costuma bastar para MVP; microsserviços só com justificativa concreta.
@@ -115,7 +129,7 @@ Peça ao usuário que devolva os arquivos e confirme os escolhidos; só então s
 Entregue em `docs/02-design/identidade.md` uma ficha com: logo (conceito escolhido e variações), paleta derivada, ícones (biblioteca e customizados), peças 3D (se houver), tabela de motions e o que **ficou de fora do MVP**. **Peça aprovação do usuário** antes de partir para o layout de alta fidelidade e para os briefs de mídia.
 ## 2.5 Design system com tokens (tema claro e escuro)
 
-Parta da paleta e do acento da logo (2.4). **Escolha o estilo e a paleta com a skill `site-premium-ux-ui`** (modo A, do zero), garantindo que combinem com a logo aprovada. Defina tokens como variáveis CSS no `:root` e redefina para o escuro com `[data-theme="dark"]` e `@media (prefers-color-scheme: dark)`.
+Parta da paleta e do acento da logo (2.4). **Escolha o estilo e a paleta com a skill `site-premium-ux-ui`** (modo A, que já inclui estilos-paletas-design e design-completo), garantindo que combinem com a logo aprovada. Defina tokens como variáveis CSS no `:root` e redefina para o escuro com `[data-theme="dark"]` e `@media (prefers-color-scheme: dark)`.
 
 Conjunto mínimo:
 
@@ -228,7 +242,8 @@ performance.md   (orçamento e plano de medição)
 - [ ] Fluxos principais e estados de tela cobertos.
 - [ ] Logo com variações em SVG, ícones principais, peças 3D (se houver) e motions principais definidos e aprovados antes do layout completo.
 - [ ] Tokens para dois temas com contraste AA medido.
-- [ ] Storyboard de motion com fallback para `prefers-reduced-motion`.
+- [ ] Storyboard de motion com fallback para `prefers-reduced-motion`; se o site usa scroll e animações, ele foi conduzido (com `scroll-craft`, se instalada) e verificado em desktop, mobile e movimento reduzido.
+- [ ] Textos do design (títulos, CTAs, microcopy, planos, posts e roteiros) escritos e revisados (com `humanizer`, se instalada).
 - [ ] Prompts de todos os ativos entregues ao usuário (um bloco por ativo) e os arquivos devolvidos e aprovados.
 - [ ] Telas de oferta, planos, checkout e uso da IA previstas no design (foco em receita).
 - [ ] Briefs de mídia com limite de peso.

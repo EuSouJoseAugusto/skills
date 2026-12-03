@@ -2,7 +2,7 @@
 
 **Objetivo:** transformar uma ideia em um escopo de MVP verificável, com riscos de segurança e de conformidade legal identificados *antes* de desenhar ou codar.
 
-**Skill obrigatória:** `criatividade` (ver 1.0). **Entrada:** resumo de escopo do Passo 0. **Saída:** `docs/01-requisitos.md` aprovado.
+**Skill obrigatória:** `criatividade` (ver 1.0). **Skills de apoio (planejamento, do repositório mattpocock/skills):** `grilling`, `domain-modeling`, `to-spec`, `to-tickets` (ver 1.0.1). **Entrada:** resumo de escopo do Passo 0. **Saída:** `docs/01-requisitos.md` aprovado.
 
 ## 1.0 Mentalidade e criatividade — foco em receber pelo serviço (obrigatório)
 
@@ -31,6 +31,24 @@ Regras:
 - No MoSCoW (1.2), o fluxo **cadastro → pagamento → entrega do serviço** é sempre *Must*. Funcionalidade que não leva à receita ou à retenção tende a ser *Could* ou *Won't*.
 - Registre a escolha, as alternativas descartadas e o pré-mortem ("se este projeto falhar, por quê?") no ADR de modelo de negócio.
 - Cobrança, IA com dados pessoais e publicidade têm obrigações legais: use `judicial-sistema` (CDC, LGPD, pagamentos, IA).
+
+## 1.0.1 Planejamento com as skills do mattpocock e escolha do Obsidian
+
+**a) Pergunte ao usuário, no início da Etapa 1, se o projeto usará o Obsidian** (mapa do projeto no cofre do usuário, no caminho definido nas instruções do agente; se não houver, pergunte qual é). Ofereça as opções: **sim** (criar `Projetos/<nome>.md` a partir do modelo, linkar no `00-Index.md` e atualizar ao fim de cada etapa), **não** (documentação só em `docs/` do projeto) ou **decidir depois**. Registre a resposta no `docs/01-requisitos.md` (campo "Obsidian: sim/não") e respeite-a nas etapas seguintes. Não crie nem altere nada no cofre sem essa resposta.
+
+**b) Use as skills de planejamento do mattpocock** (se instaladas), de forma proporcional ao tamanho do projeto:
+
+| Skill | Quando usar na Etapa 1 |
+|---|---|
+| `grilling` (ou `grill-me`) | Depois do levantamento (1.1): interrogar o plano até não restarem decisões em aberto. Faça rodadas curtas, com recomendação em cada pergunta. |
+| `grill-with-docs` / `domain-modeling` | Quando o domínio tiver vocabulário próprio: gerar `GLOSSARY.md` e ADRs (decisões) já na Etapa 1. |
+| `to-spec` | Transformar a conversa aprovada na especificação do MVP (sintetiza, sem nova entrevista). |
+| `to-tickets` | Quebrar a especificação em tickets pequenos e ordenados, para guiar as Etapas 2 e 3. |
+| `research` | Investigar APIs, leis ou fontes oficiais em segundo plano. |
+| `wayfinder` | Só em projetos grandes demais para uma sessão. |
+
+Regras: essas skills **não** substituem `criatividade` nem o portão de aprovação. Se `to-spec`/`to-tickets` quiserem publicar em um issue tracker externo, **peça confirmação específica**; por padrão, salve os arquivos localmente em `docs/`. O entregável final continua sendo o `docs/01-requisitos.md` aprovado.
+
 ## 1.1 Levantamento (entrevista curta)
 
 Pergunte somente o que muda decisões. Cubra:
@@ -106,6 +124,8 @@ Ameaças que quase todo MVP precisa tratar:
 
 Referências para consulta: OWASP Top 10 (web), OWASP API Security Top 10 (2023), OWASP ASVS (nível 1 para MVP, nível 2 se houver dados sensíveis ou dinheiro).
 
+**Se o sistema tiver agente de IA, chatbot ou RAG:** use a skill `seguranca-agentes-ia` (opcional; sem ela, use `seguranca-completa` ou faça à mão) para definir o nível de risco e os guardrails já nesta etapa. Cada guardrail escolhido vira requisito, e as horas dele entram na estimativa de preço (1.9).
+
 ## 1.7 Jurídico mínimo (se a skill `judicial-sistema` não estiver disponível)
 
 Ao menos: (a) definir controlador e operadores e **base legal** por finalidade (LGPD); (b) política de privacidade e termos de uso claros; (c) canal para o titular exercer direitos; (d) aviso e preferências de cookies (recusar não essencial); (e) se vender a consumidor: dados do fornecedor (razão social, CNPJ, endereço, contato) visíveis, preço total claro, **direito de arrependimento de 7 dias** em compras online, política de troca/garantia e SAC; (f) guarda de **registros de acesso por 6 meses** (Marco Civil); (g) não armazenar dados de cartão; (h) licenças de bibliotecas, fontes e imagens conferidas; (i) acessibilidade básica. **Isto não substitui revisão de advogado**; indique ao usuário que contratos e documentos finais devem ser revisados por profissional habilitado.
@@ -116,7 +136,68 @@ Ao menos: (a) definir controlador e operadores e **base legal** por finalidade (
 - **ADRs (decisões de arquitetura) curtas:** contexto → decisão → alternativas → consequências. Registre as escolhas de stack, banco, hospedagem e provedores de pagamento.
 - **Custos estimados:** hospedagem, domínio, e-mail, gateway (taxas por transação), CDN, monitoramento.
 
-## 1.9 Template de `docs/01-requisitos.md`
+## 1.9 Estimativa de preço do sistema (obrigatória)
+
+**Sempre entregue os requisitos junto com o preço daquele sistema, com aqueles requisitos.** Assim, a pessoa decide o escopo já sabendo quanto ele custa. Siga o método de `references/precificacao.md` e apresente o resultado **na mesma resposta dos requisitos**.
+
+Esta é a estimativa do preço do **sistema** (quanto se cobra para construí-lo e mantê-lo). O preço que o usuário final paga pelo serviço é definido na seção 1.0. Se for um produto próprio, sem cliente de projeto, apresente investimento, custo mensal e ponto de equilíbrio (seção P.9).
+
+Faça nesta ordem:
+
+1. **Pergunte o que falta** (seção P.2): renda desejada ou valor/hora, enquadramento fiscal e tipo de cliente. Se não houver resposta, use suposições claramente marcadas.
+2. **Calcule o valor/hora** (seção P.3).
+3. **Transforme cada requisito em horas** (seção P.4), incluindo testes, segurança, reuniões, documentação e deploy.
+4. **Calcule a faixa** mínimo, recomendado e máximo (seção P.5).
+5. **Compare com o mercado e com o valor gerado** (seção P.6).
+6. **Estime a mensalidade** nos planos Básico, Padrão e Completo (seção P.7).
+7. **Informe o impacto de cada requisito**, para que o escopo possa ser ajustado sem dar desconto às cegas.
+
+Apresente neste formato:
+
+```markdown
+## Estimativa de preço — <Sistema>
+**Status:** estimativa, não é proposta final.
+
+### Tabela por requisito
+| Módulo | Requisitos | Prioridade | Horas | Valor estimado |
+
+### Como cheguei ao valor
+- Valor/hora: R$ X (renda de R$ X + custos de R$ X ÷ X horas faturáveis)
+- Horas estimadas: X
+- Margem de risco: X%
+- Custos de terceiros no projeto: R$ X
+- Impostos e taxas: X% (suposição: enquadramento X)
+
+### Faixa de preço
+| Mínimo | Recomendado | Máximo |
+Por que recomendo este valor: <motivo>
+
+### O que muda o preço
+| Se retirar ou adicionar | Muda quanto | O que se perde ou ganha |
+
+### Mensalidade prevista
+| Plano | O que inclui | Valor/mês |
+Custos de terceiros estimados: R$ X/mês (a confirmar na Etapa 8)
+
+### Premissas e o que não está incluído
+- <lista>
+```
+
+**Exemplo de ajuste de escopo:**
+
+| Se retirar | Reduz cerca de | O que se perde |
+|---|---:|---|
+| Pagamento por cartão (mantém Pix) | R$ 1.500 | Clientes que preferem pagar no cartão |
+| Painel de relatórios (*Could*) | R$ 2.000 | Relatórios automáticos, que podem entrar em uma segunda fase |
+
+Regras:
+
+- **Todo requisito *Must* e *Should* aprovado entra na conta.** Os *Could* aparecem como opcionais, cada um com seu preço.
+- **Se o orçamento for menor que o mínimo, corte o escopo.** Não reduza o preço mantendo o mesmo trabalho.
+- **Se o escopo mudar, recalcule** antes de pedir a aprovação.
+- **A faixa é uma estimativa.** Ela vira preço fechado quando o usuário a aprovar para esse fim, e o fechamento acontece na Etapa 8 ou em uma proposta específica.
+
+## 1.10 Template de `docs/01-requisitos.md`
 
 ```
 # Requisitos — <Sistema>
@@ -132,10 +213,11 @@ Ao menos: (a) definir controlador e operadores e **base legal** por finalidade (
 9. Integrações e dependências externas
 10. Riscos, premissas e ADRs
 11. Custos estimados
-12. Perguntas em aberto
+12. Estimativa de preço do sistema e mensalidade prevista
+13. Perguntas em aberto
 ```
 
-## 1.10 Critério de pronto e portão
+## 1.11 Critério de pronto e portão
 
 - [ ] Oferta, modelo de cobrança, preços e custo de IA por usuário definidos com alternativas geradas por criatividade e a escolha justificada.
 - [ ] O fluxo cadastro → pagamento → entrega está como *Must* e tem critérios de aceite.
@@ -144,6 +226,10 @@ Ao menos: (a) definir controlador e operadores e **base legal** por finalidade (
 - [ ] Cada ameaça média/alta tem controle atribuído a um requisito.
 - [ ] Cada dado pessoal tem finalidade, base legal, retenção e responsável.
 - [ ] Matriz jurídica preenchida e lista de documentos a produzir.
-- [ ] Usuário aprovou o escopo e as suposições por escrito na conversa.
+- [ ] Cada requisito aprovado está na estimativa de preço, com horas e valor, e as premissas estão escritas.
+- [ ] Faixa de preço (mínimo, recomendado, máximo) e mensalidade prevista foram apresentadas junto com os requisitos.
+- [ ] Usuário respondeu se usará o Obsidian no projeto (sim/não/depois) e a resposta está registrada.
+- [ ] Plano interrogado (com `grilling`, se instalada; decisões abertas resolvidas ou registradas) e, se aplicável, glossário/ADRs e tickets criados com as skills do mattpocock.
+- [ ] Usuário aprovou o escopo, a estimativa de preço e as suposições por escrito na conversa.
 
 Antes de passar para a Etapa 2, apresente o bloco de fechamento (ver `SKILL.md`, seção 4) e pergunte se pode começar.

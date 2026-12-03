@@ -140,6 +140,8 @@ Rodar: `npm test`, `npm run lint`, `npm audit`. **Só relate resultados que voc�
 
 Se houver skills de auditoria (OWASP, API, segredos, dependências, `seguranca-completa`), ofereça rodá-las ao usuário antes do portão. Pergunte o nível de profundidade; para dinheiro ou dados sensíveis, recomende o rigoroso.
 
+**Agente de IA, chatbot ou RAG:** implemente os guardrails definidos na Etapa 1, adapte `ataques.json` a esse agente e rode a bateria de ataques (com a skill `seguranca-agentes-ia`, se instalada; sem ela, escreva os casos de ataque à mão). Rode a bateria de novo antes da Etapa 6 e sempre que mudar prompt, modelo, ferramenta ou base de documentos.
+
 ## 3.12 Critério de pronto e portão
 
 - [ ] Todas as rotas do MVP implementadas conforme RF e critérios de aceite.
@@ -148,6 +150,7 @@ Se houver skills de auditoria (OWASP, API, segredos, dependências, `seguranca-c
 - [ ] Nenhum segredo no repositório; `.env.example` completo.
 - [ ] Endpoints de direitos do titular e política de retenção implementados.
 - [ ] Logs com redação, auditoria e `requestId`.
+- [ ] Se houver agente de IA: guardrails implementados e bateria de ataques rodada, com falhas e casos manuais registrados.
 - [ ] Pendências e riscos residuais listados.
 
 Peça aprovação antes da Etapa 4.
