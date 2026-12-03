@@ -19,7 +19,7 @@ Agentes de código escrevem rápido, mas repetem erros previsíveis: falhas de s
 | Skill | Para quê | Tamanho |
 |---|---|---|
 | [`seguranca-completa`](seguranca-completa/SKILL.md) | Evitar, detectar e corrigir falhas de software: código gerado por IA, front-end, APIs, pagamentos, agentes/LLMs e infraestrutura | 92 falhas catalogadas |
-| [`site-premium-ux-ui`](site-premium-ux-ui/SKILL.md) | Cria sites do zero com design, identidade e movimento nível Awwwards / One Page Love: sugere referências de um acervo de sites premiados (que você monta com os scripts da skill), estilos, paletas, componentes das plataformas, projeto-base HTML+GSAP ou Next.js+GSAP, e um verificador automático | Fluxo de 6 passos, 10 estilos, 2 projetos-base, 6 módulos, verificador e juiz. [Leia o README da skill](site-premium-ux-ui/README.md) |
+| [`site-premium-ux-ui`](site-premium-ux-ui/SKILL.md) | Cria ou reajusta sites imersivos nível Awwwards / One Page Love: carga real, transição, vídeo de IA ligado à rolagem, referência, estilo e paleta escolhidos por você, kit de acabamento, 3D opcional e portões medidos | Fluxo de 6 passos, 10 estilos, 2 projetos-base, 22 módulos, verificador e juiz. [Leia o README da skill](site-premium-ux-ui/README.md) |
 | [`criatividade`](criatividade/SKILL.md) | Gerar ideias fora da caixa com método e entregar soluções viáveis | 5 fases, 3 intensidades |
 | [`mvp-completo`](mvp-completo/SKILL.md) | Conduzir qualquer MVP do requisito ao teste de carga, com portões de aprovação entre as etapas | 7 etapas, 8 referências |
 | [`judicial-sistema`](judicial-sistema/SKILL.md) | Transformar a lei brasileira em requisitos e documentos para reduzir o risco de processos e multas | 8 áreas jurídicas, 10 referências |
@@ -39,16 +39,18 @@ Um atlas de **92 falhas reais** com identificador estável (`IA-01`, `FE-05`, `A
 
 Substitui e reúne as antigas `design-completo` e `estilos-paletas-design` em **uma skill só**, que conduz o site do briefing ao portão de qualidade **com o usuário escolhendo** as decisões de gosto.
 
-- **Perguntas primeiro:** objetivo, público, 3 adjetivos, o que não quer parecer, material disponível e stack (só **HTML + CSS + JS + GSAP** ou **Next.js + GSAP**).
+- **Perguntas em 3 blocos:** primeiro o sistema (objetivo, público, material, 3 adjetivos, o que não quer parecer e stack: **HTML + CSS + JS + GSAP** ou **Next.js + GSAP**), depois os sites de referência e por fim estilo, paleta, cena de abertura e scroll.
+- **Roteiro obrigatório:** carga real → transição surreal e ultrarrealista → cena guiada pela rolagem → ação principal. O caminho padrão é **vídeo de IA ligado à rolagem**, em 16:9 e 9:16. Gerar vídeo exige um gerador de IA, e todo custo é informado antes. Sem gerador, o site não chega ao nível imersivo.
+- **Kit de acabamento:** 8 componentes ligados por padrão; cursor próprio, grão e linhas de grid só quando o conceito pedir. O verificador exige no mínimo 4.
 - **Escolhas em opções:** 3 estilos entre 10 (+ o recomendado); **3 paletas para o tema escuro e 3 para o claro** (OKLCH, contraste AA/AAA conferido por script); **5 opções de site de referência**: A, B e C (sites nível Awwwards ou One Page Love), **D** campo livre (o usuário sugere e a skill pesquisa de novo) e **E** a recomendada, com justificativa.
 - **Todo o conteúdo das duas skills antigas** em `references/base-design-completo/` (diagnóstico com rubrica de 10 dimensões, tipografia, cor, layout, componentes, motion, conversão, "cara de IA", implementação em CSS puro, Tailwind e React) e `references/base-estilos/` (os 10 estilos com tokens e componentes).
 - **Plataformas** com preço, licença e limites verificados: [tasteskill.dev](https://tasteskill.dev), [transitions.dev](https://transitions.dev), [reactbits.dev](https://reactbits.dev), [naocodei.com](https://naocodei.com) e [pinstack.app](https://pinstack.app) (sem login nem compra pelo agente).
-- **Receitas de construção:** tipografia, scroll (GSAP + ScrollTrigger + SplitText + Lenis), imagem, vídeo e **3D real em WebGL** (three.js com material PBR, ambiente HDRI e sombras; imagem recortada não conta como 3D).
-- **Portões de aprovação do 3D** (`references/aprovacoes.md`): a skill **pede imagens de referência do elemento** ao usuário sempre que o objeto existe (dispensa só para elementos inventados, como um personagem de história), gera o **molde ultrarrealista de 4 vistas** e pergunta se ficou bom ou precisa alterar; depois gera um **vídeo-prévia de como o site vai ficar** e pergunta de novo. Só constrói com as duas aprovações. Marcas de terceiros vistas nas referências não vão para o molde nem para o site.
+- **Receitas de construção:** tipografia, scroll (GSAP + ScrollTrigger + SplitText + Lenis), imagem e vídeo. **22 módulos** prontos: 11 de gesto e 11 do kit.
+- **3D opcional**, com aprovação em cada etapa (`references/pipeline-3d.md`): suas imagens de referência → imagens molde → molde no Blender (opcional) → elemento só em Three.js, com menos de 200 KB e igual ao molde aprovado → vídeo-prévia do site.
 - **Site de referência como molde:** reproduz de perto a estrutura, o ritmo do scroll e o motion de um site premiado escolhido, sem copiar texto, imagens, logo, fontes pagas ou código.
 - **Acervo local opcional:** os scripts de pesquisa leem um acervo de capturas em `~/Documents/acervos-design/acervo` (ou `ACERVO=<pasta>`). Sem ele, a skill segue com pesquisa ao vivo no Awwwards e One Page Love.
-- **Portão de qualidade:** notas no estilo Awwwards com evidência, Lighthouse, contraste, 1440/768/390 px e `prefers-reduced-motion`.
-- Scripts Node sem dependências: `opcoes.mjs`, `gerar-paleta.mjs`, `escolher-estilo.mjs`, `montar-brief.mjs`, `baixar-fontes.mjs`.
+- **Portões de qualidade:** verificador em 1440/768/390 px (contraste, console, `prefers-reduced-motion`, sinais de "cara de IA", identidade repetida), revisão de vídeo, Lighthouse e juiz independente opcional.
+- Scripts em Node: `opcoes.mjs`, `gerar-paleta.mjs`, `escolher-estilo.mjs`, `montar-brief.mjs`, `criar-projeto.mjs` e `verificar-site.mjs`. O verificador usa `playwright-core` e Chrome ou Edge; a revisão de vídeo usa ffmpeg.
 
 ## 💡 criatividade
 
@@ -126,13 +128,14 @@ As perguntas só são puladas se o usuário pedir; nesse caso, as suposições f
 Copie a pasta da skill desejada para o diretório de skills do seu agente. No Claude Code:
 
 ```bash
-git clone https://github.com/joseaugustodearaujoaraujo1-lgtm/skills-pt-br.git
-cp -r skills-pt-br/seguranca-completa ~/.claude/skills/
-cp -r skills-pt-br/site-premium-ux-ui ~/.claude/skills/
-cp -r skills-pt-br/criatividade ~/.claude/skills/
-cp -r skills-pt-br/mvp-completo ~/.claude/skills/
-cp -r skills-pt-br/judicial-sistema ~/.claude/skills/
-cp -r skills-pt-br/prompt-creator ~/.claude/skills/
+git clone https://github.com/EuSouJoseAugusto/skills.git
+cp -r skills/seguranca-completa ~/.claude/skills/
+cp -r skills/site-premium-ux-ui ~/.claude/skills/
+cp -r skills/criatividade ~/.claude/skills/
+cp -r skills/mvp-completo ~/.claude/skills/
+cp -r skills/judicial-sistema ~/.claude/skills/
+cp -r skills/prompt-creator ~/.claude/skills/
+cp -r skills/velocidade-sistema ~/.claude/skills/
 ```
 
 No Windows (PowerShell), o destino é `$HOME\.claude\skills\`. Reinicie a sessão do agente e a skill passa a ser sugerida quando a tarefa combinar com a descrição dela.
@@ -140,7 +143,7 @@ No Windows (PowerShell), o destino é `$HOME\.claude\skills\`. Reinicie a sessã
 ## Estrutura
 
 ```text
-skills-pt-br/
+skills/
 ├── seguranca-completa/       # SKILL.md + references/ (por área e por linguagem)
 ├── site-premium-ux-ui/    # SKILL.md + scripts/ + references/ (incl. base-design-completo/ e base-estilos/)
 ├── criatividade/     # SKILL.md + references/ (técnicas, exemplo, modelos)
