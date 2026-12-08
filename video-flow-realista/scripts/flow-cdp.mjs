@@ -9,9 +9,11 @@
 //   node flow-cdp.mjs click X Y [arquivo]    -> clica em (X,Y) e captura a tela
 //   node flow-cdp.mjs prompt "texto" [X Y]   -> fecha menus, foca a caixa de prompt e digita o texto
 //                                               (acha a caixa pelo DOM; X Y é o plano B por coordenada)
+//   node flow-cdp.mjs enviar | limpar        -> clica em "Start generation" / "Clear prompt" pelo aria-label
+//   node flow-cdp.mjs botao "<aria-label>"   -> clica qualquer botão pelo aria-label (robusto a mudança de janela)
 //   node flow-cdp.mjs eval "js"              -> avalia JS na página e imprime o resultado
 //
-// Fluxo típico: shot -> click no menu de proporção -> click em 9:16 -> prompt "..." -> shot -> click no enviar.
+// Fluxo típico: limpar -> prompt "..." -> enviar (prefira enviar/limpar a coordenadas: a janela muda de tamanho).
 // Este script não envia nada sozinho: o clique em enviar é sempre explícito.
 
 import { writeFileSync } from 'node:fs';
@@ -59,6 +61,18 @@ ws.onopen = async () => {
   try {
     if (cmd === 'shot') await shot(a);
     else if (cmd === 'click') { await click(a, b); await shot(c); }
+    else if (cmd === 'botao' || cmd === 'enviar' || cmd === 'limpar') {
+      // Clica pelo aria-label (não depende do tamanho da janela).
+      const label = cmd === 'enviar' ? 'Start generation' : cmd === 'limpar' ? 'Clear prompt' : a;
+      const r = await send('Runtime.evaluate', {
+        returnByValue: true,
+        expression: `(() => { const b = [...document.querySelectorAll('button')].find(x => (x.getAttribute('aria-label') || '') === ${JSON.stringify(label)});
+          if (!b) return null; const r = b.getBoundingClientRect(); return { x: r.x + r.width / 2, y: r.y + r.height / 2 }; })()`,
+      });
+      const p = r.result?.value;
+      if (!p) { console.error(`Botão "${label}" não encontrado. Liste: eval "[...document.querySelectorAll('button')].map(b=>b.getAttribute('aria-label'))"`); }
+      else { await click(p.x, p.y); await shot(cmd === 'botao' ? b : a); }
+    }
     else if (cmd === 'eval') {
       const r = await send('Runtime.evaluate', { expression: a, returnByValue: true });
       console.log(JSON.stringify(r.result?.value ?? r));

@@ -26,7 +26,7 @@ Agentes de código escrevem rápido, mas repetem erros previsíveis: falhas de s
 | [`velocidade-sistema`](velocidade-sistema/SKILL.md) | Auditar e otimizar a velocidade de sites e apps web (front-end, API, banco, infra) com um checklist priorizado | 31 técnicas, 4 áreas + medição |
 | [`prompt-creator`](prompt-creator/SKILL.md) | Criar, melhorar e revisar prompts, entrevistando o usuário antes de escrever | 7 passos, 3 referências |
 | [`saas-organico-10k`](saas-organico-10k/SKILL.md) | Planejar e executar o crescimento 100% orgânico de um SaaS até R$10 mil líquidos por mês: plano e conta, conteúdo para Instagram e TikTok, vídeos em motion graphics e medição com GA4 + UTM | 7 modos, 6 referências, template de vídeo 9:16 |
-| [`video-flow-realista`](video-flow-realista/SKILL.md) | Produzir vídeos verticais (TikTok, Reels, Shorts) com imagens e clipes ultrarrealistas do Google Flow, narração pt-BR no ElevenLabs e montagem em HyperFrames | Paleta gerada e medida, capa que prende, 4 referências, 2 scripts, 7 capas e 7 cartelas de exemplo |
+| [`video-flow-realista`](video-flow-realista/SKILL.md) | Produzir vídeos verticais (TikTok, Reels, Shorts) com imagens e clipes ultrarrealistas do Google Flow, narração pt-BR no ElevenLabs e montagem em HyperFrames | Paleta gerada e medida, 10 estilos visuais, 8 texturas, capa que prende; 6 referências, 2 scripts e 32 imagens de exemplo |
 
 ## 📈 saas-organico-10k
 
@@ -141,6 +141,7 @@ As perguntas só são puladas se o usuário pedir; nesse caso, as suposições f
 Do briefing ao MP4 1080×1920 com cara de filmagem real.
 
 - **Paleta primeiro:** 7 leis medidas de paletas que "encaixam" (âncora escura tingida, escada de luminosidade, 60-30-10, 1 acento com o mesmo L) e `scripts/paleta.mjs` para gerar, checar e extrair paletas de qualquer cor ou nicho.
+- **Estilo visual e textura:** 10 estilos (fashion, urban, divine, nature, automotive, surreal, sports, tipográfico, cinematic, kinetic) e 8 texturas (halftone, grão, pontos, mármore, grunge, pele animal), cada um com quando usar, paleta, tipografia, câmera e exemplo gerado.
 - **Capa / 1º quadro:** elemento ultrarrealista recolorido + título gigante + subtítulo cursivo + microtextos, com exemplos em `assets/capas/`.
 
 - **Imagens:** prompts estilo foto (câmera, lente, luz natural, imperfeições) no Google Flow (0 créditos), com checklist de realismo antes de entrar no vídeo.
@@ -181,7 +182,7 @@ skills/
 ├── velocidade-sistema/  # SKILL.md (checklist de 31 técnicas de performance)
 ├── prompt-creator/  # SKILL.md + references/ (perguntas, modelos, checklist) + evals/
 ├── saas-organico-10k/  # SKILL.md + references/ + scripts/ (utm, trilha) + assets/template-video-9x16/
-└── video-flow-realista/  # SKILL.md + references/ (paletas, capa, realismo, montagem) + scripts/ (paleta, flow-cdp) + assets/ (capas, paletas)
+└── video-flow-realista/  # SKILL.md + references/ (paletas, estilos, texturas, capa, realismo, montagem) + scripts/ (paleta, flow-cdp) + assets/ (capas, paletas, estilos, texturas)
 ```
 
 Cada skill segue o mesmo formato: `SKILL.md` curto com o essencial e a pasta `references/` carregada **sob demanda**, para gastar poucos tokens.

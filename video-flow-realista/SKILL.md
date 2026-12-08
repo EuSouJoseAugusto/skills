@@ -57,9 +57,15 @@ Vale para qualquer vídeo, marca ou nicho. As referências da skill são só exe
    - mostre as opções com os papéis (âncora 60 / dominante 30 / acento 10);
    - **o usuário escolhe**;
    - valide com `checar`.
-2. **Capa / 1º quadro** (`references/capa-primeiro-quadro.md`): elemento ultrarrealista recolorido na paleta + título gigante + subtítulo cursivo + microtextos. Defina-a antes do roteiro: o gancho visual nasce aqui.
-3. **Estilo visual e textura:** escolha 1 estilo (ex.: pôster editorial, neon noturno, macro natural, monocromático de luxo) e 1 textura sutil coerente com a paleta. Fica igual no vídeo inteiro.
-4. Tudo vira variáveis do projeto: `--ancora --dominante --clara --acento`. Todo prompt do Flow cita os hex e o papel de cada cor.
+2. **Estilo visual** (`references/estilos.md`, 2ª decisão mais importante):
+   - escolha pelo nicho e público: fashion, urban, divine, nature, automotive, surreal, sports, tipográfico, cinematic, kinetic;
+   - o estilo define imagem, tipografia, câmera e ritmo;
+   - gere 1 imagem de teste por estilo candidato (0 créditos) e **o usuário escolhe**;
+   - o mesmo estilo vale para todas as cenas.
+3. **Textura** (`references/texturas.md`): 1 textura por vídeo, nas cores da paleta e com força baixa (fundo, dentro do título, overlay de grão ou transição).
+4. **Capa / 1º quadro** (`references/capa-primeiro-quadro.md`): elemento ultrarrealista recolorido na paleta + título gigante + subtítulo cursivo + microtextos, no estilo e na textura escolhidos. Defina-a antes do roteiro: o gancho visual nasce aqui.
+5. Tudo vira variáveis do projeto: `--ancora --dominante --clara --acento`. Todo prompt do Flow cita estilo, hex e papel de cada cor.
+6. **Antes de gerar o vídeo inteiro**, compare cada imagem com a referência da pasta `assets/` correspondente: paleta (`paleta.mjs extrair`), estilo e textura. As referências existem para reduzir erro: na dúvida, imite a estrutura da referência.
 
 ### 2. Roteiro + tabela de cenas
 - Narração em pt-BR falado, frases curtas.
@@ -151,6 +157,7 @@ Vale para qualquer vídeo, marca ou nicho. As referências da skill são só exe
 
 | Sintoma | Causa | Solução |
 |---|---|---|
+| Cliques do `flow-cdp.mjs` erram e prompts se juntam na caixa | A janela do Flow mudou de tamanho | Use `limpar`, `prompt "..."` e `enviar`, que clicam pelo aria-label, nunca por coordenadas |
 | `flow_*` dá timeout de CDP | Chrome do Flow aberto há dias e travado | Feche **só** o Chrome do perfil `~/.flow-mcp/chrome-profile` (procure pelo `--user-data-dir` na linha de comando) e chame `flow_status` de novo; se o usuário precisar, ele refaz o login |
 | `Flow has no '9:16' option` | A UI do Flow trocou os botões de proporção por um menu (8:1 … 9:16 … 1:1) | `node scripts/flow-cdp.mjs shot` → escolha 9:16 no menu com `click x y` → `prompt "<texto>"` → `click` no botão enviar → `flow_assets`/`flow_download` para baixar |
 | Jobs com erro presos na fila | Tentativas que falharam | `flow_cancel` neles |
@@ -163,9 +170,11 @@ Vale para qualquer vídeo, marca ou nicho. As referências da skill são só exe
 ## Arquivos
 
 - `references/paletas.md`: **a etapa principal.** Leis medidas de paletas que "encaixam", papéis de cada cor, modos, como fazer o Flow obedecer, CSS e erros.
+- `references/estilos.md`: 10 estilos visuais (nicho → estilo → paleta, tipografia, câmera, ritmo) e prompt modelo.
+- `references/texturas.md`: 8 texturas, regras, onde aplicar, como gerar no Flow ou sem IA, como animar.
 - `references/capa-primeiro-quadro.md`: as 6 camadas da capa que prende, regras, prompt modelo e versão em camadas animada.
 - `scripts/paleta.mjs`: `gerar` (paleta para qualquer cor ou emoção), `checar` (valida as leis), `extrair` (mede a paleta real de uma imagem gerada).
-- `assets/capas/`: 7 capas de exemplo geradas no Flow. `assets/paletas/`: 7 cartelas analisadas. **Exemplos, não modelos fixos.**
+- `assets/capas/` (7), `assets/paletas/` (7 cartelas), `assets/estilos/` (10), `assets/texturas/` (8): exemplos gerados no Flow. **Exemplos, não modelos fixos.**
 - `references/realismo.md`: fórmula de prompt foto-real, vocabulário, negativos, exemplos, prompts de movimento e checklist de realismo.
 - `references/montagem.md`: trechos HyperFrames prontos (foto Ken Burns, celular com UI, cursor+clique, chip, palavra fantasma, legendas, SFX com tempos de pico).
 - `scripts/flow-cdp.mjs`: controle direto do Flow via CDP (porta 9333) quando o MCP falha.
