@@ -1,6 +1,6 @@
 ---
 name: video-flow-realista
-description: Cria vídeos verticais curtos (TikTok, Reels, Shorts, 15–40 s) de produto, app ou marca com imagens e clipes ultrarrealistas gerados no Google Flow (MCP flow), narração em pt-BR no ElevenLabs (MCP elevenlabs) e montagem em HyperFrames (texto cinético, efeitos sonoros, cursor clicando, telas de celular, legendas sincronizadas). Use sempre que o usuário pedir "um vídeo desse", "vídeo pro TikTok/Reels", anúncio em vídeo, vídeo com voz de IA, vídeo com imagens realistas de IA, ou quiser repetir o estilo dos vídeos Outlier/Bastidores, mesmo sem citar Flow, ElevenLabs ou HyperFrames.
+description: Cria capas e vídeos verticais curtos (TikTok, Reels, Shorts, 15–40 s) de produto, app ou marca com imagens e clipes ultrarrealistas gerados no Google Flow (MCP flow), narração em pt-BR no ElevenLabs (MCP elevenlabs) e montagem em HyperFrames com paleta de cores gerada e medida (etapa principal), capa/1º quadro que prende, texto cinético, efeitos sonoros, cursor clicando, telas de celular, legendas sincronizadas). Use sempre que o usuário pedir "um vídeo desse", "vídeo pro TikTok/Reels", anúncio em vídeo, vídeo com voz de IA, vídeo com imagens realistas de IA, ou quiser repetir o estilo dos vídeos Outlier/Bastidores, mesmo sem citar Flow, ElevenLabs ou HyperFrames.
 ---
 
 # Vídeo vertical realista: Flow + ElevenLabs + HyperFrames
@@ -49,6 +49,17 @@ Pergunte só o que faltar:
 - logo ou cores reais da marca
 
 Use o logo e a UI reais do produto. A IA nunca desenha logo nem texto de interface.
+
+### 1b. Direção de arte — PALETA primeiro (etapa mais importante)
+Vale para qualquer vídeo, marca ou nicho. As referências da skill são só exemplos.
+1. **Paleta** (`references/paletas.md`):
+   - gere 3 opções com `node scripts/paleta.mjs gerar <#hex-da-marca | emoção> <modo> <tom>`, uma por modo (ex.: mono, complementar, humano);
+   - mostre as opções com os papéis (âncora 60 / dominante 30 / acento 10);
+   - **o usuário escolhe**;
+   - valide com `checar`.
+2. **Capa / 1º quadro** (`references/capa-primeiro-quadro.md`): elemento ultrarrealista recolorido na paleta + título gigante + subtítulo cursivo + microtextos. Defina-a antes do roteiro: o gancho visual nasce aqui.
+3. **Estilo visual e textura:** escolha 1 estilo (ex.: pôster editorial, neon noturno, macro natural, monocromático de luxo) e 1 textura sutil coerente com a paleta. Fica igual no vídeo inteiro.
+4. Tudo vira variáveis do projeto: `--ancora --dominante --clara --acento`. Todo prompt do Flow cita os hex e o papel de cada cor.
 
 ### 2. Roteiro + tabela de cenas
 - Narração em pt-BR falado, frases curtas.
@@ -151,6 +162,10 @@ Use o logo e a UI reais do produto. A IA nunca desenha logo nem texto de interfa
 
 ## Arquivos
 
+- `references/paletas.md`: **a etapa principal.** Leis medidas de paletas que "encaixam", papéis de cada cor, modos, como fazer o Flow obedecer, CSS e erros.
+- `references/capa-primeiro-quadro.md`: as 6 camadas da capa que prende, regras, prompt modelo e versão em camadas animada.
+- `scripts/paleta.mjs`: `gerar` (paleta para qualquer cor ou emoção), `checar` (valida as leis), `extrair` (mede a paleta real de uma imagem gerada).
+- `assets/capas/`: 7 capas de exemplo geradas no Flow. `assets/paletas/`: 7 cartelas analisadas. **Exemplos, não modelos fixos.**
 - `references/realismo.md`: fórmula de prompt foto-real, vocabulário, negativos, exemplos, prompts de movimento e checklist de realismo.
 - `references/montagem.md`: trechos HyperFrames prontos (foto Ken Burns, celular com UI, cursor+clique, chip, palavra fantasma, legendas, SFX com tempos de pico).
 - `scripts/flow-cdp.mjs`: controle direto do Flow via CDP (porta 9333) quando o MCP falha.

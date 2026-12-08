@@ -69,7 +69,7 @@ ws.onopen = async () => {
         returnByValue: true,
         expression: `(() => {
           const els = [...document.querySelectorAll('textarea, [contenteditable="true"], [role="textbox"]')]
-            .filter(e => { const r = e.getBoundingClientRect(); return r.width > 200 && r.height > 20; });
+            .filter(e => { const r = e.getBoundingClientRect(); return r.width > 150 && r.height > 8; });
           const el = els.at(-1); if (!el) return null;
           el.focus(); const r = el.getBoundingClientRect();
           return { x: r.x + r.width / 2, y: r.y + r.height / 2 };
