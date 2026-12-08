@@ -2,9 +2,9 @@
 
 # 🧰 Skills em português para agentes de código
 
-**Oito skills para Claude Code (e agentes compatíveis) que transformam o assistente em um parceiro mais cuidadoso, mais criativo, capaz de criar prompts a partir do que você quer, capaz de criar sites com design nível Awwwards (com 10 estilos visuais e paletas para escolher), capaz de levar um MVP do requisito à produção com atenção à lei e capaz de planejar o crescimento orgânico de um SaaS até R$10 mil por mês.**
+**Nove skills para Claude Code (e agentes compatíveis) que transformam o assistente em um parceiro mais cuidadoso, mais criativo, capaz de criar prompts a partir do que você quer, capaz de criar sites com design nível Awwwards (com 10 estilos visuais e paletas para escolher), capaz de levar um MVP do requisito à produção com atenção à lei e capaz de planejar o crescimento orgânico de um SaaS até R$10 mil por mês e capaz de produzir vídeos verticais com imagens realistas de IA e narração.**
 
-![Skills](https://img.shields.io/badge/skills-8-6366F1?style=for-the-badge)
+![Skills](https://img.shields.io/badge/skills-9-6366F1?style=for-the-badge)
 ![Idioma](https://img.shields.io/badge/idioma-pt--BR-009C3B?style=for-the-badge)
 ![Licença](https://img.shields.io/badge/licen%C3%A7a-MIT-black?style=for-the-badge)
 
@@ -26,6 +26,7 @@ Agentes de código escrevem rápido, mas repetem erros previsíveis: falhas de s
 | [`velocidade-sistema`](velocidade-sistema/SKILL.md) | Auditar e otimizar a velocidade de sites e apps web (front-end, API, banco, infra) com um checklist priorizado | 31 técnicas, 4 áreas + medição |
 | [`prompt-creator`](prompt-creator/SKILL.md) | Criar, melhorar e revisar prompts, entrevistando o usuário antes de escrever | 7 passos, 3 referências |
 | [`saas-organico-10k`](saas-organico-10k/SKILL.md) | Planejar e executar o crescimento 100% orgânico de um SaaS até R$10 mil líquidos por mês: plano e conta, conteúdo para Instagram e TikTok, vídeos em motion graphics e medição com GA4 + UTM | 7 modos, 6 referências, template de vídeo 9:16 |
+| [`video-flow-realista`](video-flow-realista/SKILL.md) | Produzir vídeos verticais (TikTok, Reels, Shorts) com imagens e clipes ultrarrealistas do Google Flow, narração pt-BR no ElevenLabs e montagem em HyperFrames | 8 passos, 2 referências, script CDP do Flow |
 
 ## 📈 saas-organico-10k
 
@@ -135,6 +136,17 @@ Também revisa prompts prontos, apontando as falhas antes de reescrever.
 
 As perguntas só são puladas se o usuário pedir; nesse caso, as suposições ficam visíveis.
 
+## 🎬 video-flow-realista
+
+Do briefing ao MP4 1080×1920 com cara de filmagem real.
+
+- **Imagens:** prompts estilo foto (câmera, lente, luz natural, imperfeições) no Google Flow (0 créditos), com checklist de realismo antes de entrar no vídeo.
+- **Clipes:** imagem → vídeo no Flow só onde precisa de movimento real, sempre com custo confirmado.
+- **Voz:** narração pt-BR no ElevenLabs (MCP oficial `elevenlabs-mcp`); a voz define o tempo das cenas e as legendas.
+- **Montagem:** HyperFrames com texto cinético, efeitos sonoros em cada ação, celular com UI real sobreposta e cursor clicando no CTA.
+- **Plano B:** `scripts/flow-cdp.mjs` controla o Flow via CDP quando o MCP quebra por mudança de UI.
+- Requer os MCPs `flow` e `elevenlabs` e a variável `ELEVENLABS_API_KEY`; nada é publicado sem pedido.
+
 ## Como instalar
 
 Copie a pasta da skill desejada para o diretório de skills do seu agente. No Claude Code:
@@ -149,6 +161,7 @@ cp -r skills/judicial-sistema ~/.claude/skills/
 cp -r skills/prompt-creator ~/.claude/skills/
 cp -r skills/velocidade-sistema ~/.claude/skills/
 cp -r skills/saas-organico-10k ~/.claude/skills/
+cp -r skills/video-flow-realista ~/.claude/skills/
 ```
 
 No Windows (PowerShell), o destino é `$HOME\.claude\skills\`. Reinicie a sessão do agente e a skill passa a ser sugerida quando a tarefa combinar com a descrição dela.
@@ -164,7 +177,8 @@ skills/
 ├── judicial-sistema/   # SKILL.md + references/ (por área jurídica + checklist + templates)
 ├── velocidade-sistema/  # SKILL.md (checklist de 31 técnicas de performance)
 ├── prompt-creator/  # SKILL.md + references/ (perguntas, modelos, checklist) + evals/
-└── saas-organico-10k/  # SKILL.md + references/ + scripts/ (utm, trilha) + assets/template-video-9x16/
+├── saas-organico-10k/  # SKILL.md + references/ + scripts/ (utm, trilha) + assets/template-video-9x16/
+└── video-flow-realista/  # SKILL.md + references/ (realismo, montagem) + scripts/flow-cdp.mjs
 ```
 
 Cada skill segue o mesmo formato: `SKILL.md` curto com o essencial e a pasta `references/` carregada **sob demanda**, para gastar poucos tokens.
@@ -178,6 +192,7 @@ Cada skill segue o mesmo formato: `SKILL.md` curto com o essencial e a pasta `re
 - Em `site-premium-ux-ui`, as paletas geradas por script têm contraste **medido**; as cores dos guias de estilo marcadas como *(aprox.)* ou *(derivado)* continuam estimativas. Os scripts de pesquisa (`pesquisar-referencias.mjs`, `opcoes.mjs`, `gerar-padroes.mjs`) usam o acervo local de capturas (defina `ACERVO` com a pasta; os scripts para montá-lo estão em `scripts/acervo/`). Sem ele, usam o índice destilado de 139 sites premiados que vai no repositório, e a pesquisa ao vivo descrita na skill complementa. Preços das plataformas verificados em novembro de 2026.
 - As skills ainda **não passaram por avaliação formal de comportamento** (evals).
 - Em `prompt-creator`, há 8 casos de teste em `evals/evals.json` que **ainda não foram executados**.
+- Em `video-flow-realista`, o script `flow-cdp.mjs` foi testado (status e eval) contra o Flow de dezembro de 2026; a UI do Flow muda com frequência. O fluxo com ElevenLabs ainda não rodou um vídeo completo.
 - Links de galerias de referência não foram abertos individualmente.
 
 Sugestões e correções são bem-vindas via issues.

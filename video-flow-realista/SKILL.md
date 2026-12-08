@@ -1,0 +1,156 @@
+---
+name: video-flow-realista
+description: Cria vídeos verticais curtos (TikTok, Reels, Shorts, 15–40 s) de produto, app ou marca com imagens e clipes ultrarrealistas gerados no Google Flow (MCP flow), narração em pt-BR no ElevenLabs (MCP elevenlabs) e montagem em HyperFrames (texto cinético, efeitos sonoros, cursor clicando, telas de celular, legendas sincronizadas). Use sempre que o usuário pedir "um vídeo desse", "vídeo pro TikTok/Reels", anúncio em vídeo, vídeo com voz de IA, vídeo com imagens realistas de IA, ou quiser repetir o estilo dos vídeos Outlier/Bastidores, mesmo sem citar Flow, ElevenLabs ou HyperFrames.
+---
+
+# Vídeo vertical realista: Flow + ElevenLabs + HyperFrames
+
+Entrega um MP4 1080×1920, 30 fps, com voz, efeitos sonoros e imagens que parecem **foto e filmagem reais**, não ilustração nem render 3D.
+
+Pilha:
+- **Google Flow** (MCP `flow`) para imagens (0 créditos) e clipes de vídeo (custam créditos).
+- **ElevenLabs** (MCP `elevenlabs`) para a narração (e, opcionalmente, trilha ou efeitos).
+- **HyperFrames** (skill `hyperframes`) para montar, checar e renderizar.
+
+## Regras fixas (não negociáveis)
+
+1. **Autorização:** pergunte literalmente "Posso começar?" antes de usar ferramentas num pedido novo (regra do CLAUDE.md).
+2. **Custos sempre confirmados antes:**
+   - Clipe de vídeo no Flow: ~15–30 créditos por clipe. Mostre a cotação e passe `max_credits`.
+   - Narração no ElevenLabs: créditos ≈ número de caracteres do texto.
+   - Música ou efeitos do ElevenLabs também consomem créditos.
+   - Antes de gerar, mostre a lista: "X clipes Flow ≈ N créditos; narração ≈ M caracteres". Gere só depois do "sim".
+3. **Imagens do Flow** (Nano Banana) custam 0 créditos e podem ser geradas sem perguntar, dentro do escopo aprovado.
+4. **Nunca publique** em rede social nem suba vídeo em lugar nenhum sem pedido explícito.
+5. **Credenciais nunca no chat.** A chave do ElevenLabs fica na variável de ambiente `ELEVENLABS_API_KEY`, que o usuário configura. O login do Flow é feito pelo usuário no Chrome do Flow.
+6. **Realismo acima de tudo:** toda imagem ou clipe passa pelo checklist de realismo (`references/realismo.md`) antes de entrar no vídeo. Reprovou → gere de novo (imagem é grátis).
+
+## Checagem inicial (1 rodada, em paralelo)
+
+- `flow_status`: deve estar logado, mostrar plano e créditos. Se o MCP der timeout, o Chrome do Flow travou: veja "Erros conhecidos".
+- `check_subscription` (elevenlabs): créditos restantes. Se o MCP `elevenlabs` não aparecer ou falhar com `ELEVENLABS_API_KEY environment variable is required`, peça ao usuário para criar a variável (abaixo) e reiniciar o app.
+- `npx hyperframes --version` e `ffprobe -version`.
+
+Configurar a chave (o usuário roda; nunca você):
+```powershell
+[Environment]::SetEnvironmentVariable("ELEVENLABS_API_KEY", "<cole-aqui>", "User")
+```
+
+## Fluxo
+
+### 1. Briefing (curto)
+Pergunte só o que faltar:
+- produto ou marca
+- público
+- promessa
+- CTA (ex.: "Comenta X", "Link na bio")
+- duração (padrão 25–30 s)
+- voz: masculina ou feminina, tom
+- logo ou cores reais da marca
+
+Use o logo e a UI reais do produto. A IA nunca desenha logo nem texto de interface.
+
+### 2. Roteiro + tabela de cenas
+- Narração em pt-BR falado, frases curtas.
+- Ritmo ≈ **2,6 palavras/s**: 30 s ≈ 75 palavras.
+- O gancho vem nos primeiros 1,5 s: número chocante, pergunta direta ou contradição.
+- Estrutura padrão: **gancho → dor → virada → prova/mecanismo → oferta → CTA**.
+- Tabela por cena, com uma troca visual a cada 1,5–3 s:
+
+| # | tempo | fala | visual (foto / clipe / UI) | texto na tela | SFX |
+|---|---|---|---|---|---|
+
+- Marque quais cenas pedem **movimento real** (clipe Flow) e quais bastam com **foto + Ken Burns**. Regra: no máximo 2–4 clipes por vídeo (custo). O resto é foto realista animada.
+- Mostre o roteiro e a tabela, e espere aprovação antes de gastar créditos.
+
+### 3. Voz primeiro (ela manda no tempo)
+1. Escolha a voz:
+   - `search_voices` (vozes da conta) ou `search_voice_library` com `"portuguese brazilian"`.
+   - Ofereça 2–3 opções.
+   - Para ouvir antes, gere uma frase curta de teste (poucos créditos).
+2. Gere com `text_to_speech`:
+   - `language: "pt"`
+   - modelo multilíngue (`list_models` para ver o atual; prefira o mais natural disponível, ex. `eleven_multilingual_v2` ou `eleven_v3`)
+   - `stability 0.4–0.5`, `similarity_boost 0.75`, `style 0.2–0.35`, `speed 1.0–1.1`
+   - `output_directory` = `assets/` do projeto
+3. Meça a duração com `ffprobe -v error -show_entries format=duration -of csv=p=0 voz.mp3`.
+4. Pegue o tempo de cada palavra com `npx hyperframes transcribe assets/voz.mp3 --model small --language pt --json`:
+   - **sempre** com `--model small --language pt`; o padrão traduz para inglês
+   - confira as palavras contra o roteiro
+5. Reajuste os tempos das cenas para casar com as palavras. Os cortes caem no início das palavras-chave.
+
+### 4. Imagens realistas no Flow (0 créditos)
+- Escreva os prompts com a fórmula de `references/realismo.md`: estilo foto, câmera, lente, luz natural e imperfeições.
+- Proporção **9:16**.
+- Ordem de tentativa:
+  1. `flow_agent_images`: lote de até 50 cenas em paralelo, 0 créditos. Use `references`/`scene_references` para manter a mesma pessoa e o mesmo lugar entre as cenas.
+  2. `flow_generate` com `type: image`, uma por vez.
+  3. Se o MCP falhar com `Flow has no '9:16' option` (a UI do Flow mudou), use `scripts/flow-cdp.mjs` (seção "Erros conhecidos").
+- Baixe as imagens com `flow_download` para `assets/img/`.
+- Aplique o checklist de realismo. Reprovou → refaça com o defeito nomeado no prompt.
+- **Telas de celular, notebook ou TV:** gere a tela lisa e de cor sólida (ex.: "flat solid blue screen, no UI") e sobreponha a UI e o logo reais no HyperFrames (`references/montagem.md`).
+
+### 5. Clipes de vídeo realistas (custam créditos: confirmar)
+- Sempre **imagem → vídeo**: use a imagem aprovada como primeiro quadro (`flow_generate` type video, first frame). Isso garante o mesmo rosto e cenário e reduz retrabalho.
+- Prompt de movimento curto e físico (`references/realismo.md` → "Movimento"): uma ação, câmera na mão sutil, sem cortes, 4–8 s.
+- Passe `max_credits` e informe o custo antes. Gere 1 variante; só gere mais se reprovar no checklist.
+- No HyperFrames o clipe entra como `<video muted>`. O som vem dos SFX e da voz.
+
+### 6. Montagem em HyperFrames
+- Carregue a skill `hyperframes` e siga o contrato dela.
+- Padrões que funcionaram (código em `references/montagem.md`):
+  - foto ou clipe de fundo com Ken Burns + véu de cor da marca, para o texto ler bem
+  - texto cinético em escala mista
+  - chip colorido dentro da frase
+  - palavra gigante fantasma ao fundo
+  - itens de lista entrando com blur
+  - celular real com UI sobreposta
+  - cursor clicando no CTA, com anel e o botão mudando de cor
+  - legenda tipo "filmado na tela" como prova social
+  - **SFX em toda ação visível**
+- Áudio:
+  - voz em `data-volume="1"`
+  - SFX entre 0.35 e 0.7
+  - se houver música, de 0.10 a 0.18 abaixo da voz
+  - todo `<audio>` tem `id` e `data-duration`
+- Legendas da voz:
+  - grupos de 2–4 palavras, palavra ativa destacada
+  - na faixa segura: acima de 380 px do rodapé e abaixo de 220 px do topo, por causa da UI do TikTok
+- Música:
+  - Por padrão, sem música: o usuário põe um som em alta no próprio app.
+  - Música do ElevenLabs (`compose_music`, `force_instrumental: true`) só com confirmação de custo.
+
+### 7. Verificar e renderizar
+1. `npx hyperframes check`: zere os erros e avalie cada aviso.
+2. `npx hyperframes snapshot --at <t1,t2,...>` nos momentos-chave. Olhe cada imagem: realismo, legibilidade, área segura, cursor sem cobrir texto.
+3. `npx hyperframes render -o <nome>-v1.mp4`
+4. `ffprobe` para confirmar 1080×1920, faixa de áudio e duração.
+5. Loudness alvo de ≈ -14 LUFS, pico ≤ -1 dBFS. Meça com `ffmpeg -i x.mp4 -af ebur128 -f null -`.
+
+### 8. Entrega
+- Copie para `videos/<nome>-<dur>s.mp4` na pasta da sessão e envie com `SendUserFile`.
+- Relatório curto:
+  - imagens e clipes usados (onde)
+  - **créditos gastos** (Flow e ElevenLabs)
+  - voz escolhida
+  - pendências
+  - "nada publicado"
+
+## Erros conhecidos
+
+| Sintoma | Causa | Solução |
+|---|---|---|
+| `flow_*` dá timeout de CDP | Chrome do Flow aberto há dias e travado | Feche **só** o Chrome do perfil `~/.flow-mcp/chrome-profile` (procure pelo `--user-data-dir` na linha de comando) e chame `flow_status` de novo; se o usuário precisar, ele refaz o login |
+| `Flow has no '9:16' option` | A UI do Flow trocou os botões de proporção por um menu (8:1 … 9:16 … 1:1) | `node scripts/flow-cdp.mjs shot` → escolha 9:16 no menu com `click x y` → `prompt "<texto>"` → `click` no botão enviar → `flow_assets`/`flow_download` para baixar |
+| Jobs com erro presos na fila | Tentativas que falharam | `flow_cancel` neles |
+| `multiple_root_compositions` | Sobrou um `.html` extra na raiz do projeto | Mova os backups para fora da pasta do projeto |
+| Anel ou cursor aparece antes da hora | `fromTo` posterior renderizando cedo | `immediateRender: false` nos `fromTo` que começam depois |
+| Áudio "estica" até o fim | `<audio>` sem `data-duration` | Defina a duração de cada arquivo |
+| Transcrição em inglês | `transcribe` sem modelo | `--model small --language pt` |
+| MCP elevenlabs `Failed to connect` | Falta `ELEVENLABS_API_KEY` | Usuário cria a variável e reinicia o app |
+
+## Arquivos
+
+- `references/realismo.md`: fórmula de prompt foto-real, vocabulário, negativos, exemplos, prompts de movimento e checklist de realismo.
+- `references/montagem.md`: trechos HyperFrames prontos (foto Ken Burns, celular com UI, cursor+clique, chip, palavra fantasma, legendas, SFX com tempos de pico).
+- `scripts/flow-cdp.mjs`: controle direto do Flow via CDP (porta 9333) quando o MCP falha.
