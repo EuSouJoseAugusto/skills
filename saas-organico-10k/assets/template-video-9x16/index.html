@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <style>
+      :root {
+        --ground: #06060a;
+        --ink: #f4f4f0;
+        --muted: #8a8a96;
+        --accent: #b6ff3c;
+      }
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+      html,
+      body {
+        margin: 0;
+        width: 1080px;
+        height: 1920px;
+        overflow: hidden;
+        background: var(--ground);
+      }
+      #root {
+        position: relative;
+        width: 100%;
+        height: 100%;
+        font-family: "Inter";
+      }
+      #fundo {
+        position: absolute;
+        inset: 0;
+        overflow: hidden;
+        background: var(--ground);
+        z-index: 0;
+      }
+      #fundo-grade {
+        position: absolute;
+        left: -120px;
+        top: -240px;
+        width: 1320px;
+        height: 2400px;
+        background-image: radial-gradient(rgba(244, 244, 240, 0.1) 2.5px, transparent 2.5px);
+        background-size: 60px 60px;
+      }
+      #fundo-brilho {
+        position: absolute;
+        left: 40px;
+        top: 360px;
+        width: 1000px;
+        height: 1000px;
+        border-radius: 50%;
+        background: radial-gradient(circle, rgba(182, 255, 60, 0.13), rgba(182, 255, 60, 0) 62%);
+      }
+    </style>
+  </head>
+  <body>
+    <div
+      id="root"
+      data-composition-id="main"
+      data-start="0"
+      data-duration="20.3"
+      data-width="1080"
+      data-height="1920"
+    >
+      <div id="fundo" class="clip" data-start="0" data-duration="20.3" data-track-index="0" data-track-kind="graphics" data-layout-ignore>
+        <div id="fundo-grade"></div>
+        <div id="fundo-brilho"></div>
+      </div>
+
+      <div id="gancho" data-composition-id="gancho" data-composition-src="compositions/gancho.html"
+        data-start="0" data-duration="4" data-track-index="1" data-track-kind="graphics"
+        data-width="1080" data-height="1920" style="z-index: 2"></div>
+
+      <div id="regra1" data-composition-id="regra1" data-composition-src="compositions/regra1.html"
+        data-start="4" data-duration="4.8" data-track-index="1" data-track-kind="graphics"
+        data-width="1080" data-height="1920" style="z-index: 3"></div>
+
+      <div id="regra2" data-composition-id="regra2" data-composition-src="compositions/regra2.html"
+        data-start="8.8" data-duration="3.5" data-track-index="1" data-track-kind="graphics"
+        data-width="1080" data-height="1920" style="z-index: 4"></div>
+
+      <div id="regra3" data-composition-id="regra3" data-composition-src="compositions/regra3.html"
+        data-start="12.3" data-duration="3" data-track-index="1" data-track-kind="graphics"
+        data-width="1080" data-height="1920" style="z-index: 5"></div>
+
+      <div id="final" data-composition-id="final" data-composition-src="compositions/final.html"
+        data-start="15.3" data-duration="5" data-track-index="1" data-track-kind="graphics"
+        data-width="1080" data-height="1920" style="z-index: 6"></div>
+
+      <audio id="trilha" class="clip" src="assets/audio/trilha.wav" data-start="0" data-duration="20.3"
+        data-track-index="9" data-volume="1"></audio>
+    </div>
+    <script>
+      window.__timelines = window.__timelines || {};
+      const tl = gsap.timeline({ paused: true });
+      // fundo: deriva lenta e constante (o mundo se move, os titulos ficam parados)
+      tl.fromTo("#fundo-grade", { x: 0, y: 0 }, { x: -60, y: -180, duration: 20.3, ease: "none" }, 0);
+      tl.fromTo("#fundo-brilho", { x: 0, y: 0 }, { x: 0, y: -140, duration: 20.3, ease: "none" }, 0);
+      window.__timelines["main"] = tl;
+    </script>
+  </body>
+</html>

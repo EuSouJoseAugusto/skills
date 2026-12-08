@@ -1,0 +1,145 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      color: #f4f4f0;
+      font-family: "Inter";
+    }
+    #g-onda {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 1080px;
+      height: 1920px;
+      object-fit: cover;
+    }
+    #g-veu {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(6, 6, 10, 0.92) 0%, rgba(6, 6, 10, 0.78) 38%, rgba(6, 6, 10, 0.15) 62%, rgba(6, 6, 10, 0.55) 100%);
+    }
+    #g-palco {
+      position: absolute;
+      inset: 0;
+    }
+    .g-rotulo {
+      position: absolute;
+      left: 130px;
+      width: 660px;
+      top: 470px;
+      text-align: center;
+      font-family: "JetBrains Mono";
+      font-weight: 700;
+      font-size: 40px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: #a6a6b2;
+    }
+    #g-linha {
+      position: absolute;
+      left: 130px;
+      width: 660px;
+      top: 550px;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      gap: 18px;
+    }
+    #g-moeda {
+      font-size: 76px;
+      font-weight: 900;
+      line-height: 1;
+      margin-top: 24px;
+    }
+    #g-valor {
+      display: inline-block;
+      font-size: 172px;
+      font-weight: 900;
+      line-height: 1;
+      letter-spacing: -0.05em;
+      font-variant-numeric: tabular-nums;
+    }
+    #g-frase {
+      position: absolute;
+      left: 130px;
+      width: 660px;
+      top: 790px;
+      text-align: center;
+      font-size: 72px;
+      font-weight: 700;
+      letter-spacing: -0.025em;
+      line-height: 1.1;
+    }
+    #g-frase span {
+      display: inline-block;
+      margin: 0 0.11em;
+    }
+    #g-rotulo-b,
+    #g-frase span {
+      opacity: 0;
+    }
+    #g-frase .acento {
+      color: #b6ff3c;
+    }
+    /* bloco verde que vira o card da regra 1 */
+    #g-bloco {
+      position: absolute;
+      inset: 0;
+      background: #b6ff3c;
+      clip-path: inset(1060px 565px 750px 405px round 26px);
+      opacity: 0;
+    }
+  </style>
+  <div id="root" data-composition-id="gancho" data-width="1080" data-height="1920">
+    <video id="g-onda" class="clip" src="assets/video/onda.mp4" data-start="0" data-duration="4" data-media-start="1.2" data-track-index="0" muted playsinline></video>
+    <div id="g-veu"></div>
+    <div id="g-palco">
+      <div id="g-rotulo-a" class="g-rotulo">Gasto em anúncios</div>
+      <div id="g-rotulo-b" class="g-rotulo">Receita por mês</div>
+      <div id="g-linha"><span id="g-moeda">R$</span><span id="g-valor">0</span></div>
+      <div id="g-frase">
+        <span>Com</span><span>um</span><span>SaaS</span><br /><span>e</span><span class="acento">3</span><span>regras.</span>
+      </div>
+    </div>
+    <div id="g-bloco" data-layout-ignore></div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      const valor = document.querySelector("#g-valor");
+      const fmt = (n) => String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ".");
+      const easeInOut = (p) => (p < 0.5 ? 2 * p * p : 1 - Math.pow(-2 * p + 2, 2) / 2);
+
+      tl.fromTo("#g-rotulo-a", { opacity: 1, filter: "blur(0px)" },
+        { opacity: 0, filter: "blur(8px)", duration: 0.15, ease: "power2.in" }, 1.05);
+      tl.fromTo("#g-rotulo-b", { opacity: 0, filter: "blur(8px)" },
+        { opacity: 1, filter: "blur(0px)", duration: 0.15, ease: "power2.out" }, 1.17);
+
+      tl.fromTo("#g-valor", { color: "#f4f4f0" }, { color: "#b6ff3c", duration: 0.18, ease: "power2.out" }, 2.1);
+      tl.fromTo("#g-valor", { scale: 1 }, { scale: 1.07, duration: 0.1, ease: "power2.out" }, 2.1);
+      tl.to("#g-valor", { scale: 1, duration: 0.35, ease: "expo.out" }, 2.2);
+
+      tl.fromTo("#g-frase span", { opacity: 0, filter: "blur(6px)" },
+        { opacity: 1, filter: "blur(0px)", duration: 0.13, ease: "power2.out", stagger: 0.07 }, 2.25);
+
+      // um bloco acende, cresce e vira o card da proxima cena (objeto vira mundo)
+      tl.fromTo("#g-bloco", { opacity: 0 }, { opacity: 1, duration: 0.2, ease: "power2.out" }, 3.2);
+      tl.fromTo("#g-palco", { opacity: 1, filter: "blur(0px)" },
+        { opacity: 0, filter: "blur(15px)", duration: 0.3, ease: "power2.in", immediateRender: false }, 3.45);
+      tl.fromTo("#g-onda", { opacity: 1 }, { opacity: 0, duration: 0.4, ease: "power2.in" }, 3.5);
+      tl.fromTo("#g-veu", { opacity: 1 }, { opacity: 0, duration: 0.4, ease: "power2.in" }, 3.5);
+      tl.fromTo("#g-bloco",
+        { clipPath: "inset(1060px 565px 750px 405px round 26px)", backgroundColor: "#b6ff3c" },
+        { clipPath: "inset(640px 290px 1164px 130px round 58px)", backgroundColor: "#15151c",
+          duration: 0.5, ease: "power3.inOut", immediateRender: false }, 3.45);
+
+      tl.eventCallback("onUpdate", () => {
+        const p = Math.min(1, Math.max(0, (tl.time() - 1.1) / 1.0));
+        valor.textContent = fmt(Math.round((10000 * easeInOut(p)) / 50) * 50);
+      });
+      valor.textContent = "0";
+      window.__timelines["gancho"] = tl;
+    })();
+  </script>
+</template>

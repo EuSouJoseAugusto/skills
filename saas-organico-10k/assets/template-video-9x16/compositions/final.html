@@ -1,0 +1,221 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      color: #06060a;
+      font-family: "Inter";
+    }
+    #f-chao {
+      position: absolute;
+      inset: 0;
+      background: #b6ff3c;
+    }
+    #f-conta {
+      position: absolute;
+      left: 130px;
+      width: 660px;
+      top: 320px;
+      text-align: center;
+      font-family: "JetBrains Mono";
+      font-size: 44px;
+      font-weight: 700;
+    }
+    #f-conta span {
+      display: inline-block;
+      margin: 0 0.2em;
+    }
+    #f-linha {
+      position: absolute;
+      left: 130px;
+      width: 660px;
+      top: 390px;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      gap: 16px;
+    }
+    #f-moeda {
+      font-size: 70px;
+      font-weight: 900;
+      line-height: 1;
+      margin-top: 22px;
+    }
+    #f-valor {
+      font-size: 158px;
+      font-weight: 900;
+      line-height: 1;
+      letter-spacing: -0.05em;
+    }
+    #f-sub {
+      position: absolute;
+      left: 130px;
+      width: 660px;
+      top: 570px;
+      text-align: center;
+      font-size: 50px;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+    }
+    #f-sub span {
+      display: inline-block;
+      margin: 0 0.1em;
+    }
+    /* notebook 3D */
+    #f-cena3d {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 1080px;
+      height: 1920px;
+      perspective: 1800px;
+      perspective-origin: 460px 860px;
+    }
+    #f-lap {
+      position: absolute;
+      left: 160px;
+      top: 680px;
+      width: 600px;
+      height: 400px;
+      transform-style: preserve-3d;
+      transform-origin: 300px 380px;
+    }
+    #f-tela {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 600px;
+      height: 380px;
+      border-radius: 22px;
+      background: #0d0d12;
+      padding: 14px;
+      box-shadow: 0 30px 60px rgba(6, 6, 10, 0.35);
+    }
+    #f-display {
+      position: relative;
+      width: 572px;
+      height: 352px;
+      border-radius: 12px;
+      background: #07070b;
+      overflow: hidden;
+    }
+    #f-topo {
+      position: absolute;
+      left: 22px;
+      top: 18px;
+      display: flex;
+      gap: 10px;
+    }
+    #f-topo i {
+      display: block;
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: #2a2a33;
+    }
+    #f-grafico {
+      position: absolute;
+      left: 22px;
+      top: 50px;
+      width: 528px;
+      height: 280px;
+    }
+    .f-barra {
+      transform-box: fill-box;
+      transform-origin: 50% 100%;
+    }
+    #f-base {
+      position: absolute;
+      left: -40px;
+      top: 380px;
+      width: 680px;
+      height: 26px;
+      border-radius: 4px 4px 22px 22px;
+      background: #1c1c22;
+    }
+    #f-cta {
+      position: absolute;
+      left: 130px;
+      width: 660px;
+      top: 1130px;
+      height: 116px;
+      border-radius: 80px;
+      background: #06060a;
+      color: #b6ff3c;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 22px;
+      font-size: 46px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+    #f-cta svg {
+      width: 48px;
+      height: 48px;
+    }
+  </style>
+  <div id="root" data-composition-id="final" data-width="1080" data-height="1920">
+    <div id="f-chao"></div>
+    <div id="f-cena3d" data-layout-ignore>
+      <div id="f-lap">
+        <div id="f-tela">
+          <div id="f-display">
+            <div id="f-topo"><i></i><i></i><i></i></div>
+            <svg id="f-grafico" viewBox="0 0 528 280">
+              <g stroke="#1a1a22" stroke-width="2">
+                <line x1="0" y1="70" x2="528" y2="70" /><line x1="0" y1="140" x2="528" y2="140" /><line x1="0" y1="210" x2="528" y2="210" />
+              </g>
+              <rect class="f-barra" x="18" y="230" width="44" height="50" rx="8" fill="#2c3a14" />
+              <rect class="f-barra" x="98" y="214" width="44" height="66" rx="8" fill="#3d5219" />
+              <rect class="f-barra" x="178" y="190" width="44" height="90" rx="8" fill="#55731f" />
+              <rect class="f-barra" x="258" y="160" width="44" height="120" rx="8" fill="#739c27" />
+              <rect class="f-barra" x="338" y="112" width="44" height="168" rx="8" fill="#94c92f" />
+              <rect class="f-barra" x="418" y="44" width="44" height="236" rx="8" fill="#b6ff3c" />
+              <path id="f-linha-graf" d="M10 250 C 90 240, 140 225, 200 200 S 320 150, 360 110 S 450 40, 510 18" fill="none" stroke="#b6ff3c" stroke-width="7" stroke-linecap="round" />
+              <circle id="f-ponto" cx="510" cy="18" r="11" fill="#b6ff3c" />
+            </svg>
+          </div>
+        </div>
+        <div id="f-base"></div>
+      </div>
+    </div>
+    <div id="f-conta"><span>100</span><span>clientes</span><span>×</span><span>R$&nbsp;100</span></div>
+    <div id="f-linha"><span id="f-moeda">R$</span><span id="f-valor">10.000</span></div>
+    <div id="f-sub"><span>por</span><span>mês,</span><span>sem</span><span>anúncio.</span></div>
+    <div id="f-cta">
+      <span id="f-cta-txt">Salve e comece hoje</span>
+      <svg viewBox="0 0 48 48"><path d="M10 24 h26 M26 13 l11 11 l-11 11" stroke="#b6ff3c" stroke-width="5.5" fill="none" stroke-linecap="round" stroke-linejoin="round" /></svg>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      const linha = document.querySelector("#f-linha-graf");
+      const L = linha.getTotalLength();
+      gsap.set(linha, { strokeDasharray: L });
+
+      // notebook entra de baixo e a camera orbita devagar
+      tl.fromTo("#f-lap", { y: 520, rotationX: 24, rotationY: -22, opacity: 0, filter: "blur(12px)" },
+        { y: 0, rotationX: 16, rotationY: -14, opacity: 1, filter: "blur(0px)", duration: 0.7, ease: "expo.out" }, 0);
+      tl.to("#f-lap", { rotationX: 9, rotationY: -4, duration: 4.3, ease: "none" }, 0.7);
+
+      // grafico desenha e barras sobem
+      tl.fromTo(".f-barra", { scaleY: 0 }, { scaleY: 1, duration: 0.5, ease: "expo.out", stagger: 0.12 }, 0.4);
+      tl.fromTo(linha, { strokeDashoffset: L }, { strokeDashoffset: 0, duration: 1.0, ease: "power2.inOut" }, 0.45);
+      tl.fromTo("#f-ponto", { scale: 0, transformOrigin: "50% 50%" }, { scale: 1, duration: 0.3, ease: "expo.out" }, 1.4);
+
+      // textos
+      tl.fromTo("#f-conta span", { opacity: 0 }, { opacity: 1, duration: 0.1, ease: "none", stagger: 0.09 }, 1.15);
+      tl.fromTo("#f-linha", { opacity: 0, scale: 1.12, filter: "blur(10px)" },
+        { opacity: 1, scale: 1, filter: "blur(0px)", duration: 0.5, ease: "expo.out" }, 1.6);
+      tl.fromTo("#f-sub span", { opacity: 0, filter: "blur(6px)" },
+        { opacity: 1, filter: "blur(0px)", duration: 0.13, ease: "power2.out", stagger: 0.067 }, 1.9);
+      tl.fromTo("#f-cta", { scaleX: 0.16, opacity: 0, filter: "blur(12px)" },
+        { scaleX: 1, opacity: 1, filter: "blur(0px)", duration: 0.32, ease: "power3.out" }, 2.6);
+      tl.fromTo(["#f-cta-txt", "#f-cta svg"], { opacity: 0 }, { opacity: 1, duration: 0.15, ease: "none" }, 2.78);
+      tl.fromTo("#f-cta svg", { x: -14 }, { x: 0, duration: 0.5, ease: "expo.out" }, 2.78);
+      window.__timelines["final"] = tl;
+    })();
+  </script>
+</template>

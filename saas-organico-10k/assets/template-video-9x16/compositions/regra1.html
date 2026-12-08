@@ -1,0 +1,210 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      color: #f4f4f0;
+      font-family: "Inter";
+    }
+    #r1-palco {
+      position: absolute;
+      inset: 0;
+    }
+    #r1-cap {
+      position: absolute;
+      left: 130px;
+      top: 300px;
+      font-family: "JetBrains Mono";
+      font-weight: 700;
+      font-size: 38px;
+      letter-spacing: 0.14em;
+      color: #b6ff3c;
+    }
+    #r1-tit {
+      position: absolute;
+      left: 130px;
+      right: 150px;
+      top: 352px;
+      font-size: 104px;
+      font-weight: 900;
+      line-height: 1.02;
+      letter-spacing: -0.045em;
+    }
+    #r1-tit span {
+      display: inline-block;
+      margin-right: 0.22em;
+    }
+    #r1-campo {
+      position: absolute;
+      left: 130px;
+      top: 640px;
+      width: 660px;
+      height: 116px;
+      border-radius: 58px;
+      background: #15151c;
+      box-shadow: inset 0 0 0 3px rgba(182, 255, 60, 0);
+    }
+    #r1-texto {
+      position: absolute;
+      left: 36px;
+      top: 0;
+      height: 116px;
+      line-height: 116px;
+      font-size: 33px;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+    #r1-texto.vazio {
+      color: #6c6c7a;
+    }
+    #r1-caret {
+      color: #b6ff3c;
+      font-weight: 400;
+    }
+    #r1-enviar {
+      position: absolute;
+      right: 16px;
+      top: 16px;
+      width: 84px;
+      height: 84px;
+      border-radius: 50%;
+      background: #b6ff3c;
+    }
+    #r1-enviar svg {
+      position: absolute;
+      left: 18px;
+      top: 18px;
+      width: 48px;
+      height: 48px;
+    }
+    #r1-chat {
+      position: absolute;
+      left: 130px;
+      width: 660px;
+      top: 790px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+    .r1-bolha {
+      max-width: 600px;
+      padding: 22px 34px;
+      border-radius: 44px;
+      font-size: 37px;
+      font-weight: 600;
+      line-height: 1.2;
+      letter-spacing: -0.01em;
+    }
+    .r1-ele {
+      align-self: flex-start;
+      background: #1b1b23;
+      border-bottom-left-radius: 12px;
+      transform-origin: 0% 100%;
+    }
+    .r1-eu {
+      align-self: flex-end;
+      background: #b6ff3c;
+      color: #06060a;
+      border-bottom-right-radius: 12px;
+      transform-origin: 100% 0%;
+    }
+    #r1-selo {
+      position: absolute;
+      left: 130px;
+      top: 1130px;
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      padding: 18px 40px 18px 24px;
+      border: 3px solid #b6ff3c;
+      border-radius: 80px;
+      font-size: 40px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      transform-origin: 0% 50%;
+    }
+    #r1-selo svg {
+      width: 52px;
+      height: 52px;
+    }
+    #r1-cursor {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 66px;
+      height: 80px;
+      z-index: 9;
+    }
+  </style>
+  <div id="root" data-composition-id="regra1" data-width="1080" data-height="1920">
+    <div id="r1-palco">
+      <div id="r1-cap">REGRA 01</div>
+      <div id="r1-tit"><span>Venda</span><span>antes</span><br /><span>de</span><span>programar.</span></div>
+      <div id="r1-campo">
+        <div id="r1-texto" class="vazio"><span id="r1-digitado">Escreva um post…</span><span id="r1-caret">|</span></div>
+        <div id="r1-enviar"><svg viewBox="0 0 48 48"><path d="M24 36 V12 M13 22 l11 -11 l11 11" stroke="#06060a" stroke-width="5.5" fill="none" stroke-linecap="round" stroke-linejoin="round" /></svg></div>
+      </div>
+      <div id="r1-chat">
+        <div id="r1-b1" class="r1-bolha r1-eu">Pré-venda aberta: R$ 97/mês</div>
+        <div id="r1-b2" class="r1-bolha r1-ele">Quero! Como pago?</div>
+        <div id="r1-b3" class="r1-bolha r1-ele">Fechado, manda o Pix.</div>
+      </div>
+      <div id="r1-selo">
+        <svg viewBox="0 0 52 52"><circle cx="26" cy="26" r="26" fill="#b6ff3c" /><path d="M15 27 l7 7 l15 -16" stroke="#06060a" stroke-width="5.5" fill="none" stroke-linecap="round" stroke-linejoin="round" /></svg>
+        <span>10 pré-vendas, 0 código</span>
+      </div>
+      <svg id="r1-cursor" viewBox="0 0 66 80" data-layout-ignore><path d="M4 4 L4 64 L20 50 L31 76 L43 71 L32 46 L54 46 Z" fill="#f4f4f0" stroke="#06060a" stroke-width="4" stroke-linejoin="round" /></svg>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const FRASE = "Pré-venda aberta: R$ 97/mês";
+      const digitado = document.querySelector("#r1-digitado");
+      const texto = document.querySelector("#r1-texto");
+      const caret = document.querySelector("#r1-caret");
+
+      const tl = gsap.timeline({ paused: true });
+      tl.fromTo(["#r1-cap", "#r1-tit"], { opacity: 0, filter: "blur(8px)" },
+        { opacity: 1, filter: "blur(0px)", duration: 0.2, ease: "power2.out", stagger: 0.08 }, 0.05);
+      tl.fromTo("#r1-campo", { boxShadow: "inset 0 0 0 3px rgba(182,255,60,0)" },
+        { boxShadow: "inset 0 0 0 3px rgba(182,255,60,0.9)", duration: 0.25, ease: "power2.out" }, 0.1);
+      tl.fromTo("#r1-enviar", { scale: 0, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.35, ease: "expo.out" }, 0.15);
+
+      // cursor grande entra de fora e clica no enviar
+      tl.fromTo("#r1-cursor", { x: 980, y: 1990 },
+        { x: 722, y: 690, duration: 0.45, ease: "power3.out" }, 1.4);
+      tl.to("#r1-cursor", { scale: 0.82, duration: 0.07, ease: "power2.in" }, 1.88);
+      tl.to("#r1-cursor", { scale: 1, duration: 0.2, ease: "expo.out" }, 1.95);
+      tl.to("#r1-enviar", { scale: 0.86, duration: 0.07, ease: "power2.in" }, 1.88);
+      tl.to("#r1-enviar", { scale: 1, duration: 0.25, ease: "expo.out" }, 1.95);
+      tl.to("#r1-cursor", { x: 1000, y: 2000, duration: 0.35, ease: "power3.in" }, 2.3);
+
+      // o post sai do campo e as respostas chegam
+      tl.fromTo("#r1-b1", { opacity: 0, y: -60, scale: 0.9 }, { opacity: 1, y: 0, scale: 1, duration: 0.45, ease: "expo.out" }, 2.0);
+      tl.fromTo("#r1-b2", { opacity: 0, scale: 0.86, y: 20 }, { opacity: 1, scale: 1, y: 0, duration: 0.45, ease: "expo.out" }, 2.35);
+      tl.fromTo("#r1-b3", { opacity: 0, scale: 0.86, y: 20 }, { opacity: 1, scale: 1, y: 0, duration: 0.45, ease: "expo.out" }, 2.65);
+      tl.fromTo("#r1-selo", { opacity: 0, scaleX: 0.3, filter: "blur(10px)" },
+        { opacity: 1, scaleX: 1, filter: "blur(0px)", duration: 0.3, ease: "power3.out" }, 2.95);
+
+      tl.fromTo("#r1-palco", { opacity: 1, filter: "blur(0px)" },
+        { opacity: 0, filter: "blur(10px)", duration: 0.18, ease: "power2.in", immediateRender: false }, 4.58);
+
+      // digitacao como funcao do tempo (seguro para seek)
+      const render = () => {
+        const t = tl.time();
+        if (t >= 0.35 && t < 1.95) {
+          texto.classList.remove("vazio");
+          const n = Math.min(FRASE.length, Math.floor(((t - 0.35) / 1.0) * FRASE.length));
+          digitado.textContent = FRASE.slice(0, n);
+        } else {
+          texto.classList.add("vazio");
+          digitado.textContent = "Escreva um post…";
+        }
+        caret.style.opacity = t < 1.95 && Math.floor(t * 3) % 2 === 0 ? 1 : 0;
+      };
+      tl.eventCallback("onUpdate", render);
+      render();
+      window.__timelines["regra1"] = tl;
+    })();
+  </script>
+</template>

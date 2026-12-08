@@ -2,9 +2,9 @@
 
 # 🧰 Skills em português para agentes de código
 
-**Sete skills para Claude Code (e agentes compatíveis) que transformam o assistente em um parceiro mais cuidadoso, mais criativo, capaz de criar prompts a partir do que você quer, capaz de criar sites com design nível Awwwards (com 10 estilos visuais e paletas para escolher), e capaz de levar um MVP do requisito à produção com atenção à lei.**
+**Oito skills para Claude Code (e agentes compatíveis) que transformam o assistente em um parceiro mais cuidadoso, mais criativo, capaz de criar prompts a partir do que você quer, capaz de criar sites com design nível Awwwards (com 10 estilos visuais e paletas para escolher), capaz de levar um MVP do requisito à produção com atenção à lei e capaz de planejar o crescimento orgânico de um SaaS até R$10 mil por mês.**
 
-![Skills](https://img.shields.io/badge/skills-7-6366F1?style=for-the-badge)
+![Skills](https://img.shields.io/badge/skills-8-6366F1?style=for-the-badge)
 ![Idioma](https://img.shields.io/badge/idioma-pt--BR-009C3B?style=for-the-badge)
 ![Licença](https://img.shields.io/badge/licen%C3%A7a-MIT-black?style=for-the-badge)
 
@@ -25,6 +25,17 @@ Agentes de código escrevem rápido, mas repetem erros previsíveis: falhas de s
 | [`judicial-sistema`](judicial-sistema/SKILL.md) | Transformar a lei brasileira em requisitos e documentos para reduzir o risco de processos e multas | 8 áreas jurídicas, 10 referências |
 | [`velocidade-sistema`](velocidade-sistema/SKILL.md) | Auditar e otimizar a velocidade de sites e apps web (front-end, API, banco, infra) com um checklist priorizado | 31 técnicas, 4 áreas + medição |
 | [`prompt-creator`](prompt-creator/SKILL.md) | Criar, melhorar e revisar prompts, entrevistando o usuário antes de escrever | 7 passos, 3 referências |
+| [`saas-organico-10k`](saas-organico-10k/SKILL.md) | Planejar e executar o crescimento 100% orgânico de um SaaS até R$10 mil líquidos por mês: plano e conta, conteúdo para Instagram e TikTok, vídeos em motion graphics e medição com GA4 + UTM | 7 modos, 6 referências, template de vídeo 9:16 |
+
+## 📈 saas-organico-10k
+
+Reúne a análise de 190 posts de um criador de SaaS e dos posts mais vistos de outros 22 canais de negócio digital num método para crescer **sem anúncio pago**.
+
+- **Plano e conta:** MRR bruto necessário para R$10 mil líquidos (impostos, taxas, custo variável), ticket × clientes, churn, tráfego necessário, fases 0–5 e prazo honesto (9–18 meses).
+- **Conteúdo:** os 6 moldes de vídeo que vendem para negócio digital, grade semanal, template de Reel, carrossel 1080×1350, zona segura, legenda e CTA "comenta PALAVRA".
+- **Motion graphics:** template HyperFrames 9:16 pronto (gancho, 3 regras e final com notebook 3D), trilha gerada por script e fluxo com portões.
+- **Medição:** padrão UTM, eventos do GA4 (`sign_up`, `activation`, `purchase`…) e o ritual semanal de leitura. `scripts/utm.mjs` monta os links.
+- **Honestidade:** as análises dos criadores são resumos com palavras próprias; os números de prazo e conversão são estimativas, não promessas.
 
 ## 🛡️ seguranca-completa
 
@@ -137,6 +148,7 @@ cp -r skills/mvp-completo ~/.claude/skills/
 cp -r skills/judicial-sistema ~/.claude/skills/
 cp -r skills/prompt-creator ~/.claude/skills/
 cp -r skills/velocidade-sistema ~/.claude/skills/
+cp -r skills/saas-organico-10k ~/.claude/skills/
 ```
 
 No Windows (PowerShell), o destino é `$HOME\.claude\skills\`. Reinicie a sessão do agente e a skill passa a ser sugerida quando a tarefa combinar com a descrição dela.
@@ -151,7 +163,8 @@ skills/
 ├── mvp-completo/   # SKILL.md + references/ (uma por etapa + media-prompts)
 ├── judicial-sistema/   # SKILL.md + references/ (por área jurídica + checklist + templates)
 ├── velocidade-sistema/  # SKILL.md (checklist de 31 técnicas de performance)
-└── prompt-creator/  # SKILL.md + references/ (perguntas, modelos, checklist) + evals/
+├── prompt-creator/  # SKILL.md + references/ (perguntas, modelos, checklist) + evals/
+└── saas-organico-10k/  # SKILL.md + references/ + scripts/ (utm, trilha) + assets/template-video-9x16/
 ```
 
 Cada skill segue o mesmo formato: `SKILL.md` curto com o essencial e a pasta `references/` carregada **sob demanda**, para gastar poucos tokens.
