@@ -2,7 +2,7 @@
 
 A transição é o que separa um vídeo "montado" de um vídeo **produzido**. Nos vídeos de referência que analisei (motion design de SaaS, app de apostas, educação e estúdio criativo), quase não há corte seco parado: cada troca de cena acontece **através de algo**. Pode ser luz, um objeto, movimento ou a própria tipografia.
 
-Cada uma das 12 transições abaixo tem um vídeo de 1,5 s em `assets/transicoes/NN-nome.mp4`: 0,5 s de cena A, cerca de 0,5 s de transição e 0,5 s de cena B. O código completo e funcionando de todas está em `assets/transicoes/demo.html`, um projeto HyperFrames de 18 s. Copie o bloco da transição que quiser.
+Cada uma das 26 transições abaixo tem um vídeo de 1,5 s em `assets/transicoes/NN-nome.mp4`: 0,5 s de cena A, cerca de 0,5 s de transição e 0,5 s de cena B. O código completo e funcionando está em `assets/transicoes/demo.html` (01–12, 18 s) e `assets/transicoes/demo2.html` (13–26, 21 s), projetos HyperFrames. Copie o bloco da transição que quiser.
 
 ## Leis medidas nas referências
 
@@ -24,11 +24,15 @@ Cada uma das 12 transições abaixo tem um vídeo de 1,5 s em `assets/transicoes
 | Premium, luxo, institucional, educação | 01 bloom, 05 íris, 06 dissolve com desfoque |
 | Explicativo, infográfico, dados | 07 morph, 08 saída + linha, 04 zoom-através |
 | Urbano, editorial, hype, música | 10 corte + punch, 09 glitch, 03 whip |
-| Revelação de marca ou logo | 02 feixe de luz, 05 íris, 07 morph |
+| Revelação de marca ou logo | 02 feixe de luz, 05 íris, 07 morph, 20 arco swoosh, 26 match cut |
+| Produto digital com UI | 17 elemento persistente, 18 zoom para o cartão, 22 montagem por elementos |
+| Luxo, editorial calmo | 13 subida de objeto, 14 fundo fixo, 15 branco + traço |
+| Dados, educação | 23 morph de ícone, 24 crescimento de dados, 21 esteira de texto |
+| Cinema, retrato, hype | 25 texto atrás do sujeito, 16 pan 3D, 19 flash + pop |
 
 **Regra de ouro:** a transição mais forte do vídeo vai **antes do CTA** ou na revelação do produto. As outras ficam discretas.
 
-## As 12 transições
+## As 26 transições
 
 Notação: `t` é o início do trecho da transição na timeline. A cena A ocupa `t` → `t+0,5`, a transição vai de `t+0,45` a `t+1,0` e a cena B vai até `t+1,5`. A está **por cima** de B no HTML.
 
@@ -111,6 +115,87 @@ A próxima cena empurra a atual para cima, com blur no pico. No vídeo de educa�
 - Blur `0→14px→0` (yoyo) nas duas, com pico no meio.
 - **Use em:** sequência de ideias, estilo feed/rolagem. **SFX:** whoosh vertical.
 
+### 13 · Subida de objeto + tracking (`13-subida-objeto.mp4`)
+A cena lava para o claro; o título chega largo e desfocado e se fecha, enquanto um objeto sobe de baixo. Vídeo roxo, abertura ("STRATEGY" + peças de xadrez).
+- A: `opacity 1→0`, `blur 10`, 0,3 s; véu claro a 90% por 0,25 s.
+- Título B: `scaleX 1.35→1`, `blur 16→0`, 0,55 s, `power3.out`. Objeto: `y +900→0`, 0,55 s, `power3.out`, 0,1 s depois.
+- **Use em:** abertura premium, revelação de produto. **SFX:** "shimmer" + whoosh grave.
+
+### 14 · Fundo fixo, troca de texto (`14-fundo-fixo-troca-texto.mp4`)
+O fundo (foto ou clipe) fica; só a palavra troca, saindo e entrando com blur. Vídeo roxo ("STORIES" → "SAVE" sobre a multidão).
+- Texto A: `y -40`, `opacity 0`, `blur 14`, 0,3 s, `power2.in`. Fundo continua com zoom lento.
+- Texto B: `y 40→0`, `blur 14→0`, 0,4 s, `power3.out`, escalonado 0,06 s.
+- **Use em:** frases em sequência sobre a mesma imagem do Flow. **SFX:** "air" suave.
+
+### 15 · Branco + traço desenhado (`15-branco-e-traco.mp4`)
+Lava para branco e um traço se desenha, abrindo a próxima cena. Vídeo roxo ("LIFELINE" → gráfico).
+- Véu branco `0→1` em 0,25 s; A some no pico; véu volta em 0,35 s.
+- Traço SVG com `pathLength=100`: `stroke-dashoffset 100→0`, 0,5 s, `power2.inOut`. Título B sobe 50 px.
+- **Use em:** dados, crescimento, "conexão". **SFX:** "swipe" de caneta.
+
+### 16 · Pan de câmera 3D (`16-camera-pan-3d.mp4`)
+A cena inclina em perspectiva e cai; a próxima chega do alto se endireitando. Vídeo verde (fundo 3D "Expenses").
+- A: `rotationX 0→38`, `y +1100`, `scale .85`, `blur 10`, `transformPerspective 1400`, 0,42 s, `power3.in`.
+- B: `rotationX -30→0`, `y -1100→0`, `blur 10→0`, 0,5 s, `power3.out`.
+- **Use em:** tech, mundo 3D. **SFX:** whoosh grave.
+
+### 17 · Elemento persistente (`17-elemento-persistente.mp4`)
+Um elemento (cartão, celular, logo) fica no lugar enquanto o mundo troca em volta. Vídeo verde (logo sai, dashboard fica).
+- Fundo/conteúdo de A: `x -1200`, `blur 14`, 0,3 s, `power3.in`. Elemento: dá um "solavanco" (`scale .8`, `rotation -4`) e assenta com `back.out(1.6)`.
+- **Use em:** produto (o app é o fio condutor). **SFX:** whoosh + "tick".
+
+### 18 · Zoom para o cartão (`18-zoom-para-cartao.mp4`)
+A câmera mergulha no cartão do centro de um grupo, e ele vira a próxima cena. Vídeo verde (cartões convergem).
+- Cena + cartões num wrapper: `scale 1→7`, origem no cartão, 0,45 s, `power3.in`.
+- B: `scale 1.15→1`, `blur 10→0`, 0,45 s, `power3.out`.
+- **Use em:** "vamos olhar de perto". **SFX:** whoosh que cresce.
+
+### 19 · Flash + pop + partículas (`19-flash-pop-particulas.mp4`)
+Flash claro, o título estoura com `back.out` e solta partículas. Vídeo verde ("Completely FREE!!" com emojis).
+- Flash `0→1` em 0,12 s e volta em 0,3 s. Título: `scale .2→1`, 0,45 s, `back.out(2.6)`.
+- 12 partículas em círculo (`cos/sin × 380–560 px`), `rotation 180`, 0,6 s, `power3.out`; somem em 0,2 s.
+- **Use em:** oferta, "grátis", conquista. Forte: no máximo 1 vez. **SFX:** pop + "confete".
+
+### 20 · Arco swoosh (`20-arco-swoosh.mp4`)
+Um arco de luz gira e se desenha; o círculo cresce e revela a próxima cena. Vídeo verde (arcos amarelos em "Still Managing").
+- Círculo SVG: `stroke-dashoffset 100→0` + `rotation -90→200` (`svgOrigin`), 0,4 s, `power2.inOut`.
+- B por cima: `clip-path circle(0)→circle(1300px)`, 0,45 s, `power3.in`; o arco escala ×4 e some.
+- **Use em:** revelação de marca, "virada". **SFX:** "swish" circular.
+
+### 21 · Esteira de texto (`21-esteira-de-texto.mp4`)
+As palavras correm para a esquerda e as novas entram pela direita, como uma esteira; só o texto se move. Vídeo verde ("too at no monthly").
+- Itens de A: `x -1300`, 0,42 s, `power2.in`, escalonado 0,04 s. Fundo dissolve em 0,35 s.
+- Itens de B: `x 1300→0`, 0,45 s, `power3.out`, escalonado 0,06 s.
+- **Use em:** frase longa quebrada em partes, ritmo de fala. **SFX:** "tick" por palavra.
+
+### 22 · Montagem por elementos (`22-montagem-elementos.mp4`)
+Lava para o claro e as peças da próxima cena voam das bordas e se encaixam. Vídeo verde ("Lifetime Access").
+- Véu `0→1` em 0,2 s. Título de cima (`y -700→0`), chip da direita, cartões dos cantos girando ±25°.
+- Todos `back.out(1.4)`, 0,45 s, escalonados 0,04–0,06 s.
+- **Use em:** "tudo em um só lugar", lista de recursos. **SFX:** pops em sequência.
+
+### 23 · Morph de ícone (`23-morph-de-icone.mp4`)
+Um ícone vira outro no mesmo lugar (forma, cor, rotação), enquanto o fundo troca. Vídeo educação (cérebro → peça de quebra-cabeça).
+- Ícone: `borderRadius → círculo`, `scale .6` em 0,2 s; depois `rotation 225`, `scale 1.1`, cor nova, 0,35 s, `back.out(2)`.
+- Fundo A some em 0,3 s; título B entra com blur.
+- **Use em:** "isso vira aquilo" em escala menor que o 07. **SFX:** "bloop".
+
+### 24 · Crescimento de dados (`24-crescimento-dados.mp4`)
+O fundo troca e as barras crescem da base, uma a uma. Vídeo educação ("Your decisions become").
+- Itens de A sobem e somem (0,25 s, escalonado). Barras: `scaleY 0→1`, origem na base, 0,4 s, `power3.out`, escalonadas 0,06 s.
+- **Use em:** prova com números, resultado. **SFX:** "ticks" ascendentes.
+
+### 25 · Texto atrás do sujeito (`25-texto-atras-sujeito.mp4`)
+Corte seco para o sujeito com uma palavra gigante (só contorno) correndo **atrás** dele. Vídeo preto ("memorizing" atrás do astronauta).
+- No corte: palavra em `-webkit-text-stroke`, `x 0→-900` linear durante a cena; sujeito `scale 1.1→1`, 0,4 s.
+- Com foto do Flow: recorte do sujeito (`chromakey` ou `remove-background`) por cima do texto.
+- **Use em:** retrato, atleta, produto em destaque. **SFX:** impacto grave.
+
+### 26 · Match cut na forma (`26-match-cut-forma.mp4`)
+Uma forma fica parada no mesmo lugar e o mundo corta em volta dela. Vídeo preto (o círculo vermelho fica, a foto troca).
+- Forma entra (`scale 0→1`, `back.out(1.8)`). No corte: A some num quadro, forma dá punch `1.08→1`, itens de B sobem.
+- **Use em:** comparação (antes/depois, ele/você), continuidade de marca. **SFX:** "hit" seco.
+
 ## Erros comuns
 
 | Erro | Correção |
@@ -119,6 +204,8 @@ A próxima cena empurra a atual para cima, com blur no pico. No vídeo de educa�
 | Ease linear ou `power1` | `power3`/`expo` (in na saída, out na chegada) |
 | Movimento rápido sem blur | Blur de 10–20 px no pico |
 | 6+ tipos de transição num vídeo | 2–4 famílias, repetidas com variação |
+| Revelar a cena B com `clip-path` com A por cima | Ponha B acima (`zIndex`) no momento da revelação |
+| Girar ou escalar SVG com `transformOrigin` em px | Use `svgOrigin: "x y"` |
 | `clip-path` animado a partir de `none` | Defina o valor inicial no mesmo formato (`circle()`, `inset()`) |
 | Flash branco puro estourando | Use `--clara` da paleta e no máximo 85% de opacidade |
 | Transição sem som | Todo pico visual tem um SFX |
