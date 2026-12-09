@@ -6,6 +6,7 @@ Os vídeos `assets/exemplos/outlier-v8` e `assets/exemplos/bastidores-v8` são o
 
 | Item | Piso |
 |---|---|
+| Ultrarrealismo | O foco do vídeo: fotos/filmagem reais em quase todas as cenas, mesma pessoa e mesma luz, UI e texto **por cima** (telas medidas). Fundo chapado em código só em cena de tipografia pura. Modelo: `assets/exemplos/gota-v2` |
 | Narração | Voz humana de narrador (ElevenLabs, `eleven_v4`, pt-BR), texto escrito pelo agente, sem robô |
 | Transições | Uma a cada 3–5 s (30 s → 8–11; 60 s → 15–20), de 3–5 famílias, com SFX em cada |
 | Texto na tela | Cada palavra entra no instante em que é falada (tempos do Parakeet, nunca estimados) |
@@ -25,6 +26,7 @@ Cenas que precisam parecer reais (Flow): [ex.: academia, pessoa treinando, mão 
 Cenas em código: [ex.: telas do app, gráfico de evolução, título].
 Paleta/estilo: [cores ou emoção; estilo de estilos.md].
 Final (CTA): [ex.: comenta PALAVRA].
+Foco: ultrarrealismo (imagem melhor que a realidade). Gaste o essencial no Flow: fotos grátis com a mesma pessoa e a mesma luz, clipe pago só onde o movimento é a cena, UI sobre telas reais medidas.
 Exija: narração ElevenLabs, textos na tela sincronizados palavra a palavra, uma transição a cada 3–5 s (liste cena → transição → tempo), SFX em cada transição, nível mínimo de references/nivel-minimo.md.
 Mostre antes: roteiro, tabela de cenas e custo (créditos Flow e caracteres da narração). Só gere depois do meu sim. Não publique nada.
 ```

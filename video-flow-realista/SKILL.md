@@ -16,6 +16,19 @@ Pilha:
 
 Todo vídeo desta skill entrega **pelo menos** o nível de `assets/exemplos/outlier-v8` e `bastidores-v8`: narração humana do ElevenLabs, textos na tela sincronizados palavra a palavra, uma transição a cada 3–5 s com SFX, Flow só onde existe mundo físico, paleta medida. A skill deve permitir que qualquer agente, só com um prompt detalhado, faça igual ou melhor. Leia `references/nivel-minimo.md` (piso medido, **prompt modelo** para o usuário e passo a passo da narração) antes do briefing e confira o piso antes de entregar.
 
+## Ultrarrealismo primeiro (o foco de todo vídeo)
+
+O propósito principal de qualquer vídeo desta skill é o **design ultrarrealista: a imagem tem que ficar melhor que a própria realidade**. Código (texto, UI, gráficos) entra **por cima** da filmagem e das fotos reais, nunca no lugar delas. Fundo de cor chapada feito em código só quando a cena é pura tipografia de impacto e não existe mundo físico para mostrar.
+
+Receita medida no `gota-v2` (27 s, 10 transições, **12 créditos no Flow no total**):
+1. **Fotos grátis em vez de clipes:** a maioria das cenas é foto do Nano Banana (0 créditos) com movimento em código (push-in/Ken Burns de 1,0→1,08 na cena inteira, `transformOrigin` no rosto ou no objeto). Foto bem iluminada parada vence clipe genérico em movimento.
+2. **Mesma pessoa em todas as fotos:** extraia um quadro da pessoa (`ffmpeg -ss 0.4 -i clipe.mp4 -frames:v 1 ref.jpg`) ou gere uma foto dela, e passe como referência em cada imagem (ver passo 4). Repita o bloco fixo da pessoa (idade, cabelo, barba, roupa) em todo prompt.
+3. **Mesma luz em todas as cenas:** uma hora e uma direção de luz para o vídeo inteiro (ex.: "golden late-afternoon sunlight from the left"). É o que faz fotos soltas parecerem um filme só.
+4. **Clipe pago só onde o movimento é a cena:** água caindo, fumaça, tecido, pessoa bebendo. Um clipe de 4 s, 720p ≈ 12 créditos. Reaproveite clipes de versões anteriores.
+5. **UI sobre telas reais:** gere o celular/notebook com a tela lisa de cor sólida, meça a tela com `scripts/medir-tela.mjs` e posicione a UI exatamente ali, dentro do mesmo contêiner da foto (o zoom de câmera leva a UI junto). Deixe o fundo da UI transparente para o entalhe (notch) e o brilho da tela real continuarem aparecendo. Mais em "UI sobre tela real" no passo 6.
+6. **Acabamento de cinema por cima:** degradê quente em `mix-blend-mode: soft-light` (iguala clipes frios às fotos douradas), sombreamento em degradê só onde há texto, vinheta radial leve e grão a ~10%.
+7. **Em celular real, nada de cursor de mouse:** use um toque de dedo (círculo que cresce e some).
+
 ## Regras fixas (não negociáveis)
 
 1. **Autorização:** pergunte literalmente "Posso começar?" antes de usar ferramentas num pedido novo (regra do CLAUDE.md).
@@ -27,7 +40,7 @@ Todo vídeo desta skill entrega **pelo menos** o nível de `assets/exemplos/outl
 3. **Imagens do Flow** (Nano Banana) custam 0 créditos e podem ser geradas sem perguntar, dentro do escopo aprovado.
 4. **Nunca publique** em rede social nem suba vídeo em lugar nenhum sem pedido explícito.
 5. **Credenciais nunca no chat.** A chave do ElevenLabs fica na variável de ambiente `ELEVENLABS_API_KEY`, que o usuário configura. O login do Flow é feito pelo usuário no Chrome do Flow.
-6. **Realismo acima de tudo:** toda imagem ou clipe passa pelo checklist de realismo (`references/realismo.md`) antes de entrar no vídeo. Reprovou → gere de novo (imagem é grátis).
+6. **Realismo acima de tudo (é o foco do vídeo):** toda imagem ou clipe passa pelo checklist de realismo (`references/realismo.md`) antes de entrar no vídeo. Reprovou → gere de novo (imagem é grátis).
 
 ## Checagem inicial (1 rodada, em paralelo)
 
@@ -120,7 +133,11 @@ Teste rápido: **"isso existe no mundo físico e a câmera filmaria?"** Se sim, 
 - Ordem de tentativa:
   1. `flow_agent_images`: lote de até 50 cenas em paralelo, 0 créditos. Use `references`/`scene_references` para manter a mesma pessoa e o mesmo lugar entre as cenas.
   2. `flow_generate` com `type: image`, uma por vez.
-  3. Se o MCP falhar com `Flow has no '9:16' option` (a UI do Flow mudou), use `scripts/flow-cdp.mjs` (seção "Erros conhecidos").
+  3. Se o MCP falhar com `Flow has no '9:16' option` ou o lote do agente der timeout no botão `9:16` (a UI do Flow mudou), cancele a fila (`flow_cancel`) e use `scripts/flow-cdp.mjs` direto, uma imagem por vez (continua 0 créditos):
+     - `shot` para conferir: o seletor já costuma estar em Image · 9:16 · Nano Banana.
+     - Sem pessoa: `prompt "<texto>"` → `enviar`.
+     - Com a pessoa de referência: `botao "Add ingredients to the prompt box"` → `click` na miniatura da referência na lista → `click` em "Add to prompt" → `prompt "<texto>"` → `enviar`. Repita para cada imagem (a referência sai da caixa a cada envio). Confira com `shot` antes do primeiro `enviar`.
+     - Baixe com `flow_assets` (kind image) + `flow_download` pelos nomes que o Flow deu.
 - Baixe as imagens com `flow_download` para `assets/img/`.
 - Aplique o checklist de realismo. Reprovou → refaça com o defeito nomeado no prompt.
 - **Telas de celular, notebook ou TV:** gere a tela lisa e de cor sólida (ex.: "flat solid blue screen, no UI") e sobreponha a UI e o logo reais no HyperFrames (`references/montagem.md`).
@@ -156,6 +173,11 @@ Teste rápido: **"isso existe no mundo físico e a câmera filmaria?"** Se sim, 
   - Por padrão, sem música: o usuário põe um som em alta no próprio app.
   - Música do ElevenLabs (`compose_music`, `force_instrumental: true`) só com confirmação de custo.
 
+**UI sobre tela real** (foto com tela lisa):
+1. `node scripts/medir-tela.mjs assets/img/foto.jpg "#F2F6FF" 540 960` dá `left/top/width/height` da tela no quadro 1080×1920. Se a largura no topo, meio e base variar, o aparelho está inclinado: centralize logo/texto na tela em vez de cobri-la inteira.
+2. Monte `<div class="cam"><img class="ph" …><div id="ui" style="left/top/width/height medidos; border-radius ≈ 10% da largura"></div></div>` e anime o `.cam` (zoom de câmera até a tela, ex.: `scale 1 → 1.8` com `transformOrigin` no centro da tela). A UI é escrita no tamanho nativo da tela e cresce com o zoom.
+3. Fundo da UI transparente, a partir de ~30 px do topo (entalhe). Notificação e botões ficam dentro da tela.
+
 ### 6b. Transições (`references/transicoes.md`)
 - Toda troca de cena passa **através de algo** (luz, objeto ou movimento com blur). Corte seco parado e crossfade puro só como exceção.
 - **Obrigatório: uma transição a cada 3–5 s** (vídeo ÷ 4 ≈ quantidade; nunca menos de 4), marcadas na tabela de cenas (cena → transição → tempo do pico). Ritmo rápido, só texto e imagem: a cada ~3 s. Explicação narrada: a cada ~4–5 s, no tempo das palavras da voz. Referência medida em 4 vídeos virais: uma troca a cada 2,5–4,8 s. Ex.: 30 s → 7–10; 45 s → 9–15; 60 s → 12–20. Vídeo abaixo desse ritmo não está pronto.
@@ -189,6 +211,8 @@ Teste rápido: **"isso existe no mundo físico e a câmera filmaria?"** Se sim, 
 | Cliques do `flow-cdp.mjs` erram e prompts se juntam na caixa | A janela do Flow mudou de tamanho | Use `limpar`, `prompt "..."` e `enviar`, que clicam pelo aria-label, nunca por coordenadas |
 | `flow_*` dá timeout de CDP | Chrome do Flow aberto há dias e travado | Feche **só** o Chrome do perfil `~/.flow-mcp/chrome-profile` (procure pelo `--user-data-dir` na linha de comando) e chame `flow_status` de novo; se o usuário precisar, ele refaz o login |
 | `Flow has no '9:16' option` | A UI do Flow trocou os botões de proporção por um menu (8:1 … 9:16 … 1:1) | `node scripts/flow-cdp.mjs shot` → escolha 9:16 no menu com `click x y` → `prompt "<texto>"` → `click` no botão enviar → `flow_assets`/`flow_download` para baixar |
+| `flow_agent_images` falha com `locator.click: Timeout … radio '9:16'` | O painel do agente mudou | `flow_cancel` nos jobs da fila e gere uma a uma pelo `flow-cdp.mjs` (passo 4, item 3) |
+| Fundo some e aparece faixa escura na base | Foto deslocada com `y` maior que a sobra do `scale` | Com `transformOrigin` em Y₀, a base fica em `Y₀ + (1920−Y₀)·scale + y`: mantenha ≥ 1920 |
 | Jobs com erro presos na fila | Tentativas que falharam | `flow_cancel` neles |
 | `multiple_root_compositions` | Sobrou um `.html` extra na raiz do projeto | Mova os backups para fora da pasta do projeto |
 | Anel ou cursor aparece antes da hora | `fromTo` posterior renderizando cedo | `immediateRender: false` nos `fromTo` que começam depois |
@@ -201,7 +225,7 @@ Teste rápido: **"isso existe no mundo físico e a câmera filmaria?"** Se sim, 
 
 ## Arquivos
 
-- `references/nivel-minimo.md`: **o piso de qualidade**, prompt detalhado modelo para o usuário e fluxo da narração sincronizada. `assets/exemplos/`: os dois vídeos v8 de referência (vídeo 540×960, timeline `index.html`, narração em frases).
+- `references/nivel-minimo.md`: **o piso de qualidade**, prompt detalhado modelo para o usuário e fluxo da narração sincronizada. `assets/exemplos/`: os vídeos de referência (`gota-v2` é o modelo de ultrarrealismo) (vídeo 540×960, timeline `index.html`, narração em frases).
 - `references/paletas.md`: **a etapa principal.** Leis medidas de paletas que "encaixam", papéis de cada cor, modos, como fazer o Flow obedecer, CSS e erros.
 - `references/estilos.md`: 10 estilos visuais (nicho → estilo → paleta, tipografia, câmera, ritmo) e prompt modelo.
 - `references/texturas.md`: 8 texturas, regras, onde aplicar, como gerar no Flow ou sem IA, como animar.
@@ -212,3 +236,4 @@ Teste rápido: **"isso existe no mundo físico e a câmera filmaria?"** Se sim, 
 - `references/realismo.md`: fórmula de prompt foto-real, vocabulário, negativos, exemplos, prompts de movimento e checklist de realismo.
 - `references/montagem.md`: trechos HyperFrames prontos (foto Ken Burns, celular com UI, cursor+clique, chip, palavra fantasma, legendas, SFX com tempos de pico).
 - `scripts/flow-cdp.mjs`: controle direto do Flow via CDP (porta 9333) quando o MCP falha.
+- `scripts/medir-tela.mjs`: mede a tela lisa de um aparelho numa foto, no quadro do vídeo, para encaixar a UI.

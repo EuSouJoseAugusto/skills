@@ -1,0 +1,273 @@
+<!doctype html>
+<html lang="pt-BR" data-resolution="portrait" data-composition-variables='[{"id":"cta","type":"string","label":"CTA","default":"Comenta GOTA"}]'>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <style>
+      :root { --navy:#091925; --blue:#1A81FF; --light:#94A6F0; --coral:#FF8A6B; --off:#EAF1FF; --font:"Inter",sans-serif; --mono:"JetBrains Mono",monospace; }
+      * { margin:0; padding:0; box-sizing:border-box; }
+      html, body { width:1080px; height:1920px; overflow:hidden; background:#000; }
+      #root { position:relative; width:100%; height:100%; overflow:hidden; font-family:var(--font); color:#fff; background:#000; }
+      .scene { position:absolute; inset:0; overflow:hidden; }
+      .vwrap { position:absolute; inset:0; overflow:hidden; }
+      .vwrap video { position:absolute; left:0; top:0; width:1080px; height:1920px; object-fit:cover; }
+      .ph { position:absolute; left:0; top:0; width:1080px; height:1920px; object-fit:cover; }
+      .cam { position:absolute; left:0; top:0; width:1080px; height:1920px; }
+      .shT { position:absolute; inset:0; background:linear-gradient(180deg, rgba(5,10,16,.82) 0%, rgba(5,10,16,.35) 26%, rgba(5,10,16,0) 42%); }
+      .shB { position:absolute; inset:0; background:linear-gradient(0deg, rgba(5,10,16,.9) 0%, rgba(5,10,16,.55) 22%, rgba(5,10,16,0) 40%); }
+      .warm { position:absolute; inset:0; background:linear-gradient(160deg, rgba(255,170,90,.28), rgba(255,140,60,0) 55%); mix-blend-mode:soft-light; }
+      .w { display:inline-block; }
+      .big { position:absolute; left:120px; width:840px; font-weight:900; letter-spacing:-0.045em; line-height:1.04; text-shadow:0 4px 30px rgba(0,0,0,.55); }
+      #t1 { top:290px; font-size:112px; }
+      #t2 { top:1580px; font-size:64px; line-height:1.08; }
+      #t2 .hot { color:var(--coral); }
+      #s3 .dim { position:absolute; inset:0; background:rgba(6,12,20,.5); }
+      #t3a { top:560px; font-size:100px; }
+      #t3b { top:960px; font-size:112px; }
+      #strike { position:absolute; left:100px; top:645px; width:560px; height:12px; background:var(--coral); border-radius:6px; transform-origin:0 50%; }
+      #mk { position:absolute; left:90px; top:1048px; width:640px; height:128px; border-radius:22px; background:var(--coral); transform-origin:0 50%; }
+      #t3b .w { position:relative; z-index:2; }
+      #t3b .key { color:var(--navy); text-shadow:none; }
+      #s4 .dim { position:absolute; inset:0; background:radial-gradient(800px 700px at 50% 45%, rgba(4,10,18,.15), rgba(4,10,18,.55)); }
+      #brand { position:absolute; left:0; width:1080px; top:700px; text-align:center; font-family:"League Gothic",sans-serif; font-size:400px; line-height:1; letter-spacing:.02em; color:#fff; text-shadow:0 10px 60px rgba(0,0,0,.45); }
+      #brand .ch { display:inline-block; }
+      #tag { position:absolute; left:0; width:1080px; top:1140px; text-align:center; font-family:var(--mono); font-size:42px; letter-spacing:.14em; text-transform:uppercase; color:#fff; font-weight:700; text-shadow:0 2px 20px rgba(0,0,0,.6); }
+      #drop { position:absolute; left:480px; top:500px; width:120px; height:163px; filter:drop-shadow(0 8px 30px rgba(0,0,0,.35)); }
+      /* S5: tela real do celular (foto c3), retângulo medido 399,652 283x619 */
+      #ui { position:absolute; left:399px; top:652px; width:283px; height:619px; border-radius:30px; overflow:hidden; color:var(--navy); }
+      #ph-top { position:absolute; left:22px; top:40px; font-size:22px; font-weight:800; }
+      #ph-sub { position:absolute; left:22px; top:68px; font-family:var(--mono); font-size:10px; letter-spacing:.1em; color:#5b6b85; text-transform:uppercase; }
+      #ring { position:absolute; left:66px; top:104px; width:150px; height:150px; }
+      #cnt { position:absolute; left:0; width:283px; top:152px; text-align:center; font-size:46px; font-weight:900; letter-spacing:-0.04em; }
+      #cnt small { font-size:18px; color:#5b6b85; font-weight:700; }
+      #add { position:absolute; left:30px; width:223px; top:290px; height:56px; border-radius:28px; background:var(--blue); color:#fff; font-size:21px; font-weight:800; display:flex; align-items:center; justify-content:center; opacity:0; }
+      #list { position:absolute; left:20px; width:243px; top:372px; }
+      .row { height:44px; border-radius:13px; background:rgba(255,255,255,.75); margin-bottom:9px; display:flex; align-items:center; padding:0 14px; font-size:14px; font-weight:700; justify-content:space-between; }
+      #notif { position:absolute; left:10px; top:36px; width:263px; height:74px; border-radius:20px; background:rgba(255,255,255,.97); box-shadow:0 10px 24px rgba(9,25,37,.25); display:flex; align-items:center; gap:10px; padding:0 12px; opacity:0; z-index:5; }
+      #notif .ic { width:44px; height:44px; flex:none; border-radius:12px; background:var(--blue); display:flex; align-items:center; justify-content:center; }
+      #notif b { display:block; font-size:16px; font-weight:800; }
+      #notif span { font-size:12.5px; color:#5b6b85; font-weight:600; }
+      #tap { position:absolute; left:116px; top:293px; width:50px; height:50px; border-radius:50%; background:rgba(255,255,255,.55); border:3px solid #fff; opacity:0; z-index:6; }
+      #wk-l { position:absolute; left:120px; top:300px; font-family:var(--mono); font-size:40px; letter-spacing:.14em; text-transform:uppercase; color:#fff; opacity:.85; }
+      #wk-n { position:absolute; left:110px; top:350px; font-size:240px; font-weight:900; letter-spacing:-0.05em; color:var(--coral); font-variant-numeric:tabular-nums; text-shadow:0 6px 40px rgba(0,0,0,.4); }
+      #wk-s { position:absolute; left:100px; top:1400px; font-size:50px; font-weight:800; color:#fff; width:880px; }
+      #bars { position:absolute; left:100px; top:1490px; width:880px; height:280px; display:flex; align-items:flex-end; gap:20px; }
+      .bar { flex:1; border-radius:16px 16px 6px 6px; background:linear-gradient(180deg,rgba(26,129,255,.95),rgba(13,79,179,.95)); transform-origin:50% 100%; }
+      .bar.last { background:linear-gradient(180deg,var(--coral),#e0603f); }
+      #days { position:absolute; left:100px; top:1790px; width:880px; display:flex; gap:20px; font-family:var(--mono); font-size:28px; color:#fff; opacity:.8; }
+      #days i { flex:1; text-align:center; font-style:normal; }
+      #s7box { position:absolute; inset:0; }
+      #t7a { top:300px; font-size:124px; }
+      #t7b { top:300px; font-size:108px; opacity:0; }
+      /* S8: tela azul real (foto c6), centro ~553,820 */
+      #scr { position:absolute; left:400px; top:560px; width:310px; height:520px; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:18px; }
+      #lg-name { font-family:"League Gothic",sans-serif; font-size:140px; line-height:1; letter-spacing:.04em; color:#fff; }
+      #btn { position:absolute; left:210px; top:1400px; width:660px; height:150px; border-radius:75px; background:var(--blue); font-size:54px; font-weight:800; display:flex; align-items:center; justify-content:center; opacity:0; box-shadow:0 20px 60px rgba(26,129,255,.45); }
+      #tap8 { position:absolute; left:500px; top:1435px; width:80px; height:80px; border-radius:50%; background:rgba(255,255,255,.5); border:4px solid #fff; opacity:0; z-index:6; }
+      #star { position:absolute; left:340px; top:760px; width:400px; height:400px; opacity:0; z-index:40; pointer-events:none; }
+      #star polygon { fill:var(--coral); }
+      #flash { position:absolute; inset:0; background:#FFF6E8; opacity:0; z-index:41; }
+      #vig { position:absolute; inset:0; background:radial-gradient(120% 80% at 50% 50%, rgba(0,0,0,0) 55%, rgba(0,0,0,.45) 100%); pointer-events:none; z-index:45; }
+      #grain { position:absolute; inset:0; background:url("assets/img/grao.png"); mix-blend-mode:overlay; opacity:.11; pointer-events:none; z-index:50; }
+      #s2 { z-index:2; } #s3 { z-index:3; } #wc { z-index:4; } #s4 { z-index:5; } #s5 { z-index:6; } #s6 { z-index:7; } #wb { z-index:8; } #s7 { z-index:9; } #s8 { z-index:10; } #s1 { z-index:12; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="27" data-width="1080" data-height="1920">
+      <div id="s1" class="scene clip" data-start="0" data-duration="3.2" data-track-index="1">
+        <div id="cam1" class="cam"><img class="ph" src="assets/img/c1.jpg" alt=""></div>
+        <div class="warm"></div><div class="shT"></div>
+        <div id="t1" class="big" data-words="Você bebe menos água do que acha."></div>
+      </div>
+      <div id="s2" class="scene clip" data-start="2.7" data-duration="5.0" data-track-index="2">
+        <div id="cam2" class="cam"><img class="ph" src="assets/img/c2.jpg" alt=""></div>
+        <div class="shB"></div>
+        <div id="t2" class="big" data-words="Quase todo mundo termina o dia com *sede* e *cansaço*, e nem percebe."></div>
+      </div>
+      <div id="s3" class="scene clip" data-start="7.3" data-duration="3.6" data-track-index="3">
+        <div id="cam3" class="cam"><img class="ph" src="assets/img/c4.jpg" alt=""></div>
+        <div class="dim"></div>
+        <div id="t3a" class="big" data-words="Não é falta de *vontade*,"></div>
+        <div id="strike"></div>
+        <div id="mk"></div>
+        <div id="t3b" class="big" data-words="é falta de *lembrete.*"></div>
+      </div>
+      <div class="vwrap" id="wc"><video id="vc" class="clip" src="assets/vid/agua.mp4" muted playsinline data-start="10.5" data-duration="2.95" data-track-index="13"></video></div>
+      <div id="s4" class="scene clip" data-start="10.5" data-duration="2.9" data-track-index="4">
+        <div class="dim"></div>
+        <svg id="drop" viewBox="0 0 140 190"><path d="M70 6 C70 6 12 82 12 124 C12 158 38 184 70 184 C102 184 128 158 128 124 C128 82 70 6 70 6 Z" fill="#fff"/></svg>
+        <div id="brand">GOTA</div>
+        <div id="tag">aprende o seu ritmo</div>
+      </div>
+      <div id="s5" class="scene clip" data-start="12.4" data-duration="4.3" data-track-index="5">
+        <div id="cam5" class="cam">
+          <img class="ph" src="assets/img/c3.jpg" alt="">
+          <div id="ui">
+            <div id="ph-top">Hoje</div><div id="ph-sub">meta · 8 copos</div>
+            <svg id="ring" viewBox="0 0 340 340"><g transform="rotate(-90 170 170)"><circle cx="170" cy="170" r="150" fill="none" stroke="#D3DEF7" stroke-width="30"/><circle id="arc" cx="170" cy="170" r="150" fill="none" stroke="#1A81FF" stroke-width="30" stroke-linecap="round" stroke-dasharray="942" stroke-dashoffset="942"/></g></svg>
+            <div id="cnt"><span id="cn">0</span><small> / 8</small></div>
+            <div id="add">+ 1 copo</div>
+            <div id="list"><div class="row"><span>08:30</span><span>250 ml</span></div><div class="row"><span>10:15</span><span>250 ml</span></div><div class="row"><span>12:00</span><span>lembrete</span></div></div>
+            <div id="notif"><div class="ic"><svg width="20" height="27" viewBox="0 0 140 190"><path d="M70 6 C70 6 12 82 12 124 C12 158 38 184 70 184 C102 184 128 158 128 124 C128 82 70 6 70 6 Z" fill="#fff"/></svg></div><div><b>Hora de beber água</b><span>você está 2 copos atrás</span></div></div>
+            <div id="tap"></div>
+          </div>
+        </div>
+      </div>
+      <div id="s6" class="scene clip" data-start="16.3" data-duration="2.7" data-track-index="6">
+        <div id="cam6" class="cam"><img class="ph" src="assets/img/c5.jpg" alt=""></div>
+        <div class="warm"></div><div class="shT"></div><div class="shB"></div>
+        <div id="wk-l">sua semana</div>
+        <div id="wk-n">+0%</div>
+        <div id="wk-s">mais água, todos os dias</div>
+        <div id="bars"><div class="bar" style="height:100px"></div><div class="bar" style="height:132px"></div><div class="bar" style="height:126px"></div><div class="bar" style="height:180px"></div><div class="bar" style="height:206px"></div><div class="bar" style="height:236px"></div><div class="bar last" style="height:276px"></div></div>
+        <div id="days"><i>S</i><i>T</i><i>Q</i><i>Q</i><i>S</i><i>S</i><i>D</i></div>
+      </div>
+      <div class="vwrap" id="wb"><video id="vb" class="clip" src="assets/vid/b.mp4" muted playsinline data-start="18.65" data-duration="4.032" data-track-index="12"></video><div class="warm" style="background:linear-gradient(160deg, rgba(255,170,90,.45), rgba(255,140,60,.1) 70%)"></div></div>
+      <div id="s7" class="scene clip" data-start="18.65" data-duration="4.1" data-track-index="7">
+        <div id="s7box">
+          <div class="shT"></div>
+          <div id="t7a" class="big" data-words="Porque *energia* começa no copo."></div>
+          <div id="t7b" class="big" data-words="Baixe o *Gota* e comece hoje."></div>
+        </div>
+      </div>
+      <div id="s8" class="scene clip" data-start="22.55" data-duration="4.45" data-track-index="8">
+        <div id="cam8" class="cam">
+          <img class="ph" src="assets/img/c6.jpg" alt="">
+          <div id="scr"><svg id="logo" width="110" height="150" viewBox="0 0 140 190"><path d="M70 6 C70 6 12 82 12 124 C12 158 38 184 70 184 C102 184 128 158 128 124 C128 82 70 6 70 6 Z" fill="#fff"/></svg><div id="lg-name">GOTA</div></div>
+        </div>
+        <div id="btn" data-var-text="cta">Comenta GOTA</div>
+        <div id="tap8"></div>
+      </div>
+      <svg id="star" aria-hidden="true" viewBox="0 0 400 400" data-layout-allow-overflow><polygon points="400.0,200.0 285.0,222.8 373.2,300.0 262.2,262.2 300.0,373.2 222.8,285.0 200.0,400.0 177.2,285.0 100.0,373.2 137.8,262.2 26.8,300.0 115.0,222.8 0.0,200.0 115.0,177.2 26.8,100.0 137.8,137.8 100.0,26.8 177.2,115.0 200.0,0.0 222.8,115.0 300.0,26.8 262.2,137.8 373.2,100.0 285.0,177.2" /></svg>
+      <div id="flash" aria-hidden="true"></div>
+      <audio id="voz" class="clip" src="assets/vo/gota.mp3" data-start="0.4" data-duration="23.84" data-track-index="60" data-volume="1"></audio>
+      <audio id="agua" class="clip" src="assets/sfx/agua.mp3" data-start="10.5" data-duration="2.95" data-track-index="61" data-volume="0.35"></audio>
+      <audio id="sfx0" class="clip" src="assets/sfx/whoosh.mp3" data-start="2.45" data-duration="0.57" data-track-index="20" data-volume="0.3"></audio>
+      <audio id="sfx1" class="clip" src="assets/sfx/whoosh-short.mp3" data-start="8.65" data-duration="0.57" data-track-index="21" data-volume="0.22"></audio>
+      <audio id="sfx2" class="clip" src="assets/sfx/whoosh-short.mp3" data-start="9.5" data-duration="0.57" data-track-index="22" data-volume="0.25"></audio>
+      <audio id="sfx3" class="clip" src="assets/sfx/impact-bass-1.mp3" data-start="10.85" data-duration="2.1" data-track-index="23" data-volume="0.3"></audio>
+      <audio id="sfx4" class="clip" src="assets/sfx/whoosh.mp3" data-start="12.3" data-duration="0.57" data-track-index="24" data-volume="0.3"></audio>
+      <audio id="sfx5" class="clip" src="assets/sfx/notification.mp3" data-start="13.8" data-duration="2.4" data-track-index="25" data-volume="0.3"></audio>
+      <audio id="sfx6" class="clip" src="assets/sfx/impact-bass-1.mp3" data-start="14.78" data-duration="2.1" data-track-index="26" data-volume="0.22"></audio>
+      <audio id="sfx7" class="clip" src="assets/sfx/click.mp3" data-start="15.4" data-duration="0.37" data-track-index="27" data-volume="0.4"></audio>
+      <audio id="sfx8" class="clip" src="assets/sfx/whoosh-cinematic.mp3" data-start="15.85" data-duration="2.0" data-track-index="28" data-volume="0.25"></audio>
+      <audio id="sfx9" class="clip" src="assets/sfx/impact-bass-1.mp3" data-start="18.66" data-duration="2.1" data-track-index="29" data-volume="0.35"></audio>
+      <audio id="sfx10" class="clip" src="assets/sfx/whoosh.mp3" data-start="22.5" data-duration="0.57" data-track-index="30" data-volume="0.3"></audio>
+      <audio id="sfx11" class="clip" src="assets/sfx/pop.mp3" data-start="23.05" data-duration="0.72" data-track-index="31" data-volume="0.3"></audio>
+      <audio id="sfx12" class="clip" src="assets/sfx/click.mp3" data-start="25.0" data-duration="0.37" data-track-index="32" data-volume="0.5"></audio>
+      <div id="vig" aria-hidden="true"></div>
+      <div id="grain" aria-hidden="true"></div>
+    </div>
+    <script>
+      const $ = (id) => document.getElementById(id);
+      const A = (s) => gsap.utils.toArray(s);
+      // palavras: o texto vira spans; "*x*" marca destaque (determinístico, síncrono)
+      function words(id) {
+        const el = $(id); const out = [];
+        el.dataset.words.split(" ").forEach((w, i, arr) => {
+          const hot = w.startsWith("*") || w.endsWith("*"); const s = document.createElement("span");
+          s.className = "w" + (hot ? " hot key" : ""); s.textContent = w.replace(/\*/g, ""); el.appendChild(s);
+          if (i < arr.length - 1) el.appendChild(document.createTextNode(" ")); out.push(s);
+        });
+        return out;
+      }
+      const tl = gsap.timeline({ paused: true });
+      const at = (els, times, o = {}) => els.forEach((e, k) => tl.fromTo(e, { opacity: 0, y: o.y ?? 24, filter: "blur(10px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: o.d ?? 0.2, ease: "power3.out" }, times[k]));
+
+      // ===== S1 (0–3.2): foto real, push-in lento + título
+      tl.fromTo("#cam1", { scale: 1.0 }, { scale: 1.07, duration: 2.5, ease: "none", transformOrigin: "42% 40%" }, 0);
+      const w1 = words("t1"); at(w1, [0.45, 0.78, 1.2, 1.52, 1.86, 2.02, 2.18]);
+      tl.set(["#strike", "#mk"], { scaleX: 0 }, 0);
+      // transição 1 ZOOM ATRAVÉS (2.45–2.95)
+      tl.to("#t1", { scale: 9, filter: "blur(18px)", opacity: 0, duration: 0.5, ease: "power3.in", transformOrigin: "30% 45%" }, 2.45);
+      tl.to("#s1 > :not(#t1)", { scale: 1.5, opacity: 0, filter: "blur(14px)", duration: 0.5, ease: "power3.in" }, 2.5);
+
+      // ===== S2 (2.7–7.7): close no celular aceso; palavra a palavra
+      tl.fromTo("#cam2", { scale: 1.1, y: 0 }, { scale: 1.02, y: 0, duration: 5.0, ease: "power1.out", transformOrigin: "50% 60%" }, 2.7);
+      const w2 = words("t2"); at(w2, [2.88, 3.3, 3.62, 3.86, 4.34, 4.42, 4.66, 4.9, 5.3, 5.46, 6.18, 6.42, 6.66]);
+      tl.fromTo(A("#t2 .hot"), { scale: 1 }, { scale: 1.08, duration: 0.25, ease: "back.out(2)", yoyo: true, repeat: 1, immediateRender: false }, 5.0);
+      tl.to("#t2", { opacity: 0, filter: "blur(12px)", duration: 0.2 }, 7.2);
+
+      // ===== S3 (7.3–10.9): o copo intocado; risca "vontade", marca-texto em "lembrete"
+      tl.fromTo("#cam3", { scale: 1.0 }, { scale: 1.08, duration: 3.6, ease: "none", transformOrigin: "50% 45%" }, 7.3);
+      const w3a = words("t3a"); at(w3a, [7.46, 7.62, 7.78, 8.1, 8.26]);
+      tl.to("#strike", { scaleX: 1, duration: 0.3, ease: "power3.inOut" }, 8.6);
+      tl.to(["#t3a", "#strike"], { opacity: 0.35, duration: 0.2 }, 8.95);
+      const w3b = words("t3b"); at(w3b, [8.98, 9.14, 9.46]);
+      // transição 3 MARCA-TEXTO (9.5)
+      tl.fromTo(w3b[3], { opacity: 0 }, { opacity: 1, duration: 0.01 }, 9.9);
+      tl.to("#mk", { scaleX: 1, duration: 0.28, ease: "power3.inOut" }, 9.52);
+      tl.fromTo(w3b[3], { clipPath: "inset(0px 100% 0px 0px)" }, { clipPath: "inset(0px 0% 0px 0px)", duration: 0.28, ease: "power3.inOut", immediateRender: false }, 9.62);
+      tl.to(["#t3a", "#strike", "#t3b", "#mk"], { opacity: 0, filter: "blur(10px)", duration: 0.2 }, 10.6);
+
+      // ===== S4 (10.5–13.4): água real caindo no copo + GOTA
+      tl.fromTo("#wc", { scale: 1.12 }, { scale: 1.0, duration: 2.9, ease: "power2.out" }, 10.5);
+      tl.fromTo("#drop", { opacity: 0, y: -700 }, { opacity: 1, y: 0, duration: 0.35, ease: "power2.in" }, 10.55);
+      // transição 4 LETRAS CAEM (10.72)
+      (() => { const b = $("brand"); b.innerHTML = [...b.textContent].map((c) => '<span class="ch">' + c + "</span>").join(""); })();
+      tl.fromTo("#brand .ch", { opacity: 0, y: -420, filter: "blur(14px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.45, ease: "back.out(2)", stagger: 0.06 }, 10.72);
+      tl.fromTo("#tag", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.3, ease: "expo.out" }, 11.5);
+
+      // ===== S5 (12.4–16.7): mesa vista de cima; a câmera desce até a tela real e o app vive nela
+      tl.set("#s5", { clipPath: "circle(0px at 540px 960px)" }, 12.39);
+      // transição 5 PORTAL CIRCULAR (12.4–13.2)
+      tl.to("#s5", { clipPath: "circle(300px at 540px 960px)", duration: 0.28, ease: "back.out(1.6)" }, 12.4);
+      tl.to("#s5", { clipPath: "circle(1500px at 540px 960px)", duration: 0.4, ease: "power3.in" }, 12.85);
+      tl.fromTo("#cam5", { scale: 1.0 }, { scale: 1.78, duration: 1.3, ease: "power2.inOut", transformOrigin: "540px 961px" }, 12.45);
+      tl.to("#cam5", { scale: 1.86, duration: 2.95, ease: "none" }, 13.75);
+      // transição 6 POP DE CARTÃO (13.85): notificação na tela do celular
+      tl.fromTo("#notif", { opacity: 0, scale: 0.3, rotation: -6 }, { opacity: 1, scale: 1, rotation: 0, duration: 0.5, ease: "back.out(1.8)", immediateRender: false }, 13.85);
+      tl.to("#notif", { opacity: 0, y: -40, duration: 0.25, ease: "power2.in" }, 14.65);
+      // transição 7 QUEDA COM QUIQUE (14.45)
+      tl.fromTo("#add", { opacity: 1, y: -560 }, { opacity: 1, y: 0, duration: 0.36, ease: "power2.in", immediateRender: false }, 14.45);
+      tl.to("#add", { scaleY: 0.78, scaleX: 1.08, transformOrigin: "50% 100%", duration: 0.08, ease: "power2.out" }, 14.81);
+      tl.to("#add", { scaleY: 1, scaleX: 1, y: -17, duration: 0.14, ease: "power2.out" }, 14.89);
+      tl.to("#add", { y: 0, duration: 0.16, ease: "bounce.out" }, 15.03);
+      // toque do dedo (15.4)
+      tl.fromTo("#tap", { opacity: 0.9, scale: 0.4 }, { opacity: 0, scale: 1.6, duration: 0.45, ease: "power2.out", immediateRender: false }, 15.4);
+      tl.to("#add", { scale: 0.94, duration: 0.07 }, 15.4);
+      tl.to("#add", { scale: 1, backgroundColor: "#FF8A6B", color: "#091925", duration: 0.25, ease: "back.out(2.4)" }, 15.47);
+      tl.to("#arc", { strokeDashoffset: 942 - 942 / 8, duration: 0.45, ease: "power3.out" }, 15.45);
+      const cn = { v: 0 }; tl.to(cn, { v: 1, duration: 0.2, ease: "none", onUpdate: () => { $("cn").textContent = Math.round(cn.v); } }, 15.5);
+
+      // ===== S6 (16.3–19): ele sorri lendo o app; a semana
+      // transição 8 ESTRELA QUE VARRE (15.95–16.65)
+      tl.fromTo("#star", { opacity: 1, x: -600, y: 900, scale: 0.3, rotation: 0 }, { opacity: 1, x: 0, y: 0, scale: 7, rotation: 140, duration: 0.32, ease: "power3.in", immediateRender: false }, 15.95);
+      tl.to("#star", { x: 900, y: -1300, scale: 7.5, rotation: 230, duration: 0.36, ease: "power3.out" }, 16.3);
+      tl.set("#star", { opacity: 0 }, 16.67);
+      tl.fromTo("#cam6", { scale: 1.1 }, { scale: 1.02, duration: 2.7, ease: "power2.out", transformOrigin: "65% 35%" }, 16.3);
+      tl.fromTo("#wk-l", { opacity: 0 }, { opacity: 0.85, duration: 0.2 }, 16.45);
+      tl.fromTo(A(".bar"), { scaleY: 0 }, { scaleY: 1, duration: 0.5, stagger: 0.1, ease: "expo.out" }, 16.5);
+      const wk = { v: 0 }; tl.fromTo(wk, { v: 0 }, { v: 38, duration: 1.4, ease: "power3.out", onUpdate: () => { $("wk-n").textContent = "+" + Math.round(wk.v) + "%"; }, immediateRender: false }, 16.7);
+      tl.fromTo(["#wk-s", "#days"], { opacity: 0 }, { opacity: 1, duration: 0.3, stagger: 0.1 }, 16.9);
+
+      // ===== S7 (18.65–22.75): clipe B (ele bebe) + frase
+      // transição 9 CORTE + PUNCH (18.65)
+      tl.set("#flash", { opacity: 0.85 }, 18.65);
+      tl.set("#flash", { opacity: 0 }, 18.69);
+      tl.fromTo(["#s7box", "#wb"], { scale: 1.14 }, { scale: 1, duration: 0.32, ease: "power3.out", immediateRender: false }, 18.65);
+      const w7a = words("t7a"); at(w7a, [19.1, 19.6, 20.22, 20.46]);
+      tl.to("#t7a", { opacity: 0, filter: "blur(10px)", duration: 0.2 }, 20.85);
+      const w7b = words("t7b"); w7b.forEach((e) => tl.set(e, { opacity: 0 }, 0));
+      tl.set("#t7b", { opacity: 1 }, 20.9);
+      at(w7b, [21.06, 21.46, 21.54, 22.02, 22.18]);
+
+      // ===== S8 (22.55–27): celular-herói na pedra molhada, marca na tela real
+      // transição 10 WHIP (22.5–23.0)
+      tl.to(["#s7box", "#wb"], { x: -1200, scaleX: 1.25, filter: "blur(16px)", duration: 0.24, ease: "power3.in" }, 22.5);
+      tl.fromTo("#s8 > *", { x: 1200, filter: "blur(18px)" }, { x: 0, filter: "blur(0px)", duration: 0.36, ease: "power3.out", immediateRender: false }, 22.56);
+      tl.fromTo("#cam8", { scale: 1.08 }, { scale: 1.0, duration: 4.4, ease: "power1.out", transformOrigin: "51% 43%" }, 22.56);
+      tl.fromTo("#logo", { opacity: 0, scale: 0.5 }, { opacity: 1, scale: 1, duration: 0.5, ease: "back.out(1.8)", immediateRender: false }, 22.9);
+      tl.fromTo("#lg-name", { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.4, ease: "expo.out" }, 23.1);
+      tl.fromTo("#btn", { opacity: 0, scaleX: 0.2 }, { opacity: 1, scaleX: 1, duration: 0.55, ease: "expo.out" }, 23.05);
+      tl.fromTo("#tap8", { opacity: 0.9, scale: 0.4 }, { opacity: 0, scale: 1.8, duration: 0.5, ease: "power2.out", immediateRender: false }, 24.98);
+      tl.to("#btn", { scale: 0.94, duration: 0.07 }, 24.98);
+      tl.to("#btn", { scale: 1, backgroundColor: "#FF8A6B", color: "#091925", duration: 0.3, ease: "back.out(2.4)" }, 25.05);
+
+      window.__timelines = window.__timelines || {};
+      window.__timelines["main"] = tl;
+      tl.seek(0);
+    </script>
+  </body>
+</html>
