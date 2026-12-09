@@ -1,0 +1,243 @@
+<!doctype html>
+<html lang="pt-BR" data-resolution="portrait">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <style>
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1080px; height: 1920px; overflow: hidden; background: #091625; }
+      #root { position: relative; width: 100%; height: 100%; overflow: hidden; font-family: "Inter", sans-serif; }
+      .slot { position: absolute; inset: 0; overflow: hidden; }
+      .A, .B { position: absolute; inset: 0; overflow: hidden; }
+      .A { background: radial-gradient(110% 70% at 50% 35%, #133a73 0%, #091625 65%); }
+      .B { background: linear-gradient(180deg, #F2F5FF, #C9D6FF); }
+      .grid { position: absolute; inset: 0; background-image: linear-gradient(rgba(201,214,255,.06) 2px, transparent 2px), linear-gradient(90deg, rgba(201,214,255,.06) 2px, transparent 2px); background-size: 72px 72px; }
+      .ttl { position: absolute; left: 0; width: 1080px; top: 640px; text-align: center; font-family: "League Gothic", sans-serif; font-size: 330px; line-height: .9; }
+      .A .ttl { color: #E6ECFF; text-shadow: 0 6px 0 #3D7BFF, 0 12px 0 #2657C4, 0 30px 40px rgba(0,0,0,.5); }
+      .B .ttl { color: #091625; }
+      .chip { position: absolute; left: 390px; width: 300px; top: 980px; height: 84px; border-radius: 42px; text-align: center; line-height: 84px; font-weight: 900; font-size: 40px; }
+      .am { background: #FFB054; color: #091625; } .bl { background: #3D7BFF; color: #fff; }
+      .pill { position: absolute; left: 300px; width: 480px; height: 76px; border-radius: 38px; background: rgba(201,214,255,.14); border: 2px solid rgba(201,214,255,.35); color: #E6ECFF; font-weight: 700; font-size: 34px; text-align: center; line-height: 72px; }
+      .p1 { top: 1140px; } .p2 { top: 1240px; } .p3 { top: 1340px; }
+      .under { position: absolute; left: 240px; width: 600px; top: 940px; height: 10px; border-radius: 5px; background: #FFB054; transform-origin: 50% 50%; opacity: 0; }
+      .white { position: absolute; inset: 0; background: #fff; opacity: 0; }
+      .beam { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; background: linear-gradient(90deg, rgba(61,123,255,0) 0%, #3D7BFF 30%, #9DB6FF 50%, #3D7BFF 70%, rgba(61,123,255,0) 100%); opacity: 0; }
+      .iris { position: absolute; left: 440px; top: 860px; width: 200px; height: 200px; border-radius: 50%; background: radial-gradient(circle, #F2F5FF 55%, rgba(242,245,255,0) 72%); opacity: 0; }
+      .morph { position: absolute; inset: 0; background: #1b4a8f; opacity: 0; }
+      .line { position: absolute; left: 538px; top: 760px; width: 4px; height: 400px; background: #FFB054; opacity: 0; }
+      .gl { position: absolute; left: 0; width: 1080px; top: 640px; text-align: center; font-family: "League Gothic", sans-serif; font-size: 330px; line-height: .9; opacity: 0; mix-blend-mode: screen; }
+      .gr { color: #ff3b5c; } .gc { color: #3dd6ff; }
+      .card { position: absolute; left: 290px; top: 760px; width: 500px; height: 320px; border-radius: 34px; background: #fff; box-shadow: 0 30px 60px rgba(0,0,0,.35); opacity: 0; padding: 40px; }
+      .card i { display: block; height: 26px; border-radius: 13px; background: #C9D6FF; margin-bottom: 26px; }
+      .card i:first-child { width: 60%; background: #3D7BFF; }
+      .lbl { position: absolute; left: 0; width: 1080px; top: 1640px; text-align: center; }
+      .lbl span { display: inline-block; padding: 14px 28px; border-radius: 30px; background: rgba(9,22,37,.82); font-family: "JetBrains Mono", monospace; font-size: 30px; letter-spacing: .12em; color: #FFB054; }
+      #grain { position: absolute; inset: 0; background: url("assets/grao.png"); mix-blend-mode: overlay; opacity: .08; pointer-events: none; z-index: 50; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="18.0" data-width="1080" data-height="1920">
+      <div id="s0" class="slot clip" data-start="0.0" data-duration="1.5" data-track-index="1" data-track-kind="graphics">
+        <div class="B" id="b0" data-layout-allow-overlap data-layout-allow-occlusion><div class="ttl">DEPOIS</div><div class="chip bl">cena B</div><div class="under" id="u0"></div></div>
+        <div class="A" id="a0" data-layout-allow-overlap data-layout-allow-occlusion><div class="grid"></div><div class="ttl">ANTES</div><div class="chip am">cena A</div>
+        <div class="pill p1">ponto um</div><div class="pill p2">ponto dois</div><div class="pill p3">ponto três</div></div>
+        <div class="white" id="w0"></div>
+        <div class="lbl"><span>TRANSIÇÃO 01 · BLOOM BRANCO</span></div>
+      </div>
+      <div id="s1" class="slot clip" data-start="1.5" data-duration="1.5" data-track-index="1" data-track-kind="graphics">
+        <div class="B" id="b1" data-layout-allow-overlap data-layout-allow-occlusion><div class="ttl">DEPOIS</div><div class="chip bl">cena B</div><div class="under" id="u1"></div></div>
+        <div class="A" id="a1" data-layout-allow-overlap data-layout-allow-occlusion><div class="grid"></div><div class="ttl">ANTES</div><div class="chip am">cena A</div>
+        <div class="pill p1">ponto um</div><div class="pill p2">ponto dois</div><div class="pill p3">ponto três</div></div>
+        <div class="beam" id="bm1"></div>
+        <div class="lbl"><span>TRANSIÇÃO 02 · FEIXE DE LUZ</span></div>
+      </div>
+      <div id="s2" class="slot clip" data-start="3.0" data-duration="1.5" data-track-index="1" data-track-kind="graphics">
+        <div class="B" id="b2" data-layout-allow-overlap data-layout-allow-occlusion><div class="ttl">DEPOIS</div><div class="chip bl">cena B</div><div class="under" id="u2"></div></div>
+        <div class="A" id="a2" data-layout-allow-overlap data-layout-allow-occlusion><div class="grid"></div><div class="ttl">ANTES</div><div class="chip am">cena A</div>
+        <div class="pill p1">ponto um</div><div class="pill p2">ponto dois</div><div class="pill p3">ponto três</div></div>
+        
+        <div class="lbl"><span>TRANSIÇÃO 03 · WHIP COM BLUR</span></div>
+      </div>
+      <div id="s3" class="slot clip" data-start="4.5" data-duration="1.5" data-track-index="1" data-track-kind="graphics">
+        <div class="B" id="b3" data-layout-allow-overlap data-layout-allow-occlusion><div class="ttl">DEPOIS</div><div class="chip bl">cena B</div><div class="under" id="u3"></div></div>
+        <div class="A" id="a3" data-layout-allow-overlap data-layout-allow-occlusion><div class="grid"></div><div class="ttl">ANTES</div><div class="chip am">cena A</div>
+        <div class="pill p1">ponto um</div><div class="pill p2">ponto dois</div><div class="pill p3">ponto três</div></div>
+        
+        <div class="lbl"><span>TRANSIÇÃO 04 · ZOOM ATRAVÉS</span></div>
+      </div>
+      <div id="s4" class="slot clip" data-start="6.0" data-duration="1.5" data-track-index="1" data-track-kind="graphics">
+        <div class="B" id="b4" data-layout-allow-overlap data-layout-allow-occlusion><div class="ttl">DEPOIS</div><div class="chip bl">cena B</div><div class="under" id="u4"></div></div>
+        <div class="A" id="a4" data-layout-allow-overlap data-layout-allow-occlusion><div class="grid"></div><div class="ttl">ANTES</div><div class="chip am">cena A</div>
+        <div class="pill p1">ponto um</div><div class="pill p2">ponto dois</div><div class="pill p3">ponto três</div></div>
+        <div class="iris" id="ir4"></div>
+        <div class="lbl"><span>TRANSIÇÃO 05 · ÍRIS SUAVE</span></div>
+      </div>
+      <div id="s5" class="slot clip" data-start="7.5" data-duration="1.5" data-track-index="1" data-track-kind="graphics">
+        <div class="B" id="b5" data-layout-allow-overlap data-layout-allow-occlusion><div class="ttl">DEPOIS</div><div class="chip bl">cena B</div><div class="under" id="u5"></div></div>
+        <div class="A" id="a5" data-layout-allow-overlap data-layout-allow-occlusion><div class="grid"></div><div class="ttl">ANTES</div><div class="chip am">cena A</div>
+        <div class="pill p1">ponto um</div><div class="pill p2">ponto dois</div><div class="pill p3">ponto três</div></div>
+        
+        <div class="lbl"><span>TRANSIÇÃO 06 · DISSOLVE COM DESFOQUE</span></div>
+      </div>
+      <div id="s6" class="slot clip" data-start="9.0" data-duration="1.5" data-track-index="1" data-track-kind="graphics">
+        <div class="B" id="b6" data-layout-allow-overlap data-layout-allow-occlusion><div class="ttl">DEPOIS</div><div class="chip bl">cena B</div><div class="under" id="u6"></div></div>
+        <div class="A" id="a6" data-layout-allow-overlap data-layout-allow-occlusion><div class="grid"></div><div class="ttl">ANTES</div><div class="chip am">cena A</div>
+        <div class="pill p1">ponto um</div><div class="pill p2">ponto dois</div><div class="pill p3">ponto três</div></div>
+        <div class="morph" id="mo6"></div>
+        <div class="lbl"><span>TRANSIÇÃO 07 · MORPH DE FORMA</span></div>
+      </div>
+      <div id="s7" class="slot clip" data-start="10.5" data-duration="1.5" data-track-index="1" data-track-kind="graphics">
+        <div class="B" id="b7" data-layout-allow-overlap data-layout-allow-occlusion><div class="ttl">DEPOIS</div><div class="chip bl">cena B</div><div class="under" id="u7"></div></div>
+        <div class="A" id="a7" data-layout-allow-overlap data-layout-allow-occlusion><div class="grid"></div><div class="ttl">ANTES</div><div class="chip am">cena A</div>
+        <div class="pill p1">ponto um</div><div class="pill p2">ponto dois</div><div class="pill p3">ponto três</div></div>
+        <div class="line" id="ln7"></div>
+        <div class="lbl"><span>TRANSIÇÃO 08 · SAÍDA DE OBJETOS + LINHA</span></div>
+      </div>
+      <div id="s8" class="slot clip" data-start="12.0" data-duration="1.5" data-track-index="1" data-track-kind="graphics">
+        <div class="B" id="b8" data-layout-allow-overlap data-layout-allow-occlusion><div class="ttl">DEPOIS</div><div class="chip bl">cena B</div><div class="under" id="u8"></div></div>
+        <div class="A" id="a8" data-layout-allow-overlap data-layout-allow-occlusion><div class="grid"></div><div class="ttl">ANTES</div><div class="chip am">cena A</div>
+        <div class="pill p1">ponto um</div><div class="pill p2">ponto dois</div><div class="pill p3">ponto três</div></div>
+        <div class="gl gr" id="gr8" data-layout-allow-overlap>ANTES</div><div class="gl gc" id="gc8" data-layout-allow-overlap>ANTES</div>
+        <div class="lbl"><span>TRANSIÇÃO 09 · GLITCH RGB</span></div>
+      </div>
+      <div id="s9" class="slot clip" data-start="13.5" data-duration="1.5" data-track-index="1" data-track-kind="graphics">
+        <div class="B" id="b9" data-layout-allow-overlap data-layout-allow-occlusion><div class="ttl">DEPOIS</div><div class="chip bl">cena B</div><div class="under" id="u9"></div></div>
+        <div class="A" id="a9" data-layout-allow-overlap data-layout-allow-occlusion><div class="grid"></div><div class="ttl">ANTES</div><div class="chip am">cena A</div>
+        <div class="pill p1">ponto um</div><div class="pill p2">ponto dois</div><div class="pill p3">ponto três</div></div>
+        <div class="white" id="w9"></div>
+        <div class="lbl"><span>TRANSIÇÃO 10 · CORTE NO BEAT + PUNCH</span></div>
+      </div>
+      <div id="s10" class="slot clip" data-start="15.0" data-duration="1.5" data-track-index="1" data-track-kind="graphics">
+        <div class="B" id="b10" data-layout-allow-overlap data-layout-allow-occlusion><div class="ttl">DEPOIS</div><div class="chip bl">cena B</div><div class="under" id="u10"></div></div>
+        <div class="A" id="a10" data-layout-allow-overlap data-layout-allow-occlusion><div class="grid"></div><div class="ttl">ANTES</div><div class="chip am">cena A</div>
+        <div class="pill p1">ponto um</div><div class="pill p2">ponto dois</div><div class="pill p3">ponto três</div></div>
+        <div class="card" id="cd10_0"><i></i><i></i><i></i></div><div class="card" id="cd10_1"><i></i><i></i><i></i></div><div class="card" id="cd10_2"><i></i><i></i><i></i></div><div class="card" id="cd10_3"><i></i><i></i><i></i></div><div class="card" id="cd10_4"><i></i><i></i><i></i></div><div class="card" id="cd10_5"><i></i><i></i><i></i></div>
+        <div class="lbl"><span>TRANSIÇÃO 11 · CARTÕES EM PROFUNDIDADE</span></div>
+      </div>
+      <div id="s11" class="slot clip" data-start="16.5" data-duration="1.5" data-track-index="1" data-track-kind="graphics">
+        <div class="B" id="b11" data-layout-allow-overlap data-layout-allow-occlusion><div class="ttl">DEPOIS</div><div class="chip bl">cena B</div><div class="under" id="u11"></div></div>
+        <div class="A" id="a11" data-layout-allow-overlap data-layout-allow-occlusion><div class="grid"></div><div class="ttl">ANTES</div><div class="chip am">cena A</div>
+        <div class="pill p1">ponto um</div><div class="pill p2">ponto dois</div><div class="pill p3">ponto três</div></div>
+        
+        <div class="lbl"><span>TRANSIÇÃO 12 · PUSH VERTICAL</span></div>
+      </div>
+      <div id="grain" aria-hidden="true"></div>
+    </div>
+    <script>
+      const tl = gsap.timeline({ paused: true });
+      const T = (i) => i * 1.5;
+      // entrada leve da cena A e B (todas): títulos já no quadro
+      for (let i = 0; i < 12; i++) tl.fromTo("#a" + i + " .ttl", { scale: 1.04 }, { scale: 1, duration: 0.5, ease: "power2.out" }, T(i));
+      let i, t;
+
+      // 01 bloom branco: cena estoura em luz e a próxima nasce da luz com zoom
+      i = 0; t = T(i);
+      tl.to("#a0", { scale: 1.18, filter: "blur(18px) brightness(2.2)", duration: 0.32, ease: "power2.in" }, t + 0.45);
+      tl.fromTo("#w0", { opacity: 0 }, { opacity: 1, duration: 0.25, ease: "power2.in" }, t + 0.52);
+      tl.set("#a0", { opacity: 0 }, t + 0.78);
+      tl.fromTo("#b0", { scale: 1.2, filter: "blur(20px)" }, { scale: 1, filter: "blur(0px)", duration: 0.5, ease: "power3.out" }, t + 0.78);
+      tl.to("#w0", { opacity: 0, duration: 0.35, ease: "power2.out" }, t + 0.8);
+
+      // 02 feixe de luz: linha vertical nasce no centro e abre até virar a próxima cena
+      i = 1; t = T(i);
+      tl.set("#b1", { clipPath: "inset(0px 540px 0px 540px)" }, t);
+      tl.fromTo("#bm1", { opacity: 0, scaleX: 0.02, scaleY: 0 }, { opacity: 1, scaleY: 1, duration: 0.2, ease: "power3.out" }, t + 0.45);
+      tl.to("#bm1", { scaleX: 0.3, duration: 0.15, ease: "power2.in" }, t + 0.62);
+      tl.to("#b1", { clipPath: "inset(0px 0px 0px 0px)", duration: 0.32, ease: "power3.inOut" }, t + 0.7);
+      tl.to("#bm1", { scaleX: 1.3, opacity: 0, duration: 0.32, ease: "power3.inOut" }, t + 0.7);
+      tl.to("#a1", { opacity: 0, duration: 0.01 }, t + 1.02);
+      tl.fromTo("#b1 .ttl", { y: 60, opacity: 0 }, { y: 0, opacity: 1, duration: 0.35, ease: "power3.out" }, t + 0.85);
+
+      // 03 whip com blur: a cena sai rápida pra esquerda, a próxima entra esticada e desfocada
+      i = 2; t = T(i);
+      tl.to("#a2", { x: -1200, scaleX: 1.25, filter: "blur(16px)", duration: 0.24, ease: "power3.in" }, t + 0.5);
+      tl.fromTo("#b2", { x: 1200, scaleX: 1.3, filter: "blur(18px)" }, { x: 0, scaleX: 1, filter: "blur(0px)", duration: 0.36, ease: "power3.out" }, t + 0.68);
+
+      // 04 zoom através: o título cresce e passa pela câmera, revelando a próxima cena
+      i = 3; t = T(i);
+      tl.to("#a3 .ttl", { scale: 14, duration: 0.42, ease: "power3.in", transformOrigin: "50% 45%" }, t + 0.45);
+      tl.to(["#a3 .grid", "#a3 .chip", "#a3 .pill"], { opacity: 0, duration: 0.15 }, t + 0.45);
+      tl.set("#a3", { background: "transparent" }, t + 0.72);
+      tl.to("#a3 .ttl", { opacity: 0, duration: 0.12 }, t + 0.8);
+      tl.fromTo("#b3", { scale: 1.35 }, { scale: 1, duration: 0.5, ease: "power3.out" }, t + 0.72);
+
+      // 05 íris suave: um ponto de luz se expande até virar a próxima cena
+      i = 4; t = T(i);
+      tl.set("#b4", { opacity: 0 }, t);
+      tl.fromTo("#ir4", { opacity: 0, scale: 0.05 }, { opacity: 1, scale: 0.4, duration: 0.15, ease: "power2.out" }, t + 0.42);
+      tl.to("#ir4", { scale: 16, duration: 0.38, ease: "power2.in" }, t + 0.57);
+      tl.set("#b4", { opacity: 1 }, t + 0.95);
+      tl.set(["#a4", "#ir4"], { opacity: 0 }, t + 0.95);
+      tl.fromTo("#b4 .ttl", { scale: 0.9, opacity: 0, filter: "blur(10px)" }, { scale: 1, opacity: 1, filter: "blur(0px)", duration: 0.35, ease: "power3.out" }, t + 0.95);
+
+      // 06 dissolve com desfoque: uma cena desfoca e some enquanto a outra entra focando
+      i = 5; t = T(i);
+      tl.to("#a5", { filter: "blur(22px)", opacity: 0, scale: 0.94, duration: 0.45, ease: "power2.inOut" }, t + 0.45);
+      tl.fromTo("#b5", { filter: "blur(22px)", scale: 1.06 }, { filter: "blur(0px)", scale: 1, duration: 0.5, ease: "power2.out" }, t + 0.6);
+
+      // 07 morph de forma: a cena encolhe para um círculo âmbar, quica e expande como a próxima
+      i = 6; t = T(i);
+      tl.set("#b6", { clipPath: "circle(0px at 540px 960px)" }, t);
+      tl.set("#a6", { clipPath: "circle(1300px at 540px 960px)" }, t);
+      tl.to("#a6", { clipPath: "circle(70px at 540px 960px)", duration: 0.3, ease: "power3.in" }, t + 0.4);
+      tl.fromTo("#mo6", { opacity: 0, clipPath: "circle(70px at 540px 960px)", backgroundColor: "#1b4a8f" }, { opacity: 1, backgroundColor: "#FFB054", duration: 0.12 }, t + 0.66);
+      tl.to("#mo6", { clipPath: "circle(90px at 540px 960px)", duration: 0.1, ease: "power2.out" }, t + 0.78);
+      tl.to("#mo6", { clipPath: "circle(60px at 540px 960px)", backgroundColor: "#F2F5FF", duration: 0.08, ease: "power2.in" }, t + 0.88);
+      tl.set("#a6", { opacity: 0 }, t + 0.78);
+      tl.fromTo("#b6", { clipPath: "circle(60px at 540px 960px)" }, { clipPath: "circle(1200px at 540px 960px)", duration: 0.34, ease: "power2.inOut", immediateRender: false }, t + 0.94);
+      tl.to("#mo6", { opacity: 0, duration: 0.05 }, t + 1.0);
+
+      // 08 saída de objetos + linha: os itens voam girando, sobra uma linha que vira o sublinhado da próxima
+      i = 7; t = T(i);
+      ["p1", "p2", "p3"].forEach((p, k) => tl.to("#a7 ." + p, { x: 700 + k * 60, y: 520, rotation: 55 + k * 12, duration: 0.32, ease: "power3.in" }, t + 0.38 + k * 0.05));
+      tl.to(["#a7 .ttl", "#a7 .chip"], { opacity: 0, y: -30, duration: 0.2, ease: "power2.in" }, t + 0.42);
+      tl.fromTo("#ln7", { opacity: 1, scaleY: 0 }, { scaleY: 1, duration: 0.18, ease: "power3.out" }, t + 0.6);
+      tl.to("#ln7", { rotation: 90, duration: 0.18, ease: "power2.inOut" }, t + 0.78);
+      tl.set("#a7", { opacity: 0 }, t + 0.96);
+      tl.set("#ln7", { opacity: 0 }, t + 0.96);
+      tl.fromTo("#u7", { opacity: 1, scaleX: 0.66 }, { scaleX: 1, duration: 0.3, ease: "power3.out" }, t + 0.96);
+      tl.fromTo("#b7 .ttl", { y: 80, opacity: 0 }, { y: 0, opacity: 1, duration: 0.3, ease: "power3.out" }, t + 0.96);
+      tl.set("#b7", { opacity: 0 }, t);
+      tl.set("#b7", { opacity: 1 }, t + 0.96);
+
+      // 09 glitch RGB: o título se divide em vermelho/ciano, fatia e corta seco pra próxima
+      i = 8; t = T(i);
+      const gx = [[-18, 14], [22, -20], [-8, 26], [30, -12], [-26, 8], [12, -30]];
+      tl.set(["#gr8", "#gc8"], { opacity: 1 }, t + 0.5);
+      gx.forEach((g, k) => {
+        tl.set("#gr8", { x: g[0], clipPath: "inset(" + (k * 37 % 60) + "% 0 " + (30 - k * 11 % 30) + "% 0)" }, t + 0.5 + k * 0.04);
+        tl.set("#gc8", { x: g[1], clipPath: "inset(" + (k * 23 % 50) + "% 0 " + (k * 17 % 40) + "% 0)" }, t + 0.5 + k * 0.04);
+        tl.set("#a8", { x: k % 2 ? 10 : -10 }, t + 0.5 + k * 0.04);
+      });
+      tl.set(["#a8", "#gr8", "#gc8"], { opacity: 0 }, t + 0.75);
+      tl.fromTo("#b8", { x: -14 }, { x: 0, duration: 0.08, ease: "steps(2)" }, t + 0.75);
+
+      // 10 corte no beat + punch: corte seco com flash de 1 frame e a nova cena "batendo" de perto
+      i = 9; t = T(i);
+      tl.to("#a9 .ttl", { scale: 1.06, duration: 0.25, ease: "power2.in" }, t + 0.45);
+      tl.set("#a9", { opacity: 0 }, t + 0.7);
+      tl.set("#w9", { opacity: 0.85 }, t + 0.7);
+      tl.set("#w9", { opacity: 0 }, t + 0.74);
+      tl.fromTo("#b9", { scale: 1.14 }, { scale: 1, duration: 0.32, ease: "power3.out" }, t + 0.7);
+
+      // 11 cartões em profundidade: cartões voam do fundo pra câmera e passam, revelando a próxima
+      i = 10; t = T(i);
+      const cpos = [[-300, -420], [320, -300], [-360, 240], [300, 380], [0, -40], [-60, 560]];
+      cpos.forEach((p, k) => tl.fromTo("#cd10_" + k, { opacity: 0, x: p[0] * 0.2, y: p[1] * 0.2, scale: 0.15, filter: "blur(8px)" },
+        { opacity: 1, x: p[0] * 2.2, y: p[1] * 2.2, scale: 3.4, filter: "blur(10px)", duration: 0.55, ease: "power2.in" }, t + 0.36 + k * 0.04));
+      tl.to("#a10", { scale: 0.9, filter: "blur(8px)", opacity: 0, duration: 0.4, ease: "power2.in" }, t + 0.5);
+      tl.fromTo("#b10", { scale: 1.1 }, { scale: 1, duration: 0.5, ease: "power3.out" }, t + 0.82);
+      cpos.forEach((p, k) => tl.set("#cd10_" + k, { opacity: 0 }, t + 0.92 + k * 0.04));
+
+      // 12 push vertical: a cena sobe empurrada pela próxima, com blur no pico do movimento
+      i = 11; t = T(i);
+      tl.set("#b11", { y: 1920 }, t);
+      tl.to("#a11", { y: -1920, duration: 0.42, ease: "expo.inOut" }, t + 0.5);
+      tl.to("#b11", { y: 0, duration: 0.42, ease: "expo.inOut" }, t + 0.5);
+      tl.fromTo(["#a11", "#b11"], { filter: "blur(0px)" }, { filter: "blur(14px)", duration: 0.21, ease: "power2.in", yoyo: true, repeat: 1 }, t + 0.5);
+
+      window.__timelines["main"] = tl;
+    </script>
+  </body>
+</html>

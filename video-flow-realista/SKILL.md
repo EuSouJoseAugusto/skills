@@ -67,6 +67,19 @@ Vale para qualquer vídeo, marca ou nicho. As referências da skill são só exe
 5. Tudo vira variáveis do projeto: `--ancora --dominante --clara --acento`. Todo prompt do Flow cita estilo, hex e papel de cada cor.
 6. **Antes de gerar o vídeo inteiro**, compare cada imagem com a referência da pasta `assets/` correspondente: paleta (`paleta.mjs extrair`), estilo e textura. As referências existem para reduzir erro: na dúvida, imite a estrutura da referência.
 
+### 1c. Flow ou código? Julgue cena a cena (obrigatório)
+O melhor resultado é **híbrido**. Nunca faça tudo no Flow nem tudo em código: na tabela de cenas, marque cada elemento com `FLOW` ou `CÓDIGO`.
+
+| Vai para o **Flow** (imagem ou clipe realista) | Fica em **código** (HTML/CSS/SVG/canvas no HyperFrames) |
+|---|---|
+| Lugares reais: quarto escuro à noite, academia, mesa, rua, escritório, cidade pela janela | Tipografia, títulos 3D, contadores, chips, microtextos |
+| Pessoas, mãos, rostos, corpo em ação, suor, pele | UI de app, telas, cartões, gráficos, dashboards, logo |
+| Objetos físicos com material: teclado real, celular na mão, café, equipamento | Formas, ícones, bonequinhos, anéis/gauges, setas, cursor |
+| Luz natural ou cinematográfica, profundidade de campo, textura de matéria | Fundos abstratos: ondas de pontos, grid, gradientes, grão |
+| O "sujeito" da capa (atleta, animal, produto) | Transições, máscaras, morph, glitch |
+
+Teste rápido: **"isso existe no mundo físico e a câmera filmaria?"** Se sim, vai para o Flow. Se é informação, interface ou abstração, fica em código. Quarto, mesa ou pessoa desenhados em CSS ficam falsos; UI, texto ou gráfico gerados no Flow ficam com erro e borrados. Combine os dois: a foto do Flow fica de fundo (Ken Burns + véu da paleta) e o código vai por cima (tela real com UI em HTML, texto, dados).
+
 ### 2. Roteiro + tabela de cenas
 - Narração em pt-BR falado, frases curtas.
 - Ritmo ≈ **2,6 palavras/s**: 30 s ≈ 75 palavras.
@@ -137,6 +150,14 @@ Vale para qualquer vídeo, marca ou nicho. As referências da skill são só exe
   - Por padrão, sem música: o usuário põe um som em alta no próprio app.
   - Música do ElevenLabs (`compose_music`, `force_instrumental: true`) só com confirmação de custo.
 
+### 6b. Transições (`references/transicoes.md`)
+- Toda troca de cena passa **através de algo** (luz, objeto ou movimento com blur). Corte seco parado e crossfade puro só como exceção.
+- Escolha **2–4 famílias** pelo clima e estilo do vídeo (tabela na referência) e repita com variação. A transição mais forte vai antes do CTA ou na revelação do produto.
+- A transição dura 0,25–0,5 s, com ease `power3`/`expo` (in na saída, out na chegada), blur no pico e a cena B se acomodando (escala de 1,1–1,35 para 1).
+- O pico cai no início da palavra-chave ou na batida, sempre com SFX.
+- Veja o vídeo da família escolhida em `assets/transicoes/` e copie o bloco de código de `assets/transicoes/demo.html`.
+- No snapshot, inclua o quadro do pico de cada transição (`--at` no meio dela).
+
 ### 7. Verificar e renderizar
 1. `npx hyperframes check`: zere os erros e avalie cada aviso.
 2. `npx hyperframes snapshot --at <t1,t2,...>` nos momentos-chave. Olhe cada imagem: realismo, legibilidade, área segura, cursor sem cobrir texto.
@@ -175,6 +196,7 @@ Vale para qualquer vídeo, marca ou nicho. As referências da skill são só exe
 - `references/capa-primeiro-quadro.md`: as 6 camadas da capa que prende, regras, prompt modelo e versão em camadas animada.
 - `scripts/paleta.mjs`: `gerar` (paleta para qualquer cor ou emoção), `checar` (valida as leis), `extrair` (mede a paleta real de uma imagem gerada).
 - `assets/capas/` (7), `assets/paletas/` (7 cartelas), `assets/estilos/` (10), `assets/texturas/` (8): exemplos gerados no Flow. **Exemplos, não modelos fixos.**
+- `references/transicoes.md`: leis medidas, como escolher e receita (tempos, eases, SFX) das 12 transições. `assets/transicoes/`: um vídeo de 1,5 s por transição, mais `demo.html` com o código de todas.
 - `references/realismo.md`: fórmula de prompt foto-real, vocabulário, negativos, exemplos, prompts de movimento e checklist de realismo.
 - `references/montagem.md`: trechos HyperFrames prontos (foto Ken Burns, celular com UI, cursor+clique, chip, palavra fantasma, legendas, SFX com tempos de pico).
 - `scripts/flow-cdp.mjs`: controle direto do Flow via CDP (porta 9333) quando o MCP falha.
