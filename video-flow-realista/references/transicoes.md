@@ -11,7 +11,7 @@ Cada uma das 38 transições abaixo tem um vídeo de 1,5 s em `assets/transicoes
 3. **Atravesse algo.** A cena passa por luz (bloom, íris, feixe), por um objeto (morph, linha, cartões) ou por movimento com blur (whip, push). Crossfade puro (opacidade com opacidade) só como último recurso.
 4. **O blur vende a velocidade.** Todo movimento rápido ganha `blur` de 10–20 px no pico e volta a 0 na chegada. Sem blur, o movimento parece "deslizar".
 5. **A cena B chega um pouco errada e se acomoda.** Entra com escala de 1,1 a 1,35 (ou blur) e assenta em 1 com `power3.out` em 0,3–0,5 s. Esse assentamento é o que faz parecer câmera.
-6. **No mínimo 4 transições por vídeo** (regra fixa da skill), com 2–4 famílias.
+6. **Uma transição a cada 3–5 s** (regra fixa da skill; nunca menos de 4): ~3 s no ritmo rápido, ~4–5 s em vídeo narrado. Misture 3–5 famílias, e conte também as de texto (palavra a palavra, letras caem, marca-texto).
 7. **Família consistente.** Cada vídeo usa **2 a 4 famílias** de transição e repete: o vídeo verde usa whip, cartões e zoom-através; o roxo usa bloom branco; o preto usa corte no beat com punch. Não misture as 38 no mesmo vídeo.
 8. **No tempo da fala ou da batida.** O pico (o quadro mais branco, mais borrado ou o corte) cai no início da palavra-chave ou no tempo forte. Com voz, use o tempo da palavra vindo do `transcribe`.
 9. **SFX em toda transição:** whoosh no whip, no push e nos cartões; pop ou "bloop" no morph e na íris; impacto ou "hit" no corte com punch; glitch digital no glitch. O pico do SFX cai no pico visual (veja os offsets em `montagem.md`).

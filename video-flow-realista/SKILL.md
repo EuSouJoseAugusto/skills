@@ -152,7 +152,7 @@ Teste rápido: **"isso existe no mundo físico e a câmera filmaria?"** Se sim, 
 
 ### 6b. Transições (`references/transicoes.md`)
 - Toda troca de cena passa **através de algo** (luz, objeto ou movimento com blur). Corte seco parado e crossfade puro só como exceção.
-- **Obrigatório: no mínimo 4 transições por vídeo**, marcadas na tabela de cenas (cena → transição → tempo do pico). Vídeo com menos de 4 não está pronto.
+- **Obrigatório: uma transição a cada 3–5 s** (vídeo ÷ 4 ≈ quantidade; nunca menos de 4), marcadas na tabela de cenas (cena → transição → tempo do pico). Ritmo rápido, só texto e imagem: a cada ~3 s. Explicação narrada: a cada ~4–5 s, no tempo das palavras da voz. Referência medida em 4 vídeos virais: uma troca a cada 2,5–4,8 s. Ex.: 30 s → 7–10; 45 s → 9–15; 60 s → 12–20. Vídeo abaixo desse ritmo não está pronto.
 - Escolha **2–4 famílias** pelo clima e estilo do vídeo (tabela na referência) e repita com variação. A transição mais forte vai antes do CTA ou na revelação do produto.
 - A transição dura 0,25–0,5 s, com ease `power3`/`expo` (in na saída, out na chegada), blur no pico e a cena B se acomodando (escala de 1,1–1,35 para 1).
 - O pico cai no início da palavra-chave ou na batida, sempre com SFX.
