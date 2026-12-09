@@ -152,6 +152,7 @@ Teste rápido: **"isso existe no mundo físico e a câmera filmaria?"** Se sim, 
 
 ### 6b. Transições (`references/transicoes.md`)
 - Toda troca de cena passa **através de algo** (luz, objeto ou movimento com blur). Corte seco parado e crossfade puro só como exceção.
+- **Obrigatório: no mínimo 4 transições por vídeo**, marcadas na tabela de cenas (cena → transição → tempo do pico). Vídeo com menos de 4 não está pronto.
 - Escolha **2–4 famílias** pelo clima e estilo do vídeo (tabela na referência) e repita com variação. A transição mais forte vai antes do CTA ou na revelação do produto.
 - A transição dura 0,25–0,5 s, com ease `power3`/`expo` (in na saída, out na chegada), blur no pico e a cena B se acomodando (escala de 1,1–1,35 para 1).
 - O pico cai no início da palavra-chave ou na batida, sempre com SFX.
