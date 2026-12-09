@@ -26,7 +26,7 @@ Agentes de código escrevem rápido, mas repetem erros previsíveis: falhas de s
 | [`velocidade-sistema`](velocidade-sistema/SKILL.md) | Auditar e otimizar a velocidade de sites e apps web (front-end, API, banco, infra) com um checklist priorizado | 31 técnicas, 4 áreas + medição |
 | [`prompt-creator`](prompt-creator/SKILL.md) | Criar, melhorar e revisar prompts, entrevistando o usuário antes de escrever | 7 passos, 3 referências |
 | [`saas-organico-10k`](saas-organico-10k/SKILL.md) | Planejar e executar o crescimento 100% orgânico de um SaaS até R$10 mil líquidos por mês: plano e conta, conteúdo para Instagram e TikTok, vídeos em motion graphics e medição com GA4 + UTM | 7 modos, 6 referências, template de vídeo 9:16 |
-| [`video-flow-realista`](video-flow-realista/SKILL.md) | Produzir vídeos verticais (TikTok, Reels, Shorts) com imagens e clipes ultrarrealistas do Google Flow, narração pt-BR no ElevenLabs e montagem em HyperFrames | Paleta gerada e medida, 10 estilos visuais, 8 texturas, capa que prende, 38 transições, regra Flow × código, uma transição a cada 3–5 s; 7 referências, 2 scripts, 32 imagens e 38 vídeos de exemplo |
+| [`video-flow-realista`](video-flow-realista/SKILL.md) | Produzir vídeos verticais (TikTok, Reels, Shorts) com imagens e clipes ultrarrealistas do Google Flow, narração pt-BR no ElevenLabs e montagem em HyperFrames | Paleta gerada e medida, 10 estilos visuais, 8 texturas, capa que prende, 38 transições, regra Flow × código, uma transição a cada 3–5 s, nível mínimo definido com 2 vídeos de exemplo; 7 referências, 2 scripts, 32 imagens e 38 vídeos de exemplo |
 
 ## 📈 saas-organico-10k
 

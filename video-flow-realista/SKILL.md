@@ -12,6 +12,10 @@ Pilha:
 - **ElevenLabs** (MCP `elevenlabs`) para a narração (e, opcionalmente, trilha ou efeitos).
 - **HyperFrames** (skill `hyperframes`) para montar, checar e renderizar.
 
+## Nível mínimo (piso, não teto)
+
+Todo vídeo desta skill entrega **pelo menos** o nível de `assets/exemplos/outlier-v8` e `bastidores-v8`: narração humana do ElevenLabs, textos na tela sincronizados palavra a palavra, uma transição a cada 3–5 s com SFX, Flow só onde existe mundo físico, paleta medida. A skill deve permitir que qualquer agente, só com um prompt detalhado, faça igual ou melhor. Leia `references/nivel-minimo.md` (piso medido, **prompt modelo** para o usuário e passo a passo da narração) antes do briefing e confira o piso antes de entregar.
+
 ## Regras fixas (não negociáveis)
 
 1. **Autorização:** pergunte literalmente "Posso começar?" antes de usar ferramentas num pedido novo (regra do CLAUDE.md).
@@ -104,9 +108,10 @@ Teste rápido: **"isso existe no mundo físico e a câmera filmaria?"** Se sim, 
    - `stability 0.4–0.5`, `similarity_boost 0.75`, `style 0.2–0.35`, `speed 1.0–1.1`
    - `output_directory` = `assets/` do projeto
 3. Meça a duração com `ffprobe -v error -show_entries format=duration -of csv=p=0 voz.mp3`.
-4. Pegue o tempo de cada palavra com `npx hyperframes transcribe assets/voz.mp3 --model small --language pt --json`:
-   - **sempre** com `--model small --language pt`; o padrão traduz para inglês
-   - confira as palavras contra o roteiro
+4. Pegue o tempo de cada palavra com `npx hyperframes models install parakeet` (uma vez) e `npx hyperframes transcribe assets/voz.mp3 -e parakeet -l pt --json`:
+   - grava `transcript.json` na pasta atual (renomeie antes da próxima); sem Parakeet, use `--model small --language pt` (o padrão traduz para inglês)
+   - confira as palavras contra o roteiro (nomes em inglês podem ser ouvidos errado, ex. "Claude" → "Cloud")
+   - o passo a passo completo (corte em frases, SFX sob a voz) está em `references/nivel-minimo.md`
 5. Reajuste os tempos das cenas para casar com as palavras. Os cortes caem no início das palavras-chave.
 
 ### 4. Imagens realistas no Flow (0 créditos)
@@ -191,6 +196,7 @@ Teste rápido: **"isso existe no mundo físico e a câmera filmaria?"** Se sim, 
 
 ## Arquivos
 
+- `references/nivel-minimo.md`: **o piso de qualidade**, prompt detalhado modelo para o usuário e fluxo da narração sincronizada. `assets/exemplos/`: os dois vídeos v8 de referência (vídeo 540×960, timeline `index.html`, narração em frases).
 - `references/paletas.md`: **a etapa principal.** Leis medidas de paletas que "encaixam", papéis de cada cor, modos, como fazer o Flow obedecer, CSS e erros.
 - `references/estilos.md`: 10 estilos visuais (nicho → estilo → paleta, tipografia, câmera, ritmo) e prompt modelo.
 - `references/texturas.md`: 8 texturas, regras, onde aplicar, como gerar no Flow ou sem IA, como animar.

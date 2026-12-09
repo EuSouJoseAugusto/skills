@@ -1,0 +1,296 @@
+<!doctype html>
+<html
+  lang="pt-BR"
+  data-resolution="portrait"
+  data-composition-variables='[
+    {"id":"cta","type":"string","label":"Palavra do CTA","default":"Comenta VIDEO"},
+    {"id":"cta2","type":"string","label":"Apoio do CTA","default":"que eu te mostro como fiz."},
+    {"id":"cap","type":"string","label":"Legenda do topo","default":"Claude × HyperFrames"}
+  ]'
+>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <style>
+      :root {
+        --ground: #091625;
+        --panel: #0e2038;
+        --line: rgba(255, 255, 255, 0.08);
+        --ink: #f2f4fa;
+        --muted: #9fb0d8;
+        --blue: #3d7bff;
+        --blue-l: #8fb2ff;
+        --green: #FFB054;
+        --font: "Inter", sans-serif;
+        --mono: "JetBrains Mono", monospace;
+      }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1080px; height: 1920px; overflow: hidden; background: var(--ground); }
+      #root { position: relative; width: 100%; height: 100%; overflow: hidden; font-family: var(--font); color: var(--ink); }
+      #bg { position: absolute; inset: 0; background: var(--ground); }
+      #glow { position: absolute; left: -200px; top: 900px; width: 1500px; height: 1300px;
+        background: radial-gradient(closest-side, rgba(61,123,255,0.32), rgba(61,123,255,0) 70%); }
+      #grid { position: absolute; inset: 0; background-image: linear-gradient(rgba(255,255,255,0.035) 2px, transparent 2px), linear-gradient(90deg, rgba(255,255,255,0.035) 2px, transparent 2px); background-size: 60px 60px; }
+
+      .scene { position: absolute; inset: 0; }
+      .w { display: inline-block; }
+
+      /* S1 gancho */
+      #h1 { position: absolute; left: 130px; width: 760px; top: 460px; font-size: 104px; font-weight: 900; letter-spacing: -0.045em; line-height: 1.02; }
+      #h1-strike { position: absolute; left: 130px; top: 612px; width: 520px; height: 12px; border-radius: 6px; background: #FFB054; }
+      #h2 { position: absolute; left: 130px; top: 720px; font-size: 104px; font-weight: 900; letter-spacing: -0.045em; color: var(--blue); }
+      #h-tag { position: absolute; left: 134px; top: 860px; font-family: var(--mono); font-size: 30px; color: var(--muted); }
+
+      /* editor */
+      #ed { position: absolute; left: 90px; top: 300px; width: 840px; height: 460px; border-radius: 30px; background: var(--panel);
+        border: 2px solid var(--line); box-shadow: 0 30px 90px rgba(0,0,0,0.55); overflow: hidden; }
+      #ed-bar { position: absolute; left: 0; right: 0; top: 0; height: 58px; border-bottom: 2px solid var(--line); display: flex; align-items: center; padding: 0 24px; gap: 12px; }
+      .dot { width: 16px; height: 16px; border-radius: 50%; }
+      #ed-file { margin-left: 18px; font-family: var(--mono); font-size: 28px; color: var(--muted); }
+      #ed-chip { margin-left: auto; font-family: var(--mono); font-size: 28px; color: var(--blue-l); letter-spacing: 0.08em; }
+      #code { position: absolute; left: 30px; top: 78px; right: 20px; font-family: var(--mono); font-size: 26px; line-height: 40px; color: #c9d1e8; }
+      .ln { height: 40px; white-space: pre; }
+      .pr { color: var(--green); } .tg { color: #ff7ab6; } .at { color: #ffd166; } .st { color: #9ae6b4; } .fn { color: var(--blue-l); } .nm { color: #f6ad55; } .cm { color: #5f6a88; }
+      #rwrap { position: relative; display: inline-block; }
+      #rbar { position: absolute; left: 0; top: 12px; width: 220px; height: 16px; border-radius: 8px; background: rgba(201,214,255,.18); overflow: hidden; opacity: 0; }
+      #rfill { display: block; width: 100%; height: 100%; border-radius: 8px; background: linear-gradient(90deg, #3D7BFF, #FFB054); transform-origin: 0% 50%; }
+      #q .ch { display: inline-block; }
+      #mk { position: absolute; left: 130px; top: 820px; height: 116px; width: 560px; border-radius: 58px; background: #FFB054; opacity: 0; transform-origin: 0% 50%; }
+      .ok { color: var(--green); font-weight: 700; }
+
+      /* preview */
+      #res { position: absolute; left: 130px; top: 840px; width: 400px; }
+      #res-lbl { font-family: var(--mono); font-size: 26px; color: var(--blue-l); letter-spacing: 0.1em; }
+      #res-t { margin-top: 14px; font-size: 54px; font-weight: 900; letter-spacing: -0.03em; line-height: 1.04; }
+      #res-s { margin-top: 18px; font-size: 32px; color: var(--muted); line-height: 1.3; }
+      #pv { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; border-radius: 100px; overflow: hidden; transform-origin: 0 0;
+        box-shadow: 0 0 0 8px rgba(255,255,255,0.12), 0 40px 120px rgba(0,0,0,0.6); }
+      #ov { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; object-fit: cover; }
+
+      /* S3 / S4 */
+      #chip { position: absolute; left: 130px; top: 1290px; height: 60px; padding: 0 26px; border-radius: 30px; background: rgba(7,10,20,0.78);
+        font-family: var(--mono); font-size: 26px; color: #fff; display: flex; align-items: center; letter-spacing: 0.06em; }
+      #dim { position: absolute; inset: 0; background: rgba(9,22,37,0.9); }
+      #cap { position: absolute; left: 0; width: 1080px; top: 226px; text-align: center; }
+      #cap span { display: inline-block; background: #fff; color: #111; font-size: 38px; font-weight: 700; padding: 10px 26px; border-radius: 14px; letter-spacing: -0.01em; }
+      #spill { position: absolute; left: 90px; top: 1250px; width: 900px; height: 420px; border-radius: 50%;
+        background: radial-gradient(closest-side, rgba(110,150,255,0.55), rgba(61,123,255,0) 75%); filter: blur(30px); }
+      #desk { position: absolute; left: 0; right: 0; top: 1360px; bottom: 0; background: linear-gradient(180deg, #0e2038, #050c18); }
+      #edge { position: absolute; left: 0; right: 0; top: 1356px; height: 4px; background: linear-gradient(90deg, rgba(255,255,255,0), rgba(255,255,255,0.35), rgba(255,255,255,0)); }
+      #room { position: absolute; inset: 0; }
+      #cursor { position: absolute; left: 0; top: 0; width: 72px; height: 88px; }
+      #room, #cap, #cursor { opacity: 0; }
+      #q { position: absolute; left: 130px; width: 760px; top: 470px; font-size: 150px; font-weight: 900; letter-spacing: -0.05em; line-height: 1; }
+      #q .hl { color: var(--blue); }
+      #pill { position: absolute; left: 130px; top: 820px; height: 116px; padding: 0 50px; border-radius: 58px; background: var(--blue); color: #fff;
+        font-size: 50px; font-weight: 900; display: flex; align-items: center; letter-spacing: -0.02em; }
+      #q2 { position: absolute; left: 134px; top: 970px; width: 700px; font-size: 44px; font-weight: 700; color: #cfd6ea; }
+      .vwrap { position: absolute; inset: 0; overflow: hidden; opacity: 0; }
+      .vwrap video { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; object-fit: cover; }
+      .vtint { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(9,22,37,.55), rgba(9,22,37,.35) 45%, rgba(9,22,37,.92)); }
+      #grain { position: absolute; inset: 0; background: url("assets/grao.png"); mix-blend-mode: overlay; opacity: .09; pointer-events: none; z-index: 50; }
+      #kbs { position: absolute; inset: 0; perspective: 1500px; overflow: hidden; }
+      #mlight { position: absolute; left: -200px; top: -500px; width: 1480px; height: 1300px; border-radius: 50%; background: radial-gradient(closest-side, rgba(61,123,255,.38), rgba(61,123,255,0)); }
+      #kb-glow { position: absolute; left: 40px; top: 1120px; width: 1000px; height: 600px; border-radius: 50%; background: radial-gradient(closest-side, rgba(61,123,255,.28), rgba(61,123,255,0)); }
+      #kb { position: absolute; left: 44px; top: 1150px; width: 996px; height: 404px; border-radius: 30px; background: linear-gradient(180deg, #10243f, #071322);
+        box-shadow: 0 0 0 2px rgba(201,214,255,.08), 0 40px 80px rgba(0,0,0,.6); transform: rotateX(50deg) rotateZ(-9deg); transform-origin: 50% 50%; }
+      .k { position: absolute; height: 64px; border-radius: 11px; background: linear-gradient(180deg, #1a3558, #0f2340); box-shadow: 0 7px 0 #050d19, inset 0 1px 0 rgba(201,214,255,.18); }
+      #win { position: absolute; left: 60px; top: 160px; width: 960px; height: 1000px; border-radius: 8px; overflow: hidden;
+        background: linear-gradient(180deg, #0b1d38 0%, #10264a 55%, #1a2f55 100%); box-shadow: inset 0 0 0 10px #050c18; }
+      #city i { position: absolute; width: 6px; height: 6px; border-radius: 1px; }
+      #mull { position: absolute; inset: 0; background: linear-gradient(90deg, transparent 49.4%, #050c18 49.4% 50.6%, transparent 50.6%), linear-gradient(180deg, transparent 38%, #050c18 38% 39.2%, transparent 39.2%); }
+      #lamp { position: absolute; left: 640px; top: 900px; width: 700px; height: 700px; border-radius: 50%; background: radial-gradient(closest-side, rgba(255,176,84,.42), rgba(255,176,84,0)); }
+      .vwrap { position: absolute; inset: 0; overflow: hidden; }
+      .vwrap video { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; object-fit: cover; }
+      .vtint { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(9,22,37,.25), rgba(9,22,37,.45) 50%, rgba(9,22,37,.85)); }
+      #flash { position: absolute; inset: 0; background: #E6ECFF; opacity: 0; z-index: 45; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="26" data-width="1080" data-height="1920">
+      <div id="bg"><div id="glow"></div><div id="grid"></div></div>
+
+      <div class="vwrap" id="w1" style="opacity:1"><video id="v1" class="clip" src="assets/vid/teclado.mp4" muted playsinline data-start="0" data-duration="3.2" data-track-index="11"></video><div class="vtint"></div></div>
+      <!-- S1 gancho: frame 0 já tem a frase -->
+      <div id="s1" class="scene clip" data-start="0" data-duration="3.1" data-track-index="1" data-track-kind="graphics">
+        <div id="h1">Esse vídeo não foi editado.</div>
+        <div id="h1-strike" data-layout-allow-occlusion></div>
+        <div id="h2">Foi programado.</div>
+        <div id="h-tag">0 min de After Effects</div>
+      </div>
+
+      <!-- editor de código + rótulo do resultado -->
+      <div id="ed">
+        <div id="ed-bar"><i class="dot" style="background:#ff5f57"></i><i class="dot" style="background:#febc2e"></i><i class="dot" style="background:#28c840"></i>
+          <span id="ed-file">outlier/index.html</span><span id="ed-chip">CÓDIGO</span></div>
+        <div id="code">
+<div class="ln" id="l0"><span class="pr">› prompt:</span> vídeo 9:16 do app Outlier, vidro azul</div>
+<div class="ln" id="l1"><span class="tg">&lt;div</span> <span class="at">id</span>=<span class="st">"logo"</span> <span class="at">class</span>=<span class="st">"glass"</span><span class="tg">&gt;</span></div>
+<div class="ln" id="l2">  <span class="tg">&lt;svg</span> <span class="at">id</span>=<span class="st">"sym"</span><span class="tg">&gt;</span>…<span class="tg">&lt;/svg&gt;&lt;/div&gt;</span></div>
+<div class="ln" id="l3"><span class="fn">tl.to</span>(<span class="st">"#sym"</span>, { strokeDashoffset: <span class="nm">0</span> }, <span class="nm">6.5</span>)</div>
+<div class="ln" id="l4"><span class="fn">tl.to</span>(<span class="st">"#screen"</span>, { clipPath: <span class="st">"inset(0)"</span> })</div>
+<div class="ln" id="l5"><span class="fn">tl.to</span>(<span class="st">".ex"</span>, { y: <span class="nm">0</span>, stagger: <span class="nm">0.1</span> })</div>
+<div class="ln" id="l6"><span class="fn">tl.to</span>(<span class="st">"#ev-num"</span>, { text: <span class="st">"+32%"</span> })</div>
+<div class="ln" id="l7"><span class="cm">// 30 s · 1080×1920 · 30 fps</span></div>
+<div class="ln" id="l8"><span class="pr">$</span> npx hyperframes render <span id="rwrap"><span id="rbar"><i id="rfill"></i></span><span class="ok" id="okmark">✓ outlier.mp4</span></span></div>
+        </div>
+      </div>
+      <div id="res">
+        <div id="res-lbl">RESULTADO →</div>
+        <div id="res-t">HTML vira MP4.</div>
+        <div id="res-s">Cada frame sai do código, sem timeline de editor.</div>
+      </div>
+
+      <!-- sala escura: mesa + luz da tela refletindo -->
+      <div id="room"><div class="vwrap" id="w3" style="opacity:1"><video id="v3" class="clip" src="assets/vid/mesa.mp4" muted playsinline data-start="15.0" data-duration="3.4" data-track-index="12"></video><div class="vtint"></div></div></div>
+      <!-- o vídeo real do Outlier tocando dentro do preview -->
+      <div id="pv">
+        <video id="ov" class="clip" src="assets/outlier.mp4" muted playsinline data-start="4.9" data-duration="21.1" data-track-index="5"></video>
+      </div>
+
+      <div id="chip">✦ CÓDIGO + GOOGLE FLOW</div>
+      <div id="cap"><span data-var-text="cap">Claude × HyperFrames</span></div>
+
+      <!-- S4 CTA -->
+      <div id="s4" class="scene clip" data-start="20.4" data-duration="5.6" data-track-index="6" data-track-kind="graphics">
+        <div id="dim"></div>
+        <div id="q"><span class="w">Ficou</span> <span class="w hl">bom?</span></div>
+        <div id="mk"></div>
+        <div id="pill" data-var-text="cta">Comenta VIDEO</div>
+        <div id="q2" data-var-text="cta2">que eu te mostro como fiz.</div>
+        <svg id="cursor" viewBox="0 0 36 44"><path d="M3 2 L3 34 L11 26 L17 40 L23 37 L17 24 L29 24 Z" fill="#fff" stroke="#070a14" stroke-width="2.5" stroke-linejoin="round"/></svg>
+      </div>
+      <audio id="sfx0" class="clip" src="assets/sfx/whoosh-short.mp3" data-start="0.88" data-duration="0.57" data-track-index="20" data-volume="0.27"></audio>
+      <audio id="sfx1" class="clip" src="assets/sfx/pop.mp3" data-start="1.28" data-duration="0.72" data-track-index="21" data-volume="0.27"></audio>
+      <audio id="sfx2" class="clip" src="assets/sfx/whoosh.mp3" data-start="2.68" data-duration="0.57" data-track-index="22" data-volume="0.27"></audio>
+      <audio id="sfx3" class="clip" src="assets/sfx/whoosh-short.mp3" data-start="2.95" data-duration="0.57" data-track-index="23" data-volume="0.21"></audio>
+      <audio id="sfx4" class="clip" src="assets/sfx/typing.mp3" data-start="3.3" data-duration="1.0" data-track-index="24" data-volume="0.18"></audio>
+      <audio id="sfx5" class="clip" src="assets/sfx/typing.mp3" data-start="4.9" data-duration="1.0" data-track-index="25" data-volume="0.18"></audio>
+      <audio id="sfx6" class="clip" src="assets/sfx/typing.mp3" data-start="5.8" data-duration="1.0" data-track-index="26" data-volume="0.18"></audio>
+      <audio id="sfx7" class="clip" src="assets/sfx/typing.mp3" data-start="6.7" data-duration="1.0" data-track-index="27" data-volume="0.18"></audio>
+      <audio id="sfx8" class="clip" src="assets/sfx/typing.mp3" data-start="7.7" data-duration="1.0" data-track-index="28" data-volume="0.18"></audio>
+      <audio id="sfx9" class="clip" src="assets/sfx/typing.mp3" data-start="8.6" data-duration="1.0" data-track-index="29" data-volume="0.18"></audio>
+      <audio id="sfx10" class="clip" src="assets/sfx/typing.mp3" data-start="9.5" data-duration="1.0" data-track-index="30" data-volume="0.18"></audio>
+      <audio id="sfx11" class="clip" src="assets/sfx/typing.mp3" data-start="10.5" data-duration="1.0" data-track-index="31" data-volume="0.18"></audio>
+      <audio id="sfx12" class="clip" src="assets/sfx/typing.mp3" data-start="11.6" data-duration="1.0" data-track-index="32" data-volume="0.18"></audio>
+      <audio id="sfx13" class="clip" src="assets/sfx/pop.mp3" data-start="4.8" data-duration="0.72" data-track-index="33" data-volume="0.24"></audio>
+      <audio id="sfx14" class="clip" src="assets/sfx/ping.mp3" data-start="12.1" data-duration="1.32" data-track-index="34" data-volume="0.3"></audio>
+      <audio id="sfx15" class="clip" src="assets/sfx/whoosh.mp3" data-start="14.85" data-duration="0.57" data-track-index="35" data-volume="0.27"></audio>
+      <audio id="sfx16" class="clip" src="assets/sfx/impact-bass-2.mp3" data-start="17.45" data-duration="2.55" data-track-index="36" data-volume="0.33"></audio>
+      <audio id="sfx17" class="clip" src="assets/sfx/pop.mp3" data-start="18.45" data-duration="0.72" data-track-index="37" data-volume="0.24"></audio>
+      <audio id="sfx18" class="clip" src="assets/sfx/impact-bass-1.mp3" data-start="20.38" data-duration="0.57" data-track-index="38" data-volume="0.24"></audio>
+      <audio id="sfx19" class="clip" src="assets/sfx/pop.mp3" data-start="21.25" data-duration="0.72" data-track-index="39" data-volume="0.27"></audio>
+      <audio id="sfx20" class="clip" src="assets/sfx/click.mp3" data-start="22.98" data-duration="0.37" data-track-index="40" data-volume="0.48"></audio>
+      <audio id="vo-b1" class="clip" src="assets/vo/b1.mp3" data-start="0.10" data-duration="1.64" data-track-index="60" data-volume="1"></audio>
+      <audio id="vo-b2" class="clip" src="assets/vo/b2.mp3" data-start="1.90" data-duration="0.97" data-track-index="61" data-volume="1"></audio>
+      <audio id="vo-b3" class="clip" src="assets/vo/b3.mp3" data-start="3.30" data-duration="3.66" data-track-index="62" data-volume="1"></audio>
+      <audio id="vo-b4b" class="clip" src="assets/vo/b4b.mp3" data-start="7.90" data-duration="2.05" data-track-index="63" data-volume="1"></audio>
+      <audio id="vo-b4a" class="clip" src="assets/vo/b4a.mp3" data-start="12.45" data-duration="2.33" data-track-index="64" data-volume="1"></audio>
+      <audio id="vo-b5" class="clip" src="assets/vo/b5.mp3" data-start="15.20" data-duration="1.88" data-track-index="65" data-volume="1"></audio>
+      <audio id="vo-b6" class="clip" src="assets/vo/b6.mp3" data-start="17.25" data-duration="1.19" data-track-index="66" data-volume="1"></audio>
+      <audio id="vo-b7" class="clip" src="assets/vo/b7.mp3" data-start="20.55" data-duration="0.49" data-track-index="67" data-volume="1"></audio>
+      <audio id="vo-b8" class="clip" src="assets/vo/b8.mp3" data-start="21.30" data-duration="2.03" data-track-index="68" data-volume="1"></audio>
+      <audio id="sfx21" class="clip" src="assets/sfx/whoosh-short.mp3" data-start="11.85" data-duration="0.57" data-track-index="41" data-volume="0.25"></audio>
+      <audio id="sfx22" class="clip" src="assets/sfx/pop.mp3" data-start="12.45" data-duration="0.72" data-track-index="42" data-volume="0.3"></audio>
+      <audio id="sfx23" class="clip" src="assets/sfx/pop.mp3" data-start="20.65" data-duration="0.72" data-track-index="43" data-volume="0.25"></audio>
+      <div id="flash" aria-hidden="true"></div>
+      <div id="grain" aria-hidden="true"></div>
+    </div>
+
+    <script>
+      // quebra cada linha de código em caracteres (síncrono, determinístico)
+      function splitChars(el) {
+        const walker = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
+        const nodes = []; while (walker.nextNode()) nodes.push(walker.currentNode);
+        nodes.forEach((n) => {
+          const frag = document.createDocumentFragment();
+          for (const ch of n.textContent) { const s = document.createElement("span"); s.className = "ch"; s.textContent = ch; frag.appendChild(s); }
+          n.parentNode.replaceChild(frag, n);
+        });
+        return el.querySelectorAll(".ch");
+      }
+
+      const tl = gsap.timeline({ paused: true });
+      const A = (s) => gsap.utils.toArray(s);
+
+      tl.fromTo("#glow", { x: 0, y: 0 }, { x: 120, y: -220, duration: 26, ease: "none" }, 0);
+
+      // ===== S1 (0–3)
+      tl.set(["#h1-strike"], { scaleX: 0, transformOrigin: "0% 50%" }, 0);
+      tl.fromTo("#h1-strike", { scaleX: 0 }, { scaleX: 1, duration: 0.3, ease: "power3.inOut" }, 1.22);
+      tl.fromTo("#h2", { opacity: 0, filter: "blur(10px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.2, ease: "power4.out" }, 1.9);
+      tl.fromTo("#h-tag", { opacity: 0 }, { opacity: 1, duration: 0.2 }, 2.0);
+      tl.to(["#h1", "#h1-strike", "#h2", "#h-tag"], { opacity: 0, y: -40, filter: "blur(10px)", duration: 0.22, stagger: 0.03, ease: "power3.in" }, 2.8);
+
+      // ===== S2 (3–15): editor + preview
+      tl.fromTo("#cap", { opacity: 0, y: -16 }, { opacity: 1, y: 0, duration: 0.3, ease: "expo.out" }, 3.0);
+      tl.to("#cap", { opacity: 0, duration: 0.2 }, 17.85);
+      tl.to("#w1", { x: -1200, scaleX: 1.25, filter: "blur(16px)", duration: 0.24, ease: "power3.in" }, 2.85);
+      tl.fromTo("#ed", { opacity: 1, x: 1200, scaleX: 1.3, filter: "blur(18px)" }, { x: 0, scaleX: 1, filter: "blur(0px)", duration: 0.36, ease: "power3.out" }, 3.03);
+      const lines = ["l0", "l1", "l2", "l3", "l4", "l5", "l6", "l7", "l8"];
+      const starts = [3.3, 4.9, 5.8, 6.7, 7.7, 8.6, 9.5, 10.5, 11.6];
+      lines.forEach((id, i) => {
+        const chars = splitChars(document.getElementById(id));
+        const per = i === 0 ? 0.024 : 0.018;
+        tl.fromTo(chars, { opacity: 0 }, { opacity: 1, duration: 0.001, stagger: per, ease: "none" }, starts[i]);
+      });
+      // transição BARRA DE PROGRESSO (11.85–12.4): o render enche a barra; cheia, ela recolhe e o ✓ aparece
+      tl.fromTo("#rbar", { opacity: 0 }, { opacity: 1, duration: 0.1 }, 11.85);
+      tl.fromTo("#rfill", { scaleX: 0 }, { scaleX: 1, duration: 0.4, ease: "power2.inOut" }, 11.88);
+      tl.to("#rbar", { scaleX: 0, transformOrigin: "100% 50%", duration: 0.15, ease: "power3.in" }, 12.3);
+      tl.fromTo("#okmark", { opacity: 0.0 }, { opacity: 1, duration: 0.01 }, 12.4);
+
+      // preview: o vídeo real entra pequeno ao lado do rótulo
+      // transição PORTAL CIRCULAR (4.85–5.5): o vídeo abre num círculo, segura e cresce até o quadro
+      tl.fromTo("#pv", { x: 560, y: 790, scale: 0.2778, opacity: 1, clipPath: "circle(0px at 540px 960px)" }, { x: 560, y: 790, scale: 0.2778, opacity: 1, clipPath: "circle(380px at 540px 960px)", duration: 0.28, ease: "back.out(1.6)" }, 4.85);
+      tl.to("#pv", { clipPath: "circle(1200px at 540px 960px)", duration: 0.35, ease: "power3.in" }, 5.23);
+      // transição POP DE CARTÃO (12.45): o cartão do resultado estoura com sobra
+      tl.fromTo("#res", { opacity: 0, scale: 0.3, rotation: -6 }, { opacity: 1, scale: 1, rotation: 0, duration: 0.5, ease: "back.out(1.8)", transformOrigin: "30% 50%" }, 12.45);
+
+      // ===== S3 (15–20.4): o preview vira o mundo
+      tl.to(["#ed", "#res"], { opacity: 0, filter: "blur(14px)", duration: 0.3, ease: "power2.in" }, 14.9);
+      // o preview vira um monitor numa sala escura, inclinado em 3D
+      tl.fromTo("#room", { opacity: 0, scale: 1.06, filter: "blur(22px)" }, { opacity: 1, scale: 1, filter: "blur(0px)", duration: 0.5, ease: "power2.out" }, 15.0);
+      tl.fromTo("#w3", { scale: 1 }, { scale: 1.08, duration: 3.4, ease: "none" }, 15.0);
+      tl.to("#pv", { x: 300, y: 380, scale: 0.45, borderRadius: 40, rotationY: -16, rotationX: 4, transformPerspective: 2400, duration: 0.8, ease: "power3.inOut" }, 15.0);
+      tl.to("#pv", { x: 280, y: 360, scale: 0.47, rotationY: -10, duration: 2.0, ease: "sine.inOut" }, 15.8);
+      // push-in: entra na tela
+      tl.to("#pv", { x: 0, y: 0, scale: 1, rotationY: 0, rotationX: 0, borderRadius: 0, duration: 0.6, ease: "expo.inOut" }, 17.8);
+      // transição ZOOM PARA A TELA (17.8–18.4): a câmera mergulha no monitor, blur no pico
+      tl.fromTo("#pv", { filter: "blur(0px)" }, { filter: "blur(12px)", duration: 0.3, ease: "power2.in", yoyo: true, repeat: 1, immediateRender: false }, 17.8);
+      tl.to("#room", { scale: 1.6, filter: "blur(16px)", duration: 0.5, ease: "power3.in" }, 17.8);
+      tl.to("#room", { opacity: 0, duration: 0.3 }, 18.1);
+      // transição POP DE CARTÃO (18.5): o selo estoura com sobra
+      tl.fromTo("#chip", { opacity: 0, scale: 0.3, rotation: -6 }, { opacity: 1, scale: 1, rotation: 0, duration: 0.5, ease: "back.out(1.8)", immediateRender: false }, 18.5);
+      tl.to("#chip", { opacity: 0, duration: 0.2 }, 20.2);
+
+      // ===== S4 (20.4–26): CTA sobre o vídeo escurecido
+      // transição CORTE + PUNCH (20.4): flash de 1 quadro, escurece seco e a cena bate de perto
+      tl.set("#flash", { opacity: 0.85 }, 20.4);
+      tl.set("#flash", { opacity: 0 }, 20.44);
+      tl.fromTo("#dim", { opacity: 0 }, { opacity: 1, duration: 0.01, immediateRender: false }, 20.4);
+      tl.fromTo("#s4", { scale: 1.14 }, { scale: 1, duration: 0.32, ease: "power3.out", immediateRender: false }, 20.4);
+      // transição LETRAS CAEM (20.6): a pergunta chega letra por letra
+      const qch = A("#q .w").flatMap((w) => [...splitChars(w)]);
+      tl.fromTo(qch, { opacity: 0, y: -240, filter: "blur(12px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.38, ease: "back.out(2)", stagger: 0.04 }, 20.6);
+      // transição MARCA-TEXTO (21.25): a barra âmbar corre, o botão nasce dentro dela e a barra sai
+      document.getElementById("mk").style.width = document.getElementById("pill").offsetWidth + "px";
+      tl.fromTo("#mk", { opacity: 1, scaleX: 0 }, { opacity: 1, scaleX: 1, duration: 0.25, ease: "power3.inOut", immediateRender: false }, 21.22);
+      tl.fromTo("#pill", { opacity: 1, clipPath: "inset(0px 100% 0px 0px)" }, { opacity: 1, clipPath: "inset(0px 0% 0px 0px)", duration: 0.28, ease: "power3.inOut", immediateRender: false }, 21.36);
+      tl.to("#mk", { scaleX: 0, transformOrigin: "100% 50%", duration: 0.25, ease: "power3.in" }, 21.55);
+      tl.fromTo("#q2", { opacity: 0, filter: "blur(8px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.2 }, 22.05);
+
+      // cursor clica no CTA
+      tl.fromTo("#cursor", { opacity: 0, x: 900, y: 1400 }, { opacity: 1, x: 520, y: 880, duration: 0.7, ease: "power3.out" }, 22.3);
+      tl.to("#cursor", { scale: 0.85, duration: 0.07, transformOrigin: "10% 5%" }, 23.0);
+      tl.to("#cursor", { scale: 1, duration: 0.15 }, 23.07);
+      tl.to("#pill", { scale: 0.94, duration: 0.07 }, 23.0);
+      tl.to("#pill", { scale: 1, backgroundColor: "#FFB054", color: "#091625", duration: 0.3, ease: "back.out(2.4)" }, 23.07);
+      tl.to("#cursor", { x: 640, y: 1100, opacity: 0, duration: 0.6, ease: "power2.in" }, 24.2);
+
+      window.__timelines["main"] = tl;
+      tl.seek(0);
+    </script>
+  </body>
+</html>
