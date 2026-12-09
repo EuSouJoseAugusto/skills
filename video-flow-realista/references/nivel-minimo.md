@@ -45,4 +45,7 @@ Mostre antes: roteiro, tabela de cenas e custo (créditos Flow e caracteres da n
 - `immediateRender: false` em todo `fromTo` que começa depois do instante 0.
 - Renders e snapshots disputam o mesmo travamento: rode em sequência e em segundo plano.
 - `hyperframes check` pode estourar 30 s por navegação lenta (`Navigation timeout`): rode de novo antes de investigar.
+- Volume: o render sai em ≈ -19 LUFS; normalize para -14 com `loudnorm` depois do render (`SKILL.md` passo 7).
+- Clipes de pessoa: sem imagem de referência a pessoa e a sala mudam de um clipe para o outro (`SKILL.md` passo 5).
+- Vídeo dentro de cena com tempo próprio e `transform` no CSS de elemento animado são erros do `check`; a correção está na tabela de erros do `SKILL.md`.
 - Não conte entrada de texto simples como transição; conte as da biblioteca (`references/transicoes.md`).

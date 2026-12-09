@@ -126,6 +126,7 @@ Teste rápido: **"isso existe no mundo físico e a câmera filmaria?"** Se sim, 
 - **Telas de celular, notebook ou TV:** gere a tela lisa e de cor sólida (ex.: "flat solid blue screen, no UI") e sobreponha a UI e o logo reais no HyperFrames (`references/montagem.md`).
 
 ### 5. Clipes de vídeo realistas (custam créditos: confirmar)
+- **Mesma pessoa e mesmo lugar em todos os clipes** (achado do teste Gota: dois clipes com prompts parecidos saíram com homens e salas diferentes). Gere primeiro uma imagem (0 créditos) da pessoa no lugar e passe como `first_frame`/`reference_images` de cada clipe, ou use `chain_previous`. Repita a descrição completa da pessoa e do lugar em todo prompt.
 - Sempre **imagem → vídeo**: use a imagem aprovada como primeiro quadro (`flow_generate` type video, first frame). Isso garante o mesmo rosto e cenário e reduz retrabalho.
 - Prompt de movimento curto e físico (`references/realismo.md` → "Movimento"): uma ação, câmera na mão sutil, sem cortes, 4–8 s.
 - Passe `max_credits` e informe o custo antes. Gere 1 variante; só gere mais se reprovar no checklist.
@@ -169,7 +170,8 @@ Teste rápido: **"isso existe no mundo físico e a câmera filmaria?"** Se sim, 
 2. `npx hyperframes snapshot --at <t1,t2,...>` nos momentos-chave. Olhe cada imagem: realismo, legibilidade, área segura, cursor sem cobrir texto.
 3. `npx hyperframes render -o <nome>-v1.mp4`
 4. `ffprobe` para confirmar 1080×1920, faixa de áudio e duração.
-5. Loudness alvo de ≈ -14 LUFS, pico ≤ -1 dBFS. Meça com `ffmpeg -i x.mp4 -af ebur128 -f null -`.
+5. Loudness alvo de ≈ -14 LUFS, pico ≤ -1 dBFS. Meça com `ffmpeg -i x.mp4 -af ebur128=peak=true -f null -`. **O render do HyperFrames costuma sair em ≈ -19 LUFS: normalize sempre depois**, copiando o vídeo e refazendo só o áudio:
+   `ffmpeg -i x.mp4 -c:v copy -af "loudnorm=I=-14:TP=-1.5:LRA=11" -c:a aac -b:a 192k x-final.mp4` (medido: -13,5 LUFS, pico -1,4 dBFS).
 
 ### 8. Entrega
 - Copie para `videos/<nome>-<dur>s.mp4` na pasta da sessão e envie com `SendUserFile`.
@@ -192,6 +194,9 @@ Teste rápido: **"isso existe no mundo físico e a câmera filmaria?"** Se sim, 
 | Anel ou cursor aparece antes da hora | `fromTo` posterior renderizando cedo | `immediateRender: false` nos `fromTo` que começam depois |
 | Áudio "estica" até o fim | `<audio>` sem `data-duration` | Defina a duração de cada arquivo |
 | Transcrição em inglês | `transcribe` sem modelo | `--model small --language pt` |
+| `video_nested_in_timed_element` | `<video>` com `data-start` dentro de uma cena que também tem `data-start` | Tire o vídeo da cena: wrapper `.vwrap` no nível raiz com `z-index`, e a cena fica por cima, transparente |
+| `gsap_css_transform_conflict` | Elemento com `transform: scaleX(0)` no CSS e animado pelo GSAP | Tire o `transform` do CSS e use `tl.set(el, { scaleX: 0 }, 0)` |
+| Voz fraca no vídeo final (≈ -19 LUFS) | O render não normaliza o áudio | `loudnorm` do ffmpeg depois do render (passo 7) |
 | MCP elevenlabs `Failed to connect` | Falta `ELEVENLABS_API_KEY` | Usuário cria a variável e reinicia o app |
 
 ## Arquivos
