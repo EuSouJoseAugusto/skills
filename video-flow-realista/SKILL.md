@@ -197,7 +197,7 @@ Teste rápido: **"isso existe no mundo físico e a câmera filmaria?"** Se sim, 
 - `references/capa-primeiro-quadro.md`: as 6 camadas da capa que prende, regras, prompt modelo e versão em camadas animada.
 - `scripts/paleta.mjs`: `gerar` (paleta para qualquer cor ou emoção), `checar` (valida as leis), `extrair` (mede a paleta real de uma imagem gerada).
 - `assets/capas/` (7), `assets/paletas/` (7 cartelas), `assets/estilos/` (10), `assets/texturas/` (8): exemplos gerados no Flow. **Exemplos, não modelos fixos.**
-- `references/transicoes.md`: leis medidas, como escolher e receita (tempos, eases, SFX) das 26 transições. `assets/transicoes/`: um vídeo de 1,5 s por transição, mais `demo.html` e `demo2.html` com o código de todas.
+- `references/transicoes.md`: leis medidas, como escolher e receita (tempos, eases, SFX) das 38 transições. `assets/transicoes/`: um vídeo de 1,5 s por transição, mais `demo.html`, `demo2.html` e `demo3.html` com o código de todas.
 - `references/realismo.md`: fórmula de prompt foto-real, vocabulário, negativos, exemplos, prompts de movimento e checklist de realismo.
 - `references/montagem.md`: trechos HyperFrames prontos (foto Ken Burns, celular com UI, cursor+clique, chip, palavra fantasma, legendas, SFX com tempos de pico).
 - `scripts/flow-cdp.mjs`: controle direto do Flow via CDP (porta 9333) quando o MCP falha.

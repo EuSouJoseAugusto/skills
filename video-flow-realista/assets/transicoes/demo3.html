@@ -1,0 +1,254 @@
+<!doctype html>
+<html lang="pt-BR" data-resolution="portrait">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <style>
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1080px; height: 1920px; overflow: hidden; background: #091625; }
+      #root { position: relative; width: 100%; height: 100%; overflow: hidden; font-family: "Inter", sans-serif; }
+      .slot { position: absolute; inset: 0; overflow: hidden; }
+      .A, .B { position: absolute; inset: 0; overflow: hidden; }
+      .A { background: radial-gradient(110% 70% at 50% 35%, #133a73 0%, #091625 65%); }
+      .B { background: linear-gradient(180deg, #F2F5FF, #C9D6FF); }
+      .grid { position: absolute; inset: 0; background-image: linear-gradient(rgba(201,214,255,.06) 2px, transparent 2px), linear-gradient(90deg, rgba(201,214,255,.06) 2px, transparent 2px); background-size: 72px 72px; }
+      .ttl { position: absolute; left: 0; width: 1080px; top: 640px; text-align: center; font-family: "League Gothic", sans-serif; font-size: 330px; line-height: .9; }
+      .A .ttl { color: #E6ECFF; text-shadow: 0 6px 0 #3D7BFF, 0 12px 0 #2657C4, 0 30px 40px rgba(0,0,0,.5); }
+      .B .ttl { color: #091625; }
+      .chip { position: absolute; left: 390px; width: 300px; top: 980px; height: 84px; border-radius: 42px; text-align: center; line-height: 84px; font-weight: 900; font-size: 40px; }
+      .am { background: #FFB054; color: #091625; } .bl { background: #3D7BFF; color: #fff; }
+      .pill { position: absolute; left: 300px; width: 480px; height: 76px; border-radius: 38px; background: rgba(201,214,255,.14); border: 2px solid rgba(201,214,255,.35); color: #E6ECFF; font-weight: 700; font-size: 34px; text-align: center; line-height: 72px; }
+      .p1 { top: 1140px; } .p2 { top: 1240px; } .p3 { top: 1340px; }
+      .under { position: absolute; left: 240px; width: 600px; top: 940px; height: 10px; border-radius: 5px; background: #FFB054; transform-origin: 50% 50%; opacity: 0; }
+      .white { position: absolute; inset: 0; background: #fff; opacity: 0; }
+      .beam { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; background: linear-gradient(90deg, rgba(61,123,255,0) 0%, #3D7BFF 30%, #9DB6FF 50%, #3D7BFF 70%, rgba(61,123,255,0) 100%); opacity: 0; }
+      .iris { position: absolute; left: 440px; top: 860px; width: 200px; height: 200px; border-radius: 50%; background: radial-gradient(circle, #F2F5FF 55%, rgba(242,245,255,0) 72%); opacity: 0; }
+      .morph { position: absolute; inset: 0; background: #1b4a8f; opacity: 0; }
+      .line { position: absolute; left: 538px; top: 760px; width: 4px; height: 400px; background: #FFB054; opacity: 0; }
+      .gl { position: absolute; left: 0; width: 1080px; top: 640px; text-align: center; font-family: "League Gothic", sans-serif; font-size: 330px; line-height: .9; opacity: 0; mix-blend-mode: screen; }
+      .gr { color: #ff3b5c; } .gc { color: #3dd6ff; }
+      .card { position: absolute; left: 290px; top: 760px; width: 500px; height: 320px; border-radius: 34px; background: #fff; box-shadow: 0 30px 60px rgba(0,0,0,.35); opacity: 0; padding: 40px; }
+      .card i { display: block; height: 26px; border-radius: 13px; background: #C9D6FF; margin-bottom: 26px; }
+      .card i:first-child { width: 60%; background: #3D7BFF; }
+      .photo { position: absolute; left: 290px; top: 1110px; width: 500px; height: 380px; border-radius: 40px; background: linear-gradient(150deg, #3D7BFF, #9DB6FF 55%, #FFB054); box-shadow: 0 40px 80px rgba(9,22,37,.35); opacity: 0; overflow: hidden; }
+      .photo i { position: absolute; left: 180px; top: 90px; width: 140px; height: 140px; border-radius: 50%; background: rgba(255,255,255,.75); }
+      .hl { position: absolute; left: 215px; top: 650px; width: 650px; height: 300px; background: #091625; transform-origin: 0% 50%; opacity: 0; }
+      .hlt { color: #F2F5FF; opacity: 0; }
+      .str { position: absolute; left: -40px; top: 1080px; width: 1160px; height: 4px; background: #091625; transform: rotate(-3deg); opacity: 0; }
+      .pol { position: absolute; left: 340px; top: 1090px; width: 400px; height: 470px; background: #fff; padding: 26px 26px 90px; box-shadow: 0 30px 60px rgba(9,22,37,.3); opacity: 0; }
+      .pol i { display: block; width: 100%; height: 100%; background: linear-gradient(150deg, #3D7BFF, #9DB6FF 55%, #FFB054); }
+      .pol b { position: absolute; left: 186px; top: -26px; width: 28px; height: 52px; border-radius: 8px; background: #FFB054; }
+      .star { position: absolute; left: 340px; top: 760px; width: 400px; height: 400px; opacity: 0; z-index: 6; }
+      .star polygon { fill: #FFB054; }
+      .ph { position: absolute; top: 1130px; width: 250px; height: 440px; border-radius: 40px; background: #0d1b2e; border: 6px solid #22385a; padding: 30px 22px; opacity: 0; }
+      .ph i { display: block; height: 22px; border-radius: 11px; background: #3D7BFF; margin-bottom: 22px; }
+      .ph i + i { background: #2a4470; width: 80%; }
+      .lt { color: #091625; }
+      .lt span { display: inline-block; opacity: 0; }
+      .ww { position: absolute; left: 0; width: 1080px; top: 700px; text-align: center; font-family: "Inter", sans-serif; font-weight: 800; font-size: 120px; letter-spacing: -0.04em; color: #8a97b5; }
+      .ww span, .ww b { display: inline-block; opacity: 0; }
+      .ww b { color: #091625; font-weight: 900; }
+      .obj { position: absolute; left: 415px; top: 1150px; width: 250px; height: 250px; border-radius: 60px; background: linear-gradient(160deg, #FFB054, #e07f1f); box-shadow: 0 40px 70px rgba(9,22,37,.3); opacity: 0; transform-origin: 50% 100%; }
+      .obj em { position: absolute; top: 80px; width: 34px; height: 50px; border-radius: 17px; background: #091625; }
+      .obj em:first-child { left: 70px; } .obj em + em { left: 146px; }
+      .cl { position: absolute; left: 537px; top: 1070px; width: 6px; height: 260px; background: #3D7BFF; transform-origin: 50% 0%; opacity: 0; }
+      .cn { position: absolute; left: 470px; top: 1320px; width: 140px; height: 140px; border-radius: 50%; background: #FFB054; box-shadow: 0 0 0 16px rgba(255,176,84,.25); opacity: 0; }
+      .trk { position: absolute; left: 240px; top: 1150px; width: 600px; height: 34px; border-radius: 17px; background: rgba(201,214,255,.2); opacity: 0; overflow: hidden; }
+      .fil { width: 100%; height: 100%; border-radius: 17px; background: linear-gradient(90deg, #3D7BFF, #FFB054); transform-origin: 0% 50%; }
+      .lbl { position: absolute; left: 0; width: 1080px; top: 1640px; text-align: center; }
+      .lbl span { display: inline-block; padding: 14px 28px; border-radius: 30px; background: rgba(9,22,37,.82); font-family: "JetBrains Mono", monospace; font-size: 30px; letter-spacing: .12em; color: #FFB054; }
+      #grain { position: absolute; inset: 0; background: url("assets/grao.png"); mix-blend-mode: overlay; opacity: .08; pointer-events: none; z-index: 50; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="18.0" data-width="1080" data-height="1920">
+      <div id="s0" class="slot clip" data-layout-allow-overlap data-layout-allow-occlusion data-start="0.0" data-duration="1.5" data-track-index="1" data-track-kind="graphics">
+        <div class="B" id="b0" data-layout-allow-overlap data-layout-allow-occlusion><div class="ttl">DEPOIS</div><div class="chip bl">cena B</div><div class="under" id="u0"></div></div>
+        <div class="A" id="a0" data-layout-allow-overlap data-layout-allow-occlusion><div class="grid"></div><div class="ttl">ANTES</div><div class="chip am">cena A</div>
+        <div class="pill p1">ponto um</div><div class="pill p2">ponto dois</div><div class="pill p3">ponto três</div></div>
+        
+        <div class="lbl"><span>TRANSIÇÃO 27 · GIRO 3D DE SAÍDA</span></div>
+      </div>
+      <div id="s1" class="slot clip" data-layout-allow-overlap data-layout-allow-occlusion data-start="1.5" data-duration="1.5" data-track-index="1" data-track-kind="graphics">
+        <div class="B" id="b1" data-layout-allow-overlap data-layout-allow-occlusion><div class="ttl">DEPOIS</div><div class="chip bl">cena B</div><div class="under" id="u1"></div></div>
+        <div class="A" id="a1" data-layout-allow-overlap data-layout-allow-occlusion><div class="grid"></div><div class="ttl">ANTES</div><div class="chip am">cena A</div>
+        <div class="pill p1">ponto um</div><div class="pill p2">ponto dois</div><div class="pill p3">ponto três</div></div>
+        <div class="photo" id="pc1"><i></i></div>
+        <div class="lbl"><span>TRANSIÇÃO 28 · POP DE CARTÃO</span></div>
+      </div>
+      <div id="s2" class="slot clip" data-layout-allow-overlap data-layout-allow-occlusion data-start="3.0" data-duration="1.5" data-track-index="1" data-track-kind="graphics">
+        <div class="B" id="b2" data-layout-allow-overlap data-layout-allow-occlusion><div class="ttl">DEPOIS</div><div class="chip bl">cena B</div><div class="under" id="u2"></div></div>
+        <div class="A" id="a2" data-layout-allow-overlap data-layout-allow-occlusion><div class="grid"></div><div class="ttl">ANTES</div><div class="chip am">cena A</div>
+        <div class="pill p1">ponto um</div><div class="pill p2">ponto dois</div><div class="pill p3">ponto três</div></div>
+        
+        <div class="lbl"><span>TRANSIÇÃO 29 · PORTAL CIRCULAR</span></div>
+      </div>
+      <div id="s3" class="slot clip" data-layout-allow-overlap data-layout-allow-occlusion data-start="4.5" data-duration="1.5" data-track-index="1" data-track-kind="graphics">
+        <div class="B" id="b3" data-layout-allow-overlap data-layout-allow-occlusion><div class="ttl">DEPOIS</div><div class="chip bl">cena B</div><div class="under" id="u3"></div></div>
+        <div class="A" id="a3" data-layout-allow-overlap data-layout-allow-occlusion><div class="grid"></div><div class="ttl">ANTES</div><div class="chip am">cena A</div>
+        <div class="pill p1">ponto um</div><div class="pill p2">ponto dois</div><div class="pill p3">ponto três</div></div>
+        <div class="hl" id="hl3"></div><div class="ttl hlt" id="ht3">DEPOIS</div>
+        <div class="lbl"><span>TRANSIÇÃO 30 · MARCA-TEXTO</span></div>
+      </div>
+      <div id="s4" class="slot clip" data-layout-allow-overlap data-layout-allow-occlusion data-start="6.0" data-duration="1.5" data-track-index="1" data-track-kind="graphics">
+        <div class="B" id="b4" data-layout-allow-overlap data-layout-allow-occlusion><div class="ttl">DEPOIS</div><div class="chip bl">cena B</div><div class="under" id="u4"></div></div>
+        <div class="A" id="a4" data-layout-allow-overlap data-layout-allow-occlusion><div class="grid"></div><div class="ttl">ANTES</div><div class="chip am">cena A</div>
+        <div class="pill p1">ponto um</div><div class="pill p2">ponto dois</div><div class="pill p3">ponto três</div></div>
+        <div class="str" id="st4"></div><div class="pol" id="po4"><b></b><i></i></div>
+        <div class="lbl"><span>TRANSIÇÃO 31 · POLAROID EM PÊNDULO</span></div>
+      </div>
+      <div id="s5" class="slot clip" data-layout-allow-overlap data-layout-allow-occlusion data-start="7.5" data-duration="1.5" data-track-index="1" data-track-kind="graphics">
+        <div class="B" id="b5" data-layout-allow-overlap data-layout-allow-occlusion><div class="ttl">DEPOIS</div><div class="chip bl">cena B</div><div class="under" id="u5"></div></div>
+        <div class="A" id="a5" data-layout-allow-overlap data-layout-allow-occlusion><div class="grid"></div><div class="ttl">ANTES</div><div class="chip am">cena A</div>
+        <div class="pill p1">ponto um</div><div class="pill p2">ponto dois</div><div class="pill p3">ponto três</div></div>
+        <svg class="star" id="sr5" viewBox="0 0 400 400"><polygon points="400.0,200.0 285.0,222.8 373.2,300.0 262.2,262.2 300.0,373.2 222.8,285.0 200.0,400.0 177.2,285.0 100.0,373.2 137.8,262.2 26.8,300.0 115.0,222.8 0.0,200.0 115.0,177.2 26.8,100.0 137.8,137.8 100.0,26.8 177.2,115.0 200.0,0.0 222.8,115.0 300.0,26.8 262.2,137.8 373.2,100.0 285.0,177.2" /></svg>
+        <div class="lbl"><span>TRANSIÇÃO 32 · ESTRELA QUE VARRE</span></div>
+      </div>
+      <div id="s6" class="slot clip" data-layout-allow-overlap data-layout-allow-occlusion data-start="9.0" data-duration="1.5" data-track-index="1" data-track-kind="graphics">
+        <div class="B" id="b6" data-layout-allow-overlap data-layout-allow-occlusion><div class="ttl">DEPOIS</div><div class="chip bl">cena B</div><div class="under" id="u6"></div></div>
+        <div class="A" id="a6" data-layout-allow-overlap data-layout-allow-occlusion><div class="grid"></div><div class="ttl">ANTES</div><div class="chip am">cena A</div>
+        <div class="pill p1">ponto um</div><div class="pill p2">ponto dois</div><div class="pill p3">ponto três</div></div>
+        <div class="ph" id="ph6_0"><i></i><i></i><i></i></div><div class="ph" id="ph6_1"><i></i><i></i><i></i></div><div class="ph" id="ph6_2"><i></i><i></i><i></i></div>
+        <div class="lbl"><span>TRANSIÇÃO 33 · SUBIDA ESCALONADA</span></div>
+      </div>
+      <div id="s7" class="slot clip" data-layout-allow-overlap data-layout-allow-occlusion data-start="10.5" data-duration="1.5" data-track-index="1" data-track-kind="graphics">
+        <div class="B" id="b7" data-layout-allow-overlap data-layout-allow-occlusion><div class="ttl">DEPOIS</div><div class="chip bl">cena B</div><div class="under" id="u7"></div></div>
+        <div class="A" id="a7" data-layout-allow-overlap data-layout-allow-occlusion><div class="grid"></div><div class="ttl">ANTES</div><div class="chip am">cena A</div>
+        <div class="pill p1">ponto um</div><div class="pill p2">ponto dois</div><div class="pill p3">ponto três</div></div>
+        <div class="ttl lt" id="lt7"><span>D</span><span>E</span><span>P</span><span>O</span><span>I</span><span>S</span></div>
+        <div class="lbl"><span>TRANSIÇÃO 34 · LETRAS CAEM</span></div>
+      </div>
+      <div id="s8" class="slot clip" data-layout-allow-overlap data-layout-allow-occlusion data-start="12.0" data-duration="1.5" data-track-index="1" data-track-kind="graphics">
+        <div class="B" id="b8" data-layout-allow-overlap data-layout-allow-occlusion><div class="ttl">DEPOIS</div><div class="chip bl">cena B</div><div class="under" id="u8"></div></div>
+        <div class="A" id="a8" data-layout-allow-overlap data-layout-allow-occlusion><div class="grid"></div><div class="ttl">ANTES</div><div class="chip am">cena A</div>
+        <div class="pill p1">ponto um</div><div class="pill p2">ponto dois</div><div class="pill p3">ponto três</div></div>
+        <div class="ww" id="ww8"><span>isso</span> <span>muda</span> <b>tudo.</b></div>
+        <div class="lbl"><span>TRANSIÇÃO 35 · PALAVRA A PALAVRA</span></div>
+      </div>
+      <div id="s9" class="slot clip" data-layout-allow-overlap data-layout-allow-occlusion data-start="13.5" data-duration="1.5" data-track-index="1" data-track-kind="graphics">
+        <div class="B" id="b9" data-layout-allow-overlap data-layout-allow-occlusion><div class="ttl">DEPOIS</div><div class="chip bl">cena B</div><div class="under" id="u9"></div></div>
+        <div class="A" id="a9" data-layout-allow-overlap data-layout-allow-occlusion><div class="grid"></div><div class="ttl">ANTES</div><div class="chip am">cena A</div>
+        <div class="pill p1">ponto um</div><div class="pill p2">ponto dois</div><div class="pill p3">ponto três</div></div>
+        <div class="obj" id="ob9"><em></em><em></em></div>
+        <div class="lbl"><span>TRANSIÇÃO 36 · QUEDA COM QUIQUE</span></div>
+      </div>
+      <div id="s10" class="slot clip" data-layout-allow-overlap data-layout-allow-occlusion data-start="15.0" data-duration="1.5" data-track-index="1" data-track-kind="graphics">
+        <div class="B" id="b10" data-layout-allow-overlap data-layout-allow-occlusion><div class="ttl">DEPOIS</div><div class="chip bl">cena B</div><div class="under" id="u10"></div></div>
+        <div class="A" id="a10" data-layout-allow-overlap data-layout-allow-occlusion><div class="grid"></div><div class="ttl">ANTES</div><div class="chip am">cena A</div>
+        <div class="pill p1">ponto um</div><div class="pill p2">ponto dois</div><div class="pill p3">ponto três</div></div>
+        <div class="cl" id="cl10"></div><div class="cn" id="cn10"></div>
+        <div class="lbl"><span>TRANSIÇÃO 37 · CONECTOR DESENHADO</span></div>
+      </div>
+      <div id="s11" class="slot clip" data-layout-allow-overlap data-layout-allow-occlusion data-start="16.5" data-duration="1.5" data-track-index="1" data-track-kind="graphics">
+        <div class="B" id="b11" data-layout-allow-overlap data-layout-allow-occlusion><div class="ttl">DEPOIS</div><div class="chip bl">cena B</div><div class="under" id="u11"></div></div>
+        <div class="A" id="a11" data-layout-allow-overlap data-layout-allow-occlusion><div class="grid"></div><div class="ttl">ANTES</div><div class="chip am">cena A</div>
+        <div class="pill p1">ponto um</div><div class="pill p2">ponto dois</div><div class="pill p3">ponto três</div></div>
+        <div class="trk" id="tk11"><div class="fil" id="fl11"></div></div>
+        <div class="lbl"><span>TRANSIÇÃO 38 · BARRA DE PROGRESSO</span></div>
+      </div>
+      <div id="grain" aria-hidden="true"></div>
+    </div>
+    <script>
+      const tl = gsap.timeline({ paused: true });
+      const T = (i) => i * 1.5;
+      // entrada leve da cena A e B (todas): títulos já no quadro
+      for (let i = 0; i < 12; i++) tl.fromTo("#a" + i + " .ttl", { scale: 1.04 }, { scale: 1, duration: 0.5, ease: "power2.out" }, T(i));
+      let i, t;
+
+      // 27 giro 3D de saída: o título gira em perspectiva e voa para fora; o novo volta girando
+      i = 0; t = T(i);
+      tl.to(["#a0 .chip", "#a0 .pill"], { opacity: 0, duration: 0.15 }, t + 0.45);
+      tl.to("#a0 .ttl", { rotationY: 70, rotationX: 25, x: 600, y: -700, scale: 1.6, filter: "blur(8px)", transformPerspective: 1200, duration: 0.42, ease: "power3.in" }, t + 0.45);
+      tl.to("#a0", { opacity: 0, duration: 0.2 }, t + 0.72);
+      tl.fromTo("#b0 .ttl", { rotationY: -60, x: -320, opacity: 0, transformPerspective: 1200 }, { rotationY: 0, x: 0, opacity: 1, duration: 0.5, ease: "power3.out" }, t + 0.75);
+
+      // 28 pop de cartão: o texto sai de lado e um cartão de foto estoura do centro com sobra
+      i = 1; t = T(i);
+      tl.set("#b1 .chip", { opacity: 0 }, t);
+      tl.to(["#a1 .ttl", "#a1 .chip", "#a1 .pill"], { x: -260, opacity: 0, filter: "blur(10px)", duration: 0.25, ease: "power3.in", stagger: 0.03 }, t + 0.45);
+      tl.to("#a1", { opacity: 0, duration: 0.2 }, t + 0.62);
+      tl.fromTo("#pc1", { opacity: 1, scale: 0.25, rotation: -8 }, { scale: 1, rotation: 0, duration: 0.5, ease: "back.out(1.8)", immediateRender: false }, t + 0.68);
+      tl.fromTo("#b1 .ttl", { y: 50, opacity: 0 }, { y: 0, opacity: 1, duration: 0.35, ease: "power3.out" }, t + 0.75);
+
+      // 29 portal circular: um círculo se abre com a cena nova dentro, segura e cresce até cobrir
+      i = 2; t = T(i);
+      tl.set("#b2", { zIndex: 5, clipPath: "circle(0px at 540px 900px)" }, t);
+      tl.to("#b2", { clipPath: "circle(260px at 540px 900px)", duration: 0.28, ease: "back.out(1.6)" }, t + 0.42);
+      tl.to("#b2", { clipPath: "circle(1300px at 540px 900px)", duration: 0.35, ease: "power3.in" }, t + 0.78);
+
+      // 30 marca-texto: a barra escura corre atrás da palavra e a palavra nasce dentro dela
+      i = 3; t = T(i);
+      tl.set(["#b3 .ttl", "#b3 .chip"], { opacity: 0 }, t);
+      tl.to("#a3", { opacity: 0, filter: "blur(10px)", duration: 0.25 }, t + 0.45);
+      tl.fromTo("#hl3", { opacity: 1, scaleX: 0 }, { scaleX: 1, duration: 0.3, ease: "power3.inOut", immediateRender: false }, t + 0.62);
+      tl.fromTo("#ht3", { opacity: 1, clipPath: "inset(0px 100% 0px 0px)" }, { clipPath: "inset(0px 0% 0px 0px)", duration: 0.3, ease: "power3.inOut", immediateRender: false }, t + 0.72);
+
+      // 31 polaroid em pêndulo: o varal aparece e a foto cai presa no pino, balançando até parar
+      i = 4; t = T(i);
+      tl.set("#b4 .chip", { opacity: 0 }, t);
+      tl.to(["#a4 .ttl", "#a4 .chip", "#a4 .pill"], { y: -120, opacity: 0, duration: 0.25, ease: "power2.in", stagger: 0.03 }, t + 0.45);
+      tl.to("#a4", { opacity: 0, duration: 0.25 }, t + 0.6);
+      tl.fromTo("#st4", { opacity: 1, scaleX: 0 }, { scaleX: 1, duration: 0.3, ease: "power3.out", transformOrigin: "0% 50%", immediateRender: false }, t + 0.6);
+      tl.fromTo("#po4", { opacity: 1, y: -1100, rotation: 22 }, { y: 0, duration: 0.35, ease: "power3.in", transformOrigin: "50% 0%", immediateRender: false }, t + 0.66);
+      tl.to("#po4", { rotation: 0, duration: 0.6, ease: "elastic.out(1.2, 0.35)" }, t + 1.0);
+      tl.set("#b4 .ttl", { y: -200 }, t);
+
+      // 32 estrela que varre: uma estrela gira, cresce até cobrir a tela e sai, levando a cena junto
+      i = 5; t = T(i);
+      tl.fromTo("#sr5", { opacity: 1, x: -600, y: 900, scale: 0.3, rotation: 0 }, { x: 0, y: 0, scale: 7, rotation: 140, duration: 0.36, ease: "power3.in", immediateRender: false }, t + 0.42);
+      tl.set("#a5", { opacity: 0 }, t + 0.78);
+      tl.to("#sr5", { x: 900, y: -1300, scale: 7.5, rotation: 230, duration: 0.36, ease: "power3.out" }, t + 0.78);
+
+      // 33 subida escalonada: tudo sobe e sai em cascata, e as telas novas sobem do pé da tela
+      i = 6; t = T(i);
+      tl.set("#b6 .chip", { opacity: 0 }, t);
+      tl.set("#b6 .ttl", { y: -120 }, t);
+      [[90, -4], [415, 0], [740, 4]].forEach((p, k) => tl.set("#ph6_" + k, { left: p[0], rotation: p[1] }, t));
+      tl.to(["#a6 .ttl", "#a6 .chip", "#a6 .p1", "#a6 .p2", "#a6 .p3"], { y: -1200, duration: 0.38, ease: "power3.in", stagger: 0.04 }, t + 0.42);
+      tl.to("#a6", { opacity: 0, duration: 0.2 }, t + 0.68);
+      tl.fromTo("#b6 .ttl", { y: 900 }, { y: -120, duration: 0.45, ease: "power3.out", immediateRender: false }, t + 0.7);
+      [0, 1, 2].forEach((k) => tl.fromTo("#ph6_" + k, { opacity: 1, y: 1000 }, { y: 0, duration: 0.45, ease: "power3.out", immediateRender: false }, t + 0.76 + k * 0.06));
+
+      // 34 letras caem: o título novo chega letra por letra, de cima, desfocado
+      i = 7; t = T(i);
+      tl.set(["#b7 .ttl", "#b7 .chip"], { opacity: 0 }, t);
+      tl.to("#a7", { opacity: 0, filter: "blur(12px)", duration: 0.28, ease: "power2.in" }, t + 0.45);
+      tl.fromTo("#lt7 span", { opacity: 0, y: -260, filter: "blur(12px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.4, ease: "back.out(2)", stagger: 0.05 }, t + 0.66);
+
+      // 35 palavra a palavra: a frase nova acende uma palavra de cada vez; a última vem forte
+      i = 8; t = T(i);
+      tl.set(["#b8 .ttl", "#b8 .chip"], { opacity: 0 }, t);
+      tl.to("#a8", { opacity: 0, filter: "blur(12px)", duration: 0.25 }, t + 0.45);
+      tl.fromTo("#ww8 span, #ww8 b", { opacity: 0, y: 30, filter: "blur(10px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.22, ease: "power3.out", stagger: 0.12 }, t + 0.66);
+      tl.fromTo("#ww8 b", { scale: 1.25 }, { scale: 1, duration: 0.3, ease: "back.out(2)", immediateRender: false }, t + 0.9);
+
+      // 36 queda com quique: o objeto cai do alto, amassa no chão e volta ao formato
+      i = 9; t = T(i);
+      tl.set("#b9 .chip", { opacity: 0 }, t);
+      tl.to("#a9", { opacity: 0, duration: 0.3 }, t + 0.45);
+      tl.fromTo("#ob9", { opacity: 1, y: -1300 }, { y: 0, duration: 0.38, ease: "power2.in", immediateRender: false }, t + 0.45);
+      tl.to("#ob9", { scaleY: 0.72, scaleX: 1.2, duration: 0.08, ease: "power2.out" }, t + 0.83);
+      tl.to("#ob9", { scaleY: 1, scaleX: 1, y: -60, duration: 0.18, ease: "power2.out" }, t + 0.91);
+      tl.to("#ob9", { y: 0, duration: 0.18, ease: "bounce.out" }, t + 1.09);
+
+      // 37 conector desenhado: a cena troca e uma linha desce do chip até um nó que estoura
+      i = 10; t = T(i);
+      tl.to("#a10", { opacity: 0, filter: "blur(10px)", duration: 0.25 }, t + 0.45);
+      tl.fromTo("#cl10", { opacity: 1, scaleY: 0 }, { scaleY: 1, duration: 0.3, ease: "power2.inOut", immediateRender: false }, t + 0.68);
+      tl.fromTo("#cn10", { opacity: 1, scale: 0 }, { scale: 1, duration: 0.35, ease: "back.out(2.4)", immediateRender: false }, t + 0.95);
+
+      // 38 barra de progresso: a cena some, sobra a barra que enche; cheia, ela some e a próxima sobe
+      i = 11; t = T(i);
+      tl.set("#b11 .chip", { opacity: 0 }, t);
+      tl.to(["#a11 .ttl", "#a11 .chip", "#a11 .pill"], { opacity: 0, y: -40, duration: 0.2, stagger: 0.03 }, t + 0.38);
+      tl.fromTo("#tk11", { opacity: 0 }, { opacity: 1, duration: 0.12 }, t + 0.42);
+      tl.fromTo("#fl11", { scaleX: 0 }, { scaleX: 1, duration: 0.4, ease: "power2.inOut" }, t + 0.45);
+      tl.to("#tk11", { scaleX: 0, transformOrigin: "100% 50%", duration: 0.2, ease: "power3.in" }, t + 0.86);
+      tl.to("#a11", { opacity: 0, duration: 0.2 }, t + 0.86);
+      tl.fromTo("#b11 .ttl", { y: 80, opacity: 0 }, { y: 0, opacity: 1, duration: 0.4, ease: "power3.out" }, t + 0.95);
+
+      window.__timelines["main"] = tl;
+    </script>
+  </body>
+</html>

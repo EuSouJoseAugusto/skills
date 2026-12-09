@@ -2,7 +2,7 @@
 
 A transição é o que separa um vídeo "montado" de um vídeo **produzido**. Nos vídeos de referência que analisei (motion design de SaaS, app de apostas, educação e estúdio criativo), quase não há corte seco parado: cada troca de cena acontece **através de algo**. Pode ser luz, um objeto, movimento ou a própria tipografia.
 
-Cada uma das 26 transições abaixo tem um vídeo de 1,5 s em `assets/transicoes/NN-nome.mp4`: 0,5 s de cena A, cerca de 0,5 s de transição e 0,5 s de cena B. O código completo e funcionando está em `assets/transicoes/demo.html` (01–12, 18 s) e `assets/transicoes/demo2.html` (13–26, 21 s), projetos HyperFrames. Copie o bloco da transição que quiser.
+Cada uma das 38 transições abaixo tem um vídeo de 1,5 s em `assets/transicoes/NN-nome.mp4`: 0,5 s de cena A, cerca de 0,5 s de transição e 0,5 s de cena B. O código completo e funcionando está em `assets/transicoes/demo.html` (01–12, 18 s) `assets/transicoes/demo2.html` (13–26, 21 s) e `assets/transicoes/demo3.html` (27–38, 18 s), projetos HyperFrames. Copie o bloco da transição que quiser.
 
 ## Leis medidas nas referências
 
@@ -12,7 +12,7 @@ Cada uma das 26 transições abaixo tem um vídeo de 1,5 s em `assets/transicoes
 4. **O blur vende a velocidade.** Todo movimento rápido ganha `blur` de 10–20 px no pico e volta a 0 na chegada. Sem blur, o movimento parece "deslizar".
 5. **A cena B chega um pouco errada e se acomoda.** Entra com escala de 1,1 a 1,35 (ou blur) e assenta em 1 com `power3.out` em 0,3–0,5 s. Esse assentamento é o que faz parecer câmera.
 6. **No mínimo 4 transições por vídeo** (regra fixa da skill), com 2–4 famílias.
-7. **Família consistente.** Cada vídeo usa **2 a 4 famílias** de transição e repete: o vídeo verde usa whip, cartões e zoom-através; o roxo usa bloom branco; o preto usa corte no beat com punch. Não misture as 26 no mesmo vídeo.
+7. **Família consistente.** Cada vídeo usa **2 a 4 famílias** de transição e repete: o vídeo verde usa whip, cartões e zoom-através; o roxo usa bloom branco; o preto usa corte no beat com punch. Não misture as 38 no mesmo vídeo.
 8. **No tempo da fala ou da batida.** O pico (o quadro mais branco, mais borrado ou o corte) cai no início da palavra-chave ou no tempo forte. Com voz, use o tempo da palavra vindo do `transcribe`.
 9. **SFX em toda transição:** whoosh no whip, no push e nos cartões; pop ou "bloop" no morph e na íris; impacto ou "hit" no corte com punch; glitch digital no glitch. O pico do SFX cai no pico visual (veja os offsets em `montagem.md`).
 10. **Cor de passagem da paleta.** O "branco" do bloom e da íris é a cor clara da paleta (`--clara`), não `#fff` puro. O feixe usa `--dominante`, e o morph passa pelo `--acento`.
@@ -30,10 +30,14 @@ Cada uma das 26 transições abaixo tem um vídeo de 1,5 s em `assets/transicoes
 | Luxo, editorial calmo | 13 subida de objeto, 14 fundo fixo, 15 branco + traço |
 | Dados, educação | 23 morph de ícone, 24 crescimento de dados, 21 esteira de texto |
 | Cinema, retrato, hype | 25 texto atrás do sujeito, 16 pan 3D, 19 flash + pop |
+| Editorial com papel e colagem | 31 polaroid em pêndulo, 30 marca-texto, 28 pop de cartão |
+| Tutorial, lista de dicas ("#1, #2...") | 32 estrela que varre, 34 letras caem, 33 subida escalonada |
+| Explicação narrada, legenda forte | 35 palavra a palavra, 37 conector desenhado, 38 barra de progresso |
+| Marca e logo 3D, mascote | 27 giro 3D de saída, 36 queda com quique, 29 portal circular |
 
 **Regra de ouro:** a transição mais forte do vídeo vai **antes do CTA** ou na revelação do produto. As outras ficam discretas.
 
-## As 26 transições
+## As 38 transições
 
 Notação: `t` é o início do trecho da transição na timeline. A cena A ocupa `t` → `t+0,5`, a transição vai de `t+0,45` a `t+1,0` e a cena B vai até `t+1,5`. A está **por cima** de B no HTML.
 
@@ -197,6 +201,69 @@ Uma forma fica parada no mesmo lugar e o mundo corta em volta dela. Vídeo preto
 - Forma entra (`scale 0→1`, `back.out(1.8)`). No corte: A some num quadro, forma dá punch `1.08→1`, itens de B sobem.
 - **Use em:** comparação (antes/depois, ele/você), continuidade de marca. **SFX:** "hit" seco.
 
+### 27 · Giro 3D de saída (`27-giro-3d-saida.mp4`)
+O título (ou logo 3D) gira em perspectiva e voa para fora pelo canto; o novo volta girando do lado oposto. Vídeo IA preto e branco (logo do ChatGPT).
+- A: `rotationY 70`, `rotationX 25`, `x +600`, `y -700`, `scale 1.6`, `blur 8`, `transformPerspective 1200`, 0,42 s, `power3.in`.
+- B: `rotationY -60→0`, `x -320→0`, 0,5 s, `power3.out`.
+- **Use em:** saída de logo ou objeto 3D. **SFX:** whoosh grave.
+
+### 28 · Pop de cartão (`28-pop-de-cartao.mp4`)
+O texto sai de lado e um cartão de foto/vídeo estoura do centro com sobra. Vídeo IA preto e branco (cartões com gato e vídeos).
+- Texto de A: `x -260`, `blur 10`, 0,25 s, escalonado. Cartão: `scale .25→1`, `rotation -8→0`, 0,5 s, `back.out(1.8)`, sombra grande.
+- **Use em:** mostrar exemplo, print ou clipe do Flow. **SFX:** pop.
+
+### 29 · Portal circular (`29-portal-circular.mp4`)
+Um círculo se abre com a cena nova **dentro**, segura um instante e cresce até cobrir tudo. Vídeo IA preto e branco (janela redonda com a pessoa no computador).
+- B por cima: `clip-path circle(0)→circle(260px)` em 0,28 s `back.out(1.6)`; segura 0,1 s; `→circle(1300px)` em 0,35 s `power3.in`.
+- Diferença da 05 (íris): aqui o círculo já mostra a cena nova e pausa antes de abrir.
+- **Use em:** "olhe por esta janela", foto do Flow em destaque. **SFX:** "bloop" + whoosh.
+
+### 30 · Marca-texto (`30-marca-texto.mp4`)
+Uma barra sólida corre por trás da palavra-chave e a palavra nasce dentro dela, em contraste. Vídeo IA preto e branco ("changing so fast", "be replaced").
+- Barra: `scaleX 0→1`, origem à esquerda, 0,3 s, `power3.inOut`. Palavra clara: `clip-path inset(0 100% 0 0)→inset(0)`, 0,3 s, começando 0,1 s depois.
+- **Use em:** destacar a palavra da fala. Com voz, no tempo exato da palavra. **SFX:** "swipe" de marcador.
+
+### 31 · Polaroid em pêndulo (`31-polaroid-pendulo.mp4`)
+Um varal se desenha e a foto cai presa no pino, balançando até parar. Vídeo IA preto e branco ("3 types of people").
+- Varal: `scaleX 0→1`, 0,3 s. Foto: `y -1100→0` em 0,35 s `power3.in`, origem no topo; depois `rotation 22→0` com `elastic.out(1.2, .35)` em 0,6 s.
+- **Use em:** listas com fotos, "tipos de pessoa", antes/depois. **SFX:** "clack" de pregador + "swing".
+
+### 32 · Estrela que varre (`32-estrela-varredura.mp4`)
+Uma estrela pontuda entra girando do canto, cresce até cobrir a tela e sai pelo canto oposto levando a cena junto. Vídeo das dicas do Claude (estrela preta entre "#1", "#2"...).
+- Estrela (SVG, cor de acento): `x -600, y +900, scale .3 → centro, scale 7, rotation 140`, 0,36 s, `power3.in`; troca A→B no pico; sai `x +900, y -1300`, 0,36 s, `power3.out`.
+- **Use em:** separar itens numerados. Repita a cada item, como no vídeo de referência. **SFX:** whoosh rápido.
+
+### 33 · Subida escalonada (`33-subida-escalonada.mp4`)
+Tudo sobe e sai em cascata, e as telas novas sobem do pé da tela, uma após a outra. Vídeo das dicas do Claude (prints que sobem).
+- Itens de A: `y -1200`, 0,38 s, `power3.in`, escalonado 0,04 s. Telas de B: `y +1000→0`, 0,45 s, `power3.out`, escalonado 0,06 s, levemente giradas (±4°).
+- **Use em:** mostrar várias telas do app ou prints. **SFX:** whooshes curtos em sequência.
+
+### 34 · Letras caem (`34-letras-caem.mp4`)
+O título novo chega letra por letra, de cima, desfocado, com um pequeno quique. Vídeo das dicas do Claude ("FLUFF", "END").
+- Cada letra em `<span>`: `y -260→0`, `blur 12→0`, 0,4 s, `back.out(2)`, escalonado 0,05 s.
+- **Use em:** palavra de impacto curta. **SFX:** "ticks" por letra ou um impacto no fim.
+
+### 35 · Palavra a palavra (`35-palavra-a-palavra.mp4`)
+A frase nova acende uma palavra de cada vez, em cinza, e a palavra-chave chega escura, maior e assenta. É o motor de quase todo o vídeo do Chatbox e do Glasser.
+- Cada palavra: `y 30→0`, `blur 10→0`, 0,22 s, `power3.out`, escalonado 0,12 s (ou no tempo de cada palavra da voz).
+- Palavra-chave: cor escura + peso 900, `scale 1.25→1` com `back.out(2)`.
+- **Use em:** vídeo narrado, como legenda que faz parte do design. **SFX:** nenhum; a voz conduz.
+
+### 36 · Queda com quique (`36-queda-com-quique.mp4`)
+Um objeto ou mascote cai do alto, amassa no chão e volta ao formato. Vídeo do Glasser (o robozinho).
+- `y -1300→0` em 0,38 s `power2.in`; no impacto `scaleY .72`, `scaleX 1.2` em 0,08 s; volta a 1 subindo 60 px; assenta com `bounce.out`. Origem na base.
+- **Use em:** mascote, produto, ícone que "chega". **SFX:** "boing" ou impacto leve.
+
+### 37 · Conector desenhado (`37-conector-desenhado.mp4`)
+A cena troca e uma linha desce de um elemento até um nó que estoura, ligando ideias. Vídeo do Glasser (robô → globo).
+- Linha: `scaleY 0→1`, origem no topo, 0,3 s, `power2.inOut`. Nó: `scale 0→1`, 0,35 s, `back.out(2.4)`, com halo.
+- **Use em:** causa → efeito, fluxo, "isso se conecta a aquilo". **SFX:** "tick" + pop.
+
+### 38 · Barra de progresso (`38-barra-de-progresso.mp4`)
+A cena some e sobra uma barra que enche; cheia, ela se recolhe e a próxima cena sobe. Vídeo do Chatbox ("watch till the end").
+- Barra: `scaleX 0→1`, 0,4 s, `power2.inOut`; recolhe `scaleX→0` pela direita em 0,2 s `power3.in`. Título B sobe 80 px.
+- **Use em:** "assista até o fim", etapas, carregamento. **SFX:** "riser" curto + "ding".
+
 ## Erros comuns
 
 | Erro | Correção |
@@ -207,6 +274,7 @@ Uma forma fica parada no mesmo lugar e o mundo corta em volta dela. Vídeo preto
 | 6+ tipos de transição num vídeo | 2–4 famílias, repetidas com variação |
 | Revelar a cena B com `clip-path` com A por cima | Ponha B acima (`zIndex`) no momento da revelação |
 | Girar ou escalar SVG com `transformOrigin` em px | Use `svgOrigin: "x y"` |
+| Animar letra a letra num texto inteiro | Quebre cada letra ou palavra em `<span>` com `display: inline-block` |
 | `clip-path` animado a partir de `none` | Defina o valor inicial no mesmo formato (`circle()`, `inset()`) |
 | Flash branco puro estourando | Use `--clara` da paleta e no máximo 85% de opacidade |
 | Transição sem som | Todo pico visual tem um SFX |
