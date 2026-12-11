@@ -12,6 +12,10 @@ Pilha:
 - **ElevenLabs** (MCP `elevenlabs`) para a narração (e, opcionalmente, trilha ou efeitos).
 - **HyperFrames** (skill `hyperframes`) para montar, checar e renderizar.
 
+## Nível-alvo: padrão fluxo
+
+O acabamento de `assets/exemplos/fluxo` é o nível que o dono da skill considera perfeito, e **todo vídeo feito com ela deve chegar a esse nível**: ritmo de uma transição a cada ~3 s com ≥ 7 famílias e SFX em cada, fundo vivo (nunca chapado), títulos com brilho, UI com cara de produto (números que contam, gráficos que se desenham), cards 3D com panorâmica. Leia `references/padrao-fluxo.md` (checklist, peças com tempos e eases, prompt e armadilhas) antes do briefing. Com mundo físico, some o ultrarrealismo do `gota-v2`.
+
 ## Nível mínimo (piso, não teto)
 
 Todo vídeo desta skill entrega **pelo menos** o nível de `assets/exemplos/outlier-v8` e `bastidores-v8`: narração humana do ElevenLabs, textos na tela sincronizados palavra a palavra, uma transição a cada 3–5 s com SFX, Flow só onde existe mundo físico, paleta medida. A skill deve permitir que qualquer agente, só com um prompt detalhado, faça igual ou melhor. Leia `references/nivel-minimo.md` (piso medido, **prompt modelo** para o usuário e passo a passo da narração) antes do briefing e confira o piso antes de entregar.
@@ -225,6 +229,7 @@ Teste rápido: **"isso existe no mundo físico e a câmera filmaria?"** Se sim, 
 
 ## Arquivos
 
+- `references/padrao-fluxo.md`: **o nível-alvo de acabamento** (exemplo `assets/exemplos/fluxo`).
 - `references/nivel-minimo.md`: **o piso de qualidade**, prompt detalhado modelo para o usuário e fluxo da narração sincronizada. `assets/exemplos/`: os vídeos de referência (`gota-v2` é o modelo de ultrarrealismo) (vídeo 540×960, timeline `index.html`, narração em frases).
 - `references/paletas.md`: **a etapa principal.** Leis medidas de paletas que "encaixam", papéis de cada cor, modos, como fazer o Flow obedecer, CSS e erros.
 - `references/estilos.md`: 10 estilos visuais (nicho → estilo → paleta, tipografia, câmera, ritmo) e prompt modelo.

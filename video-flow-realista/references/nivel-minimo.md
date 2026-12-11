@@ -1,5 +1,7 @@
 # Nível mínimo de entrega (o piso, não o teto)
 
+> **Alvo:** o acabamento do `assets/exemplos/fluxo` (`references/padrao-fluxo.md`) é o nível que se espera de todo vídeo. O piso abaixo é o mínimo para entregar; mire no alvo.
+
 Os vídeos `assets/exemplos/outlier-v8` e `assets/exemplos/bastidores-v8` são o **mínimo aceitável** de qualquer vídeo feito com esta skill. A skill existe para que qualquer agente de IA, só com um prompt detalhado, entregue um vídeo **igual ou melhor**. Abaixo disso, o vídeo não está pronto.
 
 ## Piso medido (confira antes de entregar)
@@ -8,7 +10,7 @@ Os vídeos `assets/exemplos/outlier-v8` e `assets/exemplos/bastidores-v8` são o
 |---|---|
 | Ultrarrealismo | O foco do vídeo: fotos/filmagem reais em quase todas as cenas, mesma pessoa e mesma luz, UI e texto **por cima** (telas medidas). Fundo chapado em código só em cena de tipografia pura. Modelo: `assets/exemplos/gota-v2` |
 | Narração | Voz humana de narrador (ElevenLabs, `eleven_v4`, pt-BR), texto escrito pelo agente, sem robô |
-| Transições | Uma a cada 3–5 s (30 s → 8–11; 60 s → 15–20), de 3–5 famílias, com SFX em cada |
+| Transições | Uma a cada 3–5 s (30 s → 8–11; 60 s → 15–20), de 3–5 famílias, com SFX em cada. **Alvo fluxo:** ≈ uma a cada 3 s, ≥ 7 famílias |
 | Texto na tela | Cada palavra entra no instante em que é falada (tempos do Parakeet, nunca estimados) |
 | Flow × código | Cada cena julgada: mundo físico no Flow, texto/UI/gráfico em código (`SKILL.md` 1c) |
 | Paleta | Gerada e medida (`scripts/paleta.mjs`), grão, capa que prende |

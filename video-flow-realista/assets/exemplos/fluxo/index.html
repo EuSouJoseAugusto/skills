@@ -1,0 +1,474 @@
+<!doctype html>
+<html lang="pt-BR" data-resolution="portrait" data-composition-variables='[{"id":"cta","type":"string","label":"CTA","default":"Quero entrar"}]'>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <style>
+      :root { --deep:#0B2E15; --mid:#1C5E2A; --lime:#B8F25B; --lime2:#7ED43A; --green:#1F7A24; --ink:#0E2614; --paper:#F5FBF0; --red:#E0533D; --font:"Inter",sans-serif; }
+      * { margin:0; padding:0; box-sizing:border-box; }
+      html, body { width:1080px; height:1920px; overflow:hidden; background:var(--paper); }
+      #root { position:relative; width:100%; height:100%; overflow:hidden; font-family:var(--font); color:#fff; background:var(--paper); }
+      /* fundos: camada clara e camada escura, com manchas que derivam */
+      .bgl { position:absolute; inset:0; overflow:hidden; }
+      #bgL { background:var(--paper); }
+      #bgD { background:#0B2E15; opacity:0; }
+      .blob { position:absolute; left:0; top:0; width:1500px; height:1500px; border-radius:50%; }
+      #l1 { background:radial-gradient(closest-side, rgba(184,242,91,.95), rgba(184,242,91,0)); }
+      #l2 { background:radial-gradient(closest-side, rgba(126,212,58,.75), rgba(126,212,58,0)); }
+      #d1 { background:radial-gradient(closest-side, rgba(126,212,58,.6), rgba(126,212,58,0)); }
+      #d2 { background:radial-gradient(closest-side, rgba(184,242,91,.35), rgba(184,242,91,0)); }
+      #d3 { background:radial-gradient(closest-side, rgba(4,20,9,.85), rgba(4,20,9,0)); }
+      .scene { position:absolute; inset:0; overflow:hidden; }
+      .w { display:inline-block; }
+      .glow { color:var(--lime); text-shadow:0 0 36px rgba(184,242,91,.55), 0 0 2px rgba(184,242,91,.9); }
+      .ctr { position:absolute; left:0; width:1080px; text-align:center; }
+
+      /* S1 */
+      #row1 { position:absolute; left:0; top:860px; width:1080px; display:flex; justify-content:center; align-items:center; gap:28px; }
+      #voce { font-size:84px; font-weight:700; color:var(--ink); letter-spacing:-0.03em; }
+      #chipw { position:relative; width:470px; height:124px; }
+      #chip { position:absolute; inset:0; border-radius:18px; background:var(--lime); overflow:hidden; }
+      .cw { position:absolute; left:0; top:0; width:470px; height:124px; line-height:124px; text-align:center; font-size:74px; font-weight:700; color:var(--ink); letter-spacing:-0.03em; }
+      .hnd { position:absolute; top:-12px; width:8px; height:148px; border-radius:4px; background:var(--green); }
+      #hl { left:-16px; } #hr { right:-16px; }
+
+      /* S2 */
+      #t2a { top:690px; font-size:62px; font-weight:600; color:rgba(255,255,255,.8); letter-spacing:-0.02em; }
+      #t2b { top:770px; font-size:200px; font-weight:800; letter-spacing:-0.05em; line-height:1; }
+      #t2c { top:1000px; font-size:76px; font-weight:700; letter-spacing:-0.03em; }
+      .xls { position:absolute; width:150px; height:184px; }
+      .xls .pg { position:absolute; inset:0; border-radius:24px; background:linear-gradient(160deg,#9AF27A 0%,#3DB552 55%,#1F8A3A 100%); box-shadow:inset 0 5px 0 rgba(255,255,255,.45), inset 0 -8px 0 rgba(0,0,0,.18), 0 30px 50px rgba(0,0,0,.4); }
+      .xls .fold { position:absolute; right:0; top:0; width:46px; height:46px; border-radius:0 24px 0 14px; background:linear-gradient(225deg,rgba(255,255,255,.75),rgba(255,255,255,.2)); }
+      .xls .ln { position:absolute; left:24px; height:9px; border-radius:5px; background:rgba(255,255,255,.65); }
+      .xls b { position:absolute; left:0; width:150px; bottom:20px; text-align:center; font-size:38px; font-weight:800; color:#fff; letter-spacing:.02em; text-shadow:0 2px 6px rgba(0,0,0,.25); }
+
+      /* S3 */
+      #stream { position:absolute; left:-180px; top:0; width:1500px; height:1900px; }
+      .bub { position:absolute; width:780px; height:150px; border-radius:40px; background:rgba(255,255,255,.93); box-shadow:0 24px 50px rgba(0,0,0,.3); display:flex; align-items:center; gap:24px; padding:0 34px; color:var(--ink); }
+      .bub .ic { width:78px; height:78px; border-radius:50%; flex:none; background:linear-gradient(160deg,#9AF27A,#2FA84A); box-shadow:inset 0 3px 0 rgba(255,255,255,.5); }
+      .bub b { display:block; font-size:30px; font-weight:800; }
+      .bub span { font-size:28px; color:#4E6352; font-weight:600; }
+      .bub i { position:absolute; right:34px; top:26px; font-style:normal; font-size:22px; color:#8FA392; font-weight:600; }
+      #dim3 { position:absolute; inset:0; background:rgba(4,20,9,.72); opacity:0; }
+      #t3 { top:820px; font-size:100px; font-weight:800; letter-spacing:-0.04em; line-height:1.08; padding:0 90px; }
+
+      /* painel (S4 e CTA) */
+      .dash { position:absolute; width:900px; height:620px; border-radius:30px; background:#0F1C13; border:2px solid rgba(184,242,91,.16); box-shadow:0 50px 100px rgba(0,0,0,.45); overflow:hidden; color:#E9F5E4; }
+      .dash .sb { position:absolute; left:0; top:0; bottom:0; width:150px; background:#0B150E; border-right:1px solid rgba(255,255,255,.06); }
+      .dash .lg { position:absolute; left:26px; top:28px; width:44px; height:44px; border-radius:12px; background:linear-gradient(160deg,var(--lime),var(--lime2)); }
+      .dash .mi { position:absolute; left:26px; width:98px; height:14px; border-radius:7px; background:rgba(255,255,255,.12); }
+      .dash .mi.on { background:var(--lime); }
+      .dash .hd { position:absolute; left:184px; top:30px; font-size:30px; font-weight:800; }
+      .dash .av { position:absolute; right:30px; top:26px; width:44px; height:44px; border-radius:50%; background:linear-gradient(160deg,#9AF27A,#2FA84A); }
+      .dash .kp { position:absolute; top:96px; width:210px; height:110px; border-radius:18px; background:#15261A; padding:18px 20px; }
+      .dash .kp small { display:block; font-size:17px; color:#8FA392; font-weight:600; }
+      .dash .kp .kv { display:block; margin-top:8px; font-size:34px; font-weight:800; letter-spacing:-0.02em; font-variant-numeric:tabular-nums; }
+      .dash .kp .up { color:var(--lime); } .dash .kp .dn { color:#FF8A6B; }
+      .dash .ch { position:absolute; left:184px; top:232px; width:460px; height:350px; border-radius:18px; background:#15261A; }
+      .dash .ch small { position:absolute; left:20px; top:16px; font-size:17px; color:#8FA392; font-weight:600; }
+      .dash .ch svg { position:absolute; left:10px; top:60px; width:440px; height:270px; }
+      .dash .dn2 { position:absolute; left:664px; top:232px; width:206px; height:350px; border-radius:18px; background:#15261A; }
+      .dash .dn2 svg { position:absolute; left:23px; top:40px; width:160px; height:160px; }
+      .dash .dn2 .lgd { position:absolute; left:22px; width:162px; height:22px; font-size:15px; color:#B9C9BB; font-weight:600; display:flex; align-items:center; gap:8px; }
+      .dash .dn2 .lgd em { width:12px; height:12px; border-radius:4px; display:inline-block; }
+      .done .line { stroke-dashoffset:0; } .done .area { opacity:.35; } .done .arc { stroke-dashoffset:150; }
+
+      /* S4 */
+      #dash { left:90px; top:640px; }
+      #t4 { position:absolute; left:500px; top:840px; width:520px; color:var(--ink); }
+      #t4a { font-size:66px; font-weight:800; letter-spacing:-0.035em; line-height:1.05; }
+      #t4b { margin-top:20px; font-size:38px; font-weight:600; color:#3E5C43; line-height:1.2; }
+      #spark4 { position:absolute; left:500px; top:760px; width:46px; height:46px; }
+
+      /* S5 */
+      #orbit { position:absolute; left:90px; top:510px; width:900px; height:900px; }
+      #ring { position:absolute; left:0; top:0; width:900px; height:900px; }
+      .nd { position:absolute; width:150px; height:190px; }
+      .nd .av { position:absolute; left:20px; top:0; width:110px; height:110px; border-radius:50%; background:radial-gradient(circle at 35% 30%, #E9FFB8, #9AE352 45%, #3E9F35 100%); box-shadow:0 0 40px rgba(184,242,91,.45), inset 0 -6px 0 rgba(0,0,0,.15); overflow:hidden; }
+      .nd .av svg { position:absolute; left:15px; top:18px; width:80px; height:92px; }
+      .nd .lb { position:absolute; left:0; top:124px; width:150px; text-align:center; font-size:21px; font-weight:700; color:#fff; background:rgba(16,52,26,.92); border:1px solid rgba(184,242,91,.35); border-radius:20px; padding:6px 0; }
+      .dot { position:absolute; width:26px; height:26px; border-radius:50%; background:var(--lime); box-shadow:0 0 24px rgba(184,242,91,.8); }
+      #feito { top:890px; font-size:120px; font-weight:800; letter-spacing:-0.045em; line-height:1; }
+
+      /* S6 */
+      #para { position:absolute; left:0; top:0; width:3400px; height:1920px; }
+      #field { position:absolute; left:0; top:0; width:3400px; height:1920px; }
+      .card { position:absolute; width:700px; border-radius:32px; background:#fff; box-shadow:0 40px 90px rgba(0,0,0,.4); padding:38px 40px; color:var(--ink); }
+      .card h4 { font-size:26px; color:#6B7F6E; font-weight:700; }
+      .card .big { font-size:66px; font-weight:800; letter-spacing:-0.04em; margin:6px 0 22px; }
+      .rw { display:flex; align-items:center; justify-content:space-between; height:74px; border-top:1px solid #EAF1E5; font-size:27px; font-weight:700; }
+      .rw small { display:block; font-size:19px; color:#8A9B8C; font-weight:600; }
+      .rw .pos { color:#2E9A2A; } .rw .neg { color:var(--red); }
+      .bar { height:12px; border-radius:6px; background:#E9F3E1; margin:-4px 0 10px; overflow:hidden; }
+      .bar i { display:block; height:12px; border-radius:6px; background:linear-gradient(90deg,var(--lime2),var(--lime)); }
+      .ico { width:50px; height:50px; border-radius:14px; display:inline-block; vertical-align:middle; margin-right:16px; }
+      .nf { display:flex; justify-content:space-between; align-items:flex-start; }
+      .nf b { font-size:30px; font-weight:800; letter-spacing:.06em; }
+      .st { display:inline-block; padding:8px 22px; border-radius:22px; background:#DFF7C7; color:#2E7A1F; font-size:24px; font-weight:800; }
+      .mini { position:absolute; width:250px; height:150px; border-radius:22px; background:rgba(255,255,255,.88); box-shadow:0 20px 40px rgba(0,0,0,.3); padding:20px; }
+      .mini i { display:block; height:12px; border-radius:6px; background:#DDEBD5; margin-bottom:12px; }
+      .mini i.g { background:var(--lime2); width:60%; }
+      .h6 { top:400px; font-size:96px; font-weight:800; letter-spacing:-0.045em; opacity:0; }
+
+      /* S7 */
+      #f1 { top:650px; font-size:76px; font-weight:700; color:var(--ink); letter-spacing:-0.03em; }
+      #f2 { top:760px; font-size:220px; font-weight:900; color:var(--green); letter-spacing:-0.05em; line-height:1; }
+      #f3, #f4 { top:1000px; font-size:76px; font-weight:700; color:var(--ink); letter-spacing:-0.03em; }
+      #f4 { opacity:0; }
+      .coin { position:absolute; width:120px; height:120px; border-radius:50%; background:radial-gradient(circle at 35% 30%, #F2FFC9, #A8E85A 50%, #4E9A21 100%); border:6px solid rgba(255,255,255,.6); box-shadow:0 18px 36px rgba(31,122,36,.35); display:flex; align-items:center; justify-content:center; font-size:38px; font-weight:900; color:#1F5A16; }
+      .spk { position:absolute; width:70px; height:70px; }
+
+      /* S8 */
+      #s8 { background:#fff; }
+      #brand { position:absolute; left:0; top:470px; width:1080px; display:flex; justify-content:center; align-items:center; gap:20px; }
+      #mark { width:96px; height:96px; }
+      #wm { font-size:92px; font-weight:800; color:var(--ink); letter-spacing:-0.05em; }
+      #ct { top:640px; font-size:74px; font-weight:800; color:var(--ink); letter-spacing:-0.04em; }
+      #ctaDashW { position:absolute; left:115px; top:790px; width:850px; height:585px; }
+      #ctaDashW .dash { left:0; top:0; }
+      #cbtn { position:absolute; left:320px; top:1470px; width:440px; height:124px; border-radius:62px; background:var(--deep); color:#fff; font-size:46px; font-weight:800; display:flex; align-items:center; justify-content:center; opacity:0; }
+      #curs { position:absolute; left:0; top:0; width:70px; height:70px; opacity:0; z-index:30; }
+
+      #glass { position:absolute; left:340px; top:760px; width:400px; height:400px; border-radius:64px; background:#fff; box-shadow:0 40px 90px rgba(0,0,0,.25); opacity:0; z-index:30; }
+      #flash { position:absolute; inset:0; background:#F2FFD9; opacity:0; z-index:41; }
+      #grain { position:absolute; inset:0; background:url("assets/img/grao.png"); mix-blend-mode:overlay; opacity:.07; pointer-events:none; z-index:50; }
+      #s1 { z-index:12; } #s2 { z-index:11; } #s3 { z-index:9; } #s4 { z-index:10; } #s5 { z-index:8; } #s6 { z-index:9; } #s7 { z-index:10; } #s8 { z-index:11; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="30" data-width="1080" data-height="1920">
+      <div id="bgL" class="bgl" data-layout-allow-overflow><div id="l1" class="blob"></div><div id="l2" class="blob"></div></div>
+      <div id="bgD" class="bgl" data-layout-allow-overflow><div id="d1" class="blob"></div><div id="d2" class="blob"></div><div id="d3" class="blob"></div></div>
+
+      <div id="s1" class="scene clip" data-start="0" data-duration="3.4" data-track-index="1">
+        <div id="row1">
+          <span id="voce">Você é</span>
+          <div id="chipw">
+            <div id="chip"><span class="cw" id="cw1">freelancer</span><span class="cw" id="cw2">designer</span><span class="cw" id="cw3">criador</span></div>
+            <i class="hnd" id="hl"></i><i class="hnd" id="hr"></i>
+          </div>
+        </div>
+      </div>
+
+      <div id="s2" class="scene clip" data-start="3.1" data-duration="3.9" data-track-index="2">
+        <div id="t2a" class="ctr" data-words="e ainda controla as"></div>
+        <div id="t2b" class="ctr glow">finanças</div>
+        <div id="t2c" class="ctr" data-words="na planilha?"></div>
+        <div data-layout-allow-occlusion class="xls" id="x1" style="left:150px; top:1250px"><div class="pg" data-layout-allow-occlusion></div><div class="fold"></div><i class="ln" style="top:58px;width:70px"></i><i class="ln" style="top:80px;width:96px"></i><b data-layout-allow-occlusion>XLS</b></div>
+        <div data-layout-allow-occlusion class="xls" id="x2" style="left:780px; top:1210px"><div class="pg" data-layout-allow-occlusion></div><div class="fold"></div><i class="ln" style="top:58px;width:70px"></i><i class="ln" style="top:80px;width:96px"></i><b data-layout-allow-occlusion>CSV</b></div>
+        <div data-layout-allow-occlusion class="xls" id="x3" style="left:465px; top:1380px"><div class="pg" data-layout-allow-occlusion></div><div class="fold"></div><i class="ln" style="top:58px;width:70px"></i><i class="ln" style="top:80px;width:96px"></i><b data-layout-allow-occlusion>XLS</b></div>
+      </div>
+
+      <div id="s3" class="scene clip" data-start="6.5" data-duration="4.1" data-track-index="3">
+        <div id="stream" data-layout-allow-occlusion data-layout-allow-overlap>
+          <div class="bub" style="left:160px; top:0px"><div class="ic"></div><div><b>Studio Rivera</b><span>Já mandou a nota?</span></div><i>09:12</i></div>
+          <div data-layout-allow-occlusion class="xls" style="left:1030px; top:40px"><div class="pg" data-layout-allow-occlusion></div><div class="fold"></div><i class="ln" style="top:58px;width:70px"></i><i class="ln" style="top:80px;width:96px"></i><b data-layout-allow-occlusion>XLS</b></div>
+          <div class="bub" style="left:460px; top:250px"><div class="ic"></div><div><b>Agência Norte</b><span>Quanto ficou o orçamento?</span></div><i>10:40</i></div>
+          <div data-layout-allow-occlusion class="xls" style="left:200px; top:440px"><div class="pg" data-layout-allow-occlusion></div><div class="fold"></div><i class="ln" style="top:58px;width:70px"></i><i class="ln" style="top:80px;width:96px"></i><b data-layout-allow-occlusion>CSV</b></div>
+          <div class="bub" style="left:420px; top:520px"><div class="ic"></div><div><b>Loja Bento</b><span>Pode mandar o boleto?</span></div><i>11:05</i></div>
+          <div class="bub" style="left:120px; top:780px"><div class="ic"></div><div><b>Contador</b><span>Faltam os comprovantes</span></div><i>14:22</i></div>
+          <div data-layout-allow-occlusion class="xls" style="left:1000px; top:840px"><div class="pg" data-layout-allow-occlusion></div><div class="fold"></div><i class="ln" style="top:58px;width:70px"></i><i class="ln" style="top:80px;width:96px"></i><b data-layout-allow-occlusion>XLS</b></div>
+          <div class="bub" style="left:400px; top:1060px"><div class="ic"></div><div><b>Studio Rivera</b><span>Recebeu o Pix?</span></div><i>16:48</i></div>
+          <div class="bub" style="left:150px; top:1320px"><div class="ic"></div><div><b>Agência Norte</b><span>E a fatura de março?</span></div><i>18:03</i></div>
+          <div data-layout-allow-occlusion class="xls" style="left:980px; top:1380px"><div class="pg" data-layout-allow-occlusion></div><div class="fold"></div><i class="ln" style="top:58px;width:70px"></i><i class="ln" style="top:80px;width:96px"></i><b data-layout-allow-occlusion>CSV</b></div>
+        </div>
+        <div id="dim3" data-layout-allow-occlusion></div>
+        <div id="t3" class="ctr" data-words="Onde foi parar o meu *dinheiro?*"></div>
+      </div>
+
+      <div id="s4" class="scene clip" data-start="10.2" data-duration="4.0" data-track-index="4">
+        <div class="dash" id="dash"></div>
+        <svg id="spark4" viewBox="0 0 40 40"><path d="M20 0 C22 13 27 18 40 20 C27 22 22 27 20 40 C18 27 13 22 0 20 C13 18 18 13 20 0 Z" fill="#7ED43A"/></svg>
+        <div id="t4"><div id="t4a" data-words="Finanças com IA,"></div><div id="t4b" data-words="pra autônomos."></div></div>
+      </div>
+
+      <div id="s5" class="scene clip" data-start="13.7" data-duration="3.9" data-track-index="5">
+        <div id="orbit">
+          <svg id="ring" viewBox="0 0 900 900"><circle cx="450" cy="450" r="400" fill="none" stroke="rgba(184,242,91,.35)" stroke-width="3" stroke-dasharray="10 14"/><circle cx="450" cy="450" r="250" fill="none" stroke="rgba(255,255,255,.18)" stroke-width="2"/></svg>
+        </div>
+        <div id="feito" class="ctr glow">Feito para</div>
+      </div>
+
+      <div id="s6" class="scene clip" data-start="17.1" data-duration="5.65" data-track-index="6">
+        <div id="para">
+          <div class="mini" style="left:40px; top:1440px"><i></i><i class="g"></i><i></i></div>
+          <div class="mini" style="left:820px; top:140px"><i class="g"></i><i></i><i></i></div>
+          <div class="mini" style="left:1180px; top:1500px"><i></i><i></i><i class="g"></i></div>
+          <div class="mini" style="left:1900px; top:140px"><i class="g"></i><i></i><i></i></div>
+          <div class="mini" style="left:2280px; top:1520px"><i></i><i class="g"></i><i></i></div>
+          <div class="mini" style="left:2980px; top:1330px"><i></i><i></i><i class="g"></i></div>
+        </div>
+        <div id="field">
+          <div class="card" id="cA" style="left:190px; top:640px">
+            <h4>Receitas do mês</h4>
+            <div class="big">R$ <span id="rec">0</span></div>
+            <div class="rw"><span>Studio Rivera</span><span class="pos">+ R$ 4.200</span></div><div class="bar"><i style="width:92%"></i></div>
+            <div class="rw"><span>Agência Norte</span><span class="pos">+ R$ 2.850</span></div><div class="bar"><i style="width:63%"></i></div>
+            <div class="rw"><span>Loja Bento</span><span class="pos">+ R$ 1.900</span></div><div class="bar"><i style="width:42%"></i></div>
+          </div>
+          <div class="card" id="cB" style="left:1270px; top:600px">
+            <div class="nf"><div><h4>Rivera Criativo</h4><div style="font-size:22px;color:#8A9B8C;font-weight:600;margin-top:4px">para Studio Rivera</div></div><div style="text-align:right"><b>NOTA FISCAL</b><div style="font-size:22px;color:#8A9B8C;font-weight:600;margin-top:4px">Nº 0142</div></div></div>
+            <div style="height:30px"></div>
+            <div class="rw"><span>Identidade visual</span><span>R$ 3.200</span></div>
+            <div class="rw"><span>Social media · março</span><span>R$ 1.000</span></div>
+            <div class="rw" style="font-size:34px"><span>Total</span><span>R$ 4.200</span></div>
+            <div style="margin-top:22px; display:flex; justify-content:space-between; align-items:center"><span style="font-size:22px;color:#8A9B8C;font-weight:600">vence 15/04</span><span class="st" id="stB">✓ Paga</span></div>
+          </div>
+          <div class="card" id="cC" style="left:2350px; top:620px">
+            <h4>Movimentações</h4>
+            <div style="height:16px"></div>
+            <div class="rw cr"><span><i class="ico" style="background:#DFF7C7"></i>Agência Norte<small style="display:inline;margin-left:10px">hoje</small></span><span class="pos">+ R$ 2.850</span></div>
+            <div class="rw cr"><span><i class="ico" style="background:#FFE3DC"></i>Coworking</span><span class="neg">− R$ 450</span></div>
+            <div class="rw cr"><span><i class="ico" style="background:#FFE3DC"></i>Software</span><span class="neg">− R$ 89</span></div>
+            <div class="rw cr"><span><i class="ico" style="background:#DFF7C7"></i>Loja Bento</span><span class="pos">+ R$ 1.900</span></div>
+            <div class="rw cr"><span><i class="ico" style="background:#FFE3DC"></i>Transporte</span><span class="neg">− R$ 34</span></div>
+          </div>
+        </div>
+        <div id="h6a" class="ctr h6 glow">Acompanhe receitas</div>
+        <div id="h6b" class="ctr h6 glow">Emita notas</div>
+        <div id="h6c" class="ctr h6 glow">Organize tudo</div>
+      </div>
+
+      <div id="s7" class="scene clip" data-start="22.6" data-duration="4.1" data-track-index="7">
+        <div class="coin" style="left:90px; top:330px">R$</div>
+        <div class="coin" style="left:840px; top:420px">R$</div>
+        <div class="coin" style="left:150px; top:1330px">R$</div>
+        <div class="coin" style="left:830px; top:1420px">R$</div>
+        <div class="coin" style="left:480px; top:1620px">R$</div>
+        <svg class="spk" style="left:330px; top:470px" viewBox="0 0 40 40"><path d="M20 0 C22 13 27 18 40 20 C27 22 22 27 20 40 C18 27 13 22 0 20 C13 18 18 13 20 0 Z" fill="#7ED43A"/></svg>
+        <svg class="spk" style="left:700px; top:1250px" viewBox="0 0 40 40"><path d="M20 0 C22 13 27 18 40 20 C27 22 22 27 20 40 C18 27 13 22 0 20 C13 18 18 13 20 0 Z" fill="#1F7A24"/></svg>
+        <svg class="spk" style="left:930px; top:1240px" viewBox="0 0 40 40"><path d="M20 0 C22 13 27 18 40 20 C27 22 22 27 20 40 C18 27 13 22 0 20 C13 18 18 13 20 0 Z" fill="#B8F25B"/></svg>
+        <svg class="spk" style="left:90px; top:580px" viewBox="0 0 40 40"><path d="M20 0 C22 13 27 18 40 20 C27 22 22 27 20 40 C18 27 13 22 0 20 C13 18 18 13 20 0 Z" fill="#7ED43A"/></svg>
+        <div id="f1" class="ctr">Totalmente</div>
+        <div id="f2" class="ctr">GRÁTIS!!</div>
+        <div id="f3" class="ctr">pra começar</div>
+        <div id="f4" class="ctr">sem cartão de crédito</div>
+      </div>
+
+      <div id="s8" class="scene clip" data-start="26.0" data-duration="4.0" data-track-index="8">
+        <div id="brand"><svg id="mark" viewBox="0 0 96 96"><rect x="6" y="10" width="84" height="22" rx="11" fill="#7ED43A"/><rect x="6" y="38" width="60" height="22" rx="11" fill="#B8F25B"/><rect x="6" y="66" width="34" height="22" rx="11" fill="#1F7A24"/></svg><span id="wm">fluxo</span></div>
+        <div id="ct" class="ctr" data-words="Entre na lista de espera"></div>
+        <div id="ctaDashW"><div class="dash done" id="dash2"></div></div>
+        <div id="cbtn" data-var-text="cta">Quero entrar</div>
+        <svg id="curs" viewBox="0 0 70 70"><path d="M8 4 L8 52 L21 41 L30 62 L40 58 L31 38 L48 38 Z" fill="#0E2614" stroke="#fff" stroke-width="4" stroke-linejoin="round"/></svg>
+      </div>
+
+      <div id="glass" aria-hidden="true"></div>
+      <div id="flash" aria-hidden="true"></div>
+
+      <audio id="a0" class="clip" src="assets/sfx/click-soft.mp3" data-start="0.45" data-duration="0.37" data-track-index="20" data-volume="0.45"></audio>
+      <audio id="a1" class="clip" src="assets/sfx/key-press.mp3" data-start="1.25" data-duration="0.4" data-track-index="21" data-volume="0.5"></audio>
+      <audio id="a2" class="clip" src="assets/sfx/key-press.mp3" data-start="2.0" data-duration="0.4" data-track-index="22" data-volume="0.5"></audio>
+      <audio id="a3" class="clip" src="assets/sfx/whoosh.mp3" data-start="3.05" data-duration="0.57" data-track-index="23" data-volume="0.4"></audio>
+      <audio id="a4" class="clip" src="assets/sfx/pop.mp3" data-start="4.78" data-duration="0.72" data-track-index="24" data-volume="0.35"></audio>
+      <audio id="a5" class="clip" src="assets/sfx/pop.mp3" data-start="4.93" data-duration="0.72" data-track-index="25" data-volume="0.28"></audio>
+      <audio id="a6" class="clip" src="assets/sfx/pop.mp3" data-start="5.08" data-duration="0.72" data-track-index="26" data-volume="0.35"></audio>
+      <audio id="a7" class="clip" src="assets/sfx/whoosh-cinematic.mp3" data-start="6.4" data-duration="2.0" data-track-index="27" data-volume="0.35"></audio>
+      <audio id="a8" class="clip" src="assets/sfx/ping.mp3" data-start="7.2" data-duration="1.32" data-track-index="28" data-volume="0.2"></audio>
+      <audio id="a9" class="clip" src="assets/sfx/ping.mp3" data-start="7.9" data-duration="1.32" data-track-index="29" data-volume="0.16"></audio>
+      <audio id="a10" class="clip" src="assets/sfx/whoosh-short.mp3" data-start="10.15" data-duration="0.57" data-track-index="30" data-volume="0.4"></audio>
+      <audio id="a11" class="clip" src="assets/sfx/whoosh.mp3" data-start="12.35" data-duration="0.57" data-track-index="31" data-volume="0.35"></audio>
+      <audio id="a12" class="clip" src="assets/sfx/whoosh-short.mp3" data-start="13.75" data-duration="0.57" data-track-index="32" data-volume="0.4"></audio>
+      <audio id="a13" class="clip" src="assets/sfx/sparkle.mp3" data-start="14.15" data-duration="1.8" data-track-index="33" data-volume="0.22"></audio>
+      <audio id="a14" class="clip" src="assets/sfx/whoosh-cinematic.mp3" data-start="17.1" data-duration="2.0" data-track-index="34" data-volume="0.35"></audio>
+      <audio id="a15" class="clip" src="assets/sfx/whoosh-short.mp3" data-start="18.95" data-duration="0.57" data-track-index="35" data-volume="0.4"></audio>
+      <audio id="a16" class="clip" src="assets/sfx/pop.mp3" data-start="19.62" data-duration="0.72" data-track-index="36" data-volume="0.35"></audio>
+      <audio id="a17" class="clip" src="assets/sfx/whoosh.mp3" data-start="20.65" data-duration="0.57" data-track-index="37" data-volume="0.4"></audio>
+      <audio id="a18" class="clip" src="assets/sfx/riser.mp3" data-start="21.0" data-duration="1.6" data-track-index="38" data-volume="0.3"></audio>
+      <audio id="a19" class="clip" src="assets/sfx/impact-bass-1.mp3" data-start="22.6" data-duration="2.1" data-track-index="39" data-volume="0.4"></audio>
+      <audio id="a20" class="clip" src="assets/sfx/sparkle.mp3" data-start="22.9" data-duration="1.8" data-track-index="40" data-volume="0.25"></audio>
+      <audio id="a21" class="clip" src="assets/sfx/whoosh-short.mp3" data-start="24.45" data-duration="0.57" data-track-index="41" data-volume="0.3"></audio>
+      <audio id="a22" class="clip" src="assets/sfx/whoosh.mp3" data-start="25.9" data-duration="0.57" data-track-index="42" data-volume="0.4"></audio>
+      <audio id="a23" class="clip" src="assets/sfx/pop.mp3" data-start="26.65" data-duration="0.72" data-track-index="43" data-volume="0.3"></audio>
+      <audio id="a24" class="clip" src="assets/sfx/click.mp3" data-start="28.25" data-duration="0.37" data-track-index="44" data-volume="0.55"></audio>
+      <div id="grain" aria-hidden="true"></div>
+    </div>
+    <script>
+      const $ = (id) => document.getElementById(id);
+      const A = (s) => gsap.utils.toArray(s);
+      function words(id) {
+        const el = $(id); const out = [];
+        el.dataset.words.split(" ").forEach((w, i, arr) => {
+          const hot = w.startsWith("*") || w.endsWith("*"); const s = document.createElement("span");
+          s.className = "w" + (hot ? " glow" : ""); s.textContent = w.replace(/\*/g, ""); el.appendChild(s);
+          if (i < arr.length - 1) el.appendChild(document.createTextNode(" ")); out.push(s);
+        });
+        return out;
+      }
+      // painel: mesmo HTML no S4 e no CTA (estático, determinístico)
+      const DASH = `<div class="sb"><div class="lg"></div><i class="mi on" style="top:110px"></i><i class="mi" style="top:146px"></i><i class="mi" style="top:182px"></i><i class="mi" style="top:218px"></i><i class="mi" style="top:254px"></i></div>
+        <div class="hd">Painel</div><div class="av"></div>
+        <div class="kp" style="left:184px"><small>Receitas</small><span class="kv up" data-v="12480">R$ 12.480</span></div>
+        <div class="kp" style="left:412px"><small>Despesas</small><span class="kv dn" data-v="3210">R$ 3.210</span></div>
+        <div class="kp" style="left:640px; width:230px"><small>Saldo</small><span class="kv" data-v="9270">R$ 9.270</span></div>
+        <div class="ch"><small>Receitas × despesas</small><svg viewBox="0 0 440 270">
+          <path class="area" d="M0 210 L44 190 L88 200 L132 150 L176 160 L220 110 L264 125 L308 80 L352 92 L396 45 L440 55 L440 270 L0 270 Z" fill="#B8F25B" opacity="0"/>
+          <path class="line" d="M0 210 L44 190 L88 200 L132 150 L176 160 L220 110 L264 125 L308 80 L352 92 L396 45 L440 55" fill="none" stroke="#B8F25B" stroke-width="5" stroke-linejoin="round" stroke-dasharray="700" stroke-dashoffset="700"/>
+          <path d="M0 240 L44 236 L88 238 L132 228 L176 232 L220 222 L264 226 L308 216 L352 220 L396 210 L440 214" fill="none" stroke="#FF8A6B" stroke-width="3" opacity=".7"/>
+        </svg></div>
+        <div class="dn2"><svg viewBox="0 0 160 160"><circle cx="80" cy="80" r="60" fill="none" stroke="#24392A" stroke-width="22"/><circle class="arc" cx="80" cy="80" r="60" fill="none" stroke="#B8F25B" stroke-width="22" stroke-linecap="round" stroke-dasharray="377" stroke-dashoffset="377" transform="rotate(-90 80 80)"/></svg>
+          <div class="lgd" style="top:226px"><em style="background:#B8F25B"></em>Projetos 60%</div>
+          <div class="lgd" style="top:262px"><em style="background:#7ED43A"></em>Recorrente 25%</div>
+          <div class="lgd" style="top:298px"><em style="background:#FF8A6B"></em>Outros 15%</div></div>`;
+      $("dash").innerHTML = DASH; $("dash2").innerHTML = DASH;
+      A("#dash .kv").forEach((el) => { el.textContent = "R$ 0"; });
+      // órbita: 6 perfis no raio 400 e 3 pontos no raio 250
+      const ROLES = ["Designer", "Dev", "Fotógrafa", "Editor", "Social media", "Consultor"];
+      const PERSON = '<svg viewBox="0 0 80 92"><circle cx="40" cy="26" r="20" fill="#fff" fill-opacity=".95"/><path d="M4 92 C4 64 20 52 40 52 C60 52 76 64 76 92 Z" fill="#fff" fill-opacity=".95"/></svg>';
+      ROLES.forEach((r, i) => {
+        const a = (i / 6) * Math.PI * 2 - Math.PI / 2; const n = document.createElement("div");
+        n.className = "nd"; n.id = "nd" + i;
+        n.style.left = 450 + 400 * Math.cos(a) - 75 + "px"; n.style.top = 450 + 400 * Math.sin(a) - 55 + "px";
+        n.innerHTML = '<div class="av">' + PERSON + '</div><div class="lb" data-layout-allow-occlusion>' + r + "</div>"; $("orbit").appendChild(n);
+      });
+      [0.4, 2.5, 4.6].forEach((t, i) => { const d = document.createElement("i"); d.className = "dot"; d.id = "dt" + i; d.style.left = 450 + 250 * Math.cos(t) - 13 + "px"; d.style.top = 450 + 250 * Math.sin(t) - 13 + "px"; $("orbit").appendChild(d); });
+
+      const tl = gsap.timeline({ paused: true });
+      const at = (els, times, o = {}) => els.forEach((e, k) => tl.fromTo(e, { opacity: 0, x: o.x ?? 0, y: o.y ?? 24, filter: "blur(10px)" }, { opacity: 1, x: 0, y: 0, filter: "blur(0px)", duration: o.d ?? 0.28, ease: "power3.out" }, times[k]));
+
+      // ===== FUNDO: manchas derivando o filme inteiro; claro/escuro por cena
+      tl.set("#l1", { x: -500, y: -620 }, 0); tl.set("#l2", { x: 200, y: 1100 }, 0);
+      tl.set("#d1", { x: -600, y: -500 }, 0); tl.set("#d2", { x: 300, y: 1000 }, 0); tl.set("#d3", { x: -150, y: 300 }, 0);
+      tl.to("#l1", { x: 100, y: -300, duration: 30, ease: "none" }, 0);
+      tl.to("#l2", { x: -300, y: 800, duration: 30, ease: "none" }, 0);
+      tl.to("#d1", { x: 0, y: -200, duration: 30, ease: "none" }, 0);
+      tl.to("#d2", { x: -200, y: 700, duration: 30, ease: "none" }, 0);
+      tl.to("#d3", { x: 150, y: 500, duration: 30, ease: "none" }, 0);
+      tl.to("#bgD", { opacity: 1, duration: 0.45, ease: "power2.inOut" }, 3.1);
+      tl.to("#bgD", { opacity: 0, duration: 0.5, ease: "power2.inOut" }, 12.3);
+      tl.to("#bgD", { opacity: 1, duration: 0.4, ease: "power2.inOut" }, 13.8);
+      tl.set("#bgD", { opacity: 0 }, 22.62);
+
+      // ===== S1 (0–3.4): "Você é [freelancer → designer → criador]"
+      tl.fromTo("#voce", { opacity: 0, x: -80, filter: "blur(12px)" }, { opacity: 1, x: 0, filter: "blur(0px)", duration: 0.4, ease: "power3.out" }, 0.15);
+      tl.fromTo("#chipw", { scaleX: 0, transformOrigin: "0% 50%" }, { scaleX: 1, duration: 0.35, ease: "expo.out" }, 0.45);
+      tl.set(["#cw2", "#cw3"], { y: 124 }, 0);
+      // transição 1 TROCA DE PALAVRA (1.25 e 2.0): a palavra sobe e a próxima nasce no chip
+      tl.to("#cw1", { y: -124, duration: 0.3, ease: "power3.inOut" }, 1.25);
+      tl.to("#cw2", { y: 0, duration: 0.3, ease: "power3.inOut" }, 1.25);
+      tl.to("#cw2", { y: -124, duration: 0.3, ease: "power3.inOut" }, 2.0);
+      tl.to("#cw3", { y: 0, duration: 0.3, ease: "power3.inOut" }, 2.0);
+      // transição 2 WHIP (3.05): a frase sai para a esquerda e o fundo escurece
+      tl.to("#row1", { x: -1300, scaleX: 1.3, filter: "blur(18px)", duration: 0.3, ease: "power3.in" }, 3.05);
+
+      // ===== S2 (3.1–7): "e ainda controla as FINANÇAS na planilha?" + ícones que caem
+      const w2a = words("t2a"); at(w2a, [3.35, 3.48, 3.6, 3.72], { x: 90, y: 0 });
+      tl.fromTo("#t2b", { opacity: 0, x: 500, scale: 1.15, filter: "blur(20px)" }, { opacity: 1, x: 0, scale: 1, filter: "blur(0px)", duration: 0.45, ease: "expo.out" }, 3.9);
+      const w2c = words("t2c"); at(w2c, [4.4, 4.55]);
+      // queda com quique dos ícones
+      [["#x1", 4.62, -8], ["#x2", 4.77, 10], ["#x3", 4.92, -4]].forEach(([id, t, r]) => {
+        tl.fromTo(id, { opacity: 1, y: -1400, rotation: r * 3 }, { opacity: 1, y: 0, rotation: r, duration: 0.36, ease: "power2.in", immediateRender: false }, t);
+        tl.to(id, { scaleY: 0.82, scaleX: 1.1, transformOrigin: "50% 100%", duration: 0.07 }, t + 0.36);
+        tl.to(id, { scaleY: 1, scaleX: 1, y: -30, duration: 0.14, ease: "power2.out" }, t + 0.43);
+        tl.to(id, { y: 0, duration: 0.18, ease: "bounce.out" }, t + 0.57);
+      });
+      tl.set(["#x1", "#x2", "#x3"], { y: -1400 }, 0);
+      tl.to(["#x1", "#x2", "#x3"], { y: "-=18", duration: 1.0, ease: "sine.inOut" }, 5.4);
+      // transição 3 ZOOM ATRAVÉS (6.45): "finanças" passa pela câmera
+      tl.to("#t2b", { scale: 7, opacity: 0, filter: "blur(20px)", duration: 0.5, ease: "power3.in", transformOrigin: "50% 50%" }, 6.45);
+      tl.to(["#t2a", "#t2c", "#x1", "#x2", "#x3"], { opacity: 0, scale: 1.6, filter: "blur(14px)", duration: 0.4, ease: "power3.in" }, 6.45);
+
+      // ===== S3 (6.5–10.6): conversas e planilhas em diagonal; a pergunta
+      tl.set("#stream", { rotation: -13, transformOrigin: "50% 50%" }, 0);
+      tl.fromTo("#stream", { y: 900, scale: 0.75, filter: "blur(12px)" }, { y: 380, scale: 1, filter: "blur(0px)", duration: 0.7, ease: "power3.out" }, 6.55);
+      tl.to("#stream", { y: -700, duration: 3.4, ease: "none" }, 7.25);
+      tl.to("#dim3", { opacity: 1, duration: 0.35, ease: "power2.out" }, 8.2);
+      const w3 = words("t3"); at(w3, [8.35, 8.5, 8.64, 8.76, 8.9, 9.06]);
+      tl.to("#t3", { opacity: 0, filter: "blur(14px)", y: -60, duration: 0.3, ease: "power2.in" }, 10.15);
+
+      // ===== S4 (10.2–14.2): o painel chega virando; números contam; tela clareia
+      // transição 4 VIRADA 3D (10.2): o painel sobe deitado e fica de pé
+      tl.fromTo("#dash", { opacity: 0, y: 500, rotationX: 70, transformPerspective: 1400, transformOrigin: "50% 100%" }, { opacity: 1, y: 0, rotationX: 0, duration: 0.65, ease: "power3.out", immediateRender: false }, 10.2);
+      tl.set("#dash", { opacity: 0 }, 0);
+      A("#dash .kv").forEach((el, i) => { const v = +el.dataset.v; const o = { n: 0 }; tl.to(o, { n: v, duration: 1.0, ease: "power3.out", onUpdate: () => { el.textContent = "R$ " + Math.round(o.n).toLocaleString("pt-BR"); } }, 10.75 + i * 0.12); });
+      tl.to("#dash .line", { strokeDashoffset: 0, duration: 1.1, ease: "power2.inOut" }, 10.85);
+      tl.to("#dash .area", { opacity: 0.35, duration: 0.6 }, 11.4);
+      tl.to("#dash .arc", { strokeDashoffset: 150, duration: 0.9, ease: "power3.out" }, 11.0);
+      tl.to("#dash", { scale: 1.04, duration: 1.4, ease: "none" }, 10.85);
+      // transição 5 CLAREIA E DESLIZA (12.4): o painel vai para a esquerda, o texto entra à direita
+      tl.to("#dash", { x: -470, scale: 0.86, rotationY: 14, transformPerspective: 1400, duration: 0.6, ease: "power3.inOut" }, 12.3);
+      tl.fromTo("#spark4", { opacity: 0, scale: 0, rotation: -90 }, { opacity: 1, scale: 1, rotation: 0, duration: 0.4, ease: "back.out(2)" }, 12.7);
+      const w4a = words("t4a"); at(w4a, [12.6, 12.72, 12.82], { x: 60, y: 0 });
+      const w4b = words("t4b"); at(w4b, [12.98, 13.1], { x: 40, y: 0, d: 0.22 });
+      // transição 6 EMPURRA PARA CIMA (13.75): tudo sobe com desfoque, volta o escuro
+      tl.to(["#dash", "#t4", "#spark4"], { y: -1500, filter: "blur(16px)", duration: 0.4, ease: "power3.in" }, 13.75);
+
+      // ===== S5 (13.7–17.6): "Feito para" no centro de uma órbita de perfis
+      tl.fromTo("#feito", { opacity: 0, scale: 0.6, filter: "blur(16px)" }, { opacity: 1, scale: 1, filter: "blur(0px)", duration: 0.5, ease: "expo.out" }, 14.0);
+      tl.fromTo("#ring", { opacity: 0, scale: 0.6 }, { opacity: 1, scale: 1, duration: 0.6, ease: "expo.out" }, 13.95);
+      A("#orbit .nd").forEach((n, i) => tl.fromTo(n, { opacity: 0, scale: 0 }, { opacity: 1, scale: 1, duration: 0.4, ease: "back.out(2.2)", immediateRender: false }, 14.15 + i * 0.1));
+      A("#orbit .nd").forEach((n) => tl.set(n, { opacity: 0 }, 0));
+      A("#orbit .dot").forEach((d, i) => tl.fromTo(d, { opacity: 0, scale: 0 }, { opacity: 1, scale: 1, duration: 0.3, ease: "back.out(2)" }, 14.5 + i * 0.1));
+      tl.to("#orbit", { rotation: 50, duration: 3.2, ease: "none", transformOrigin: "450px 450px" }, 13.95);
+      A("#orbit .nd").forEach((n) => tl.to(n, { rotation: -50, duration: 3.2, ease: "none", transformOrigin: "75px 55px" }, 13.95));
+      // transição 7 EXPLOSÃO DA ÓRBITA (17.1): os perfis voam para fora, os cards chegam
+      tl.to("#orbit", { scale: 2.6, opacity: 0, filter: "blur(12px)", duration: 0.45, ease: "power3.in" }, 17.1);
+      tl.to("#feito", { opacity: 0, scale: 0.5, filter: "blur(14px)", duration: 0.3, ease: "power3.in" }, 17.1);
+
+      // ===== S6 (17.1–22.75): campo de cards; a câmera passa de um para o outro
+      tl.set(["#cA", "#cB", "#cC"], { rotationY: -10, rotationX: 6, transformPerspective: 1600 }, 0);
+      tl.fromTo("#cA", { opacity: 0, y: 600, rotationX: 55 }, { opacity: 1, y: 0, rotationX: 6, duration: 0.7, ease: "power3.out", immediateRender: false }, 17.25);
+      tl.set("#cA", { opacity: 0 }, 0);
+      tl.fromTo("#para", { opacity: 0 }, { opacity: 1, duration: 0.5 }, 17.3);
+      const rec = { v: 0 }; tl.to(rec, { v: 8950, duration: 1.0, ease: "power3.out", onUpdate: () => { $("rec").textContent = Math.round(rec.v).toLocaleString("pt-BR"); } }, 17.7);
+      tl.fromTo("#cA .bar i", { scaleX: 0, transformOrigin: "0% 50%" }, { scaleX: 1, duration: 0.6, stagger: 0.12, ease: "expo.out" }, 17.8);
+      tl.fromTo("#h6a", { opacity: 0, y: 40, filter: "blur(12px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.4, ease: "power3.out", immediateRender: false }, 17.45);
+      // transição 8 PANORÂMICA (18.95): a câmera corre para o card da nota
+      tl.to("#h6a", { opacity: 0, x: -300, filter: "blur(12px)", duration: 0.3, ease: "power3.in" }, 18.95);
+      tl.to("#field", { x: -1080, duration: 0.55, ease: "power3.inOut" }, 18.95);
+      tl.to("#para", { x: -650, duration: 0.55, ease: "power3.inOut" }, 18.95);
+      tl.fromTo("#field", { filter: "blur(0px)" }, { filter: "blur(10px)", duration: 0.27, yoyo: true, repeat: 1, ease: "power2.in", immediateRender: false }, 18.95);
+      tl.fromTo("#h6b", { opacity: 0, x: 300, filter: "blur(12px)" }, { opacity: 1, x: 0, filter: "blur(0px)", duration: 0.4, ease: "power3.out", immediateRender: false }, 19.3);
+      tl.fromTo("#stB", { scale: 0, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.4, ease: "back.out(2.6)", immediateRender: false }, 19.65);
+      tl.set("#stB", { opacity: 0 }, 0);
+      // transição 9 PANORÂMICA (20.65): para o card de movimentações
+      tl.to("#h6b", { opacity: 0, x: -300, filter: "blur(12px)", duration: 0.3, ease: "power3.in" }, 20.65);
+      tl.to("#field", { x: -2160, duration: 0.55, ease: "power3.inOut" }, 20.65);
+      tl.to("#para", { x: -1300, duration: 0.55, ease: "power3.inOut" }, 20.65);
+      tl.fromTo("#field", { filter: "blur(0px)" }, { filter: "blur(10px)", duration: 0.27, yoyo: true, repeat: 1, ease: "power2.in", immediateRender: false }, 20.65);
+      tl.fromTo("#h6c", { opacity: 0, x: 300, filter: "blur(12px)" }, { opacity: 1, x: 0, filter: "blur(0px)", duration: 0.4, ease: "power3.out", immediateRender: false }, 21.0);
+      tl.fromTo("#cC .cr", { opacity: 0, x: 80 }, { opacity: 1, x: 0, duration: 0.35, stagger: 0.09, ease: "power3.out", immediateRender: false }, 21.0);
+      tl.set("#cC .cr", { opacity: 0 }, 0);
+      tl.to(["#field", "#h6c"], { scale: 1.06, duration: 1.0, ease: "none" }, 21.5);
+
+      // ===== S7 (22.6–26.7): GRÁTIS
+      // transição 10 CORTE + PUNCH (22.6): flash e o texto bate de perto
+      tl.set("#flash", { opacity: 0.9 }, 22.6);
+      tl.to("#flash", { opacity: 0, duration: 0.18 }, 22.64);
+      tl.fromTo("#f1", { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.3, ease: "power3.out" }, 22.62);
+      tl.fromTo("#f2", { opacity: 0, scale: 1.6, filter: "blur(16px)" }, { opacity: 1, scale: 1, filter: "blur(0px)", duration: 0.4, ease: "back.out(1.8)" }, 22.72);
+      tl.fromTo("#f3", { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.3, ease: "power3.out" }, 23.05);
+      A("#s7 .coin, #s7 .spk").forEach((c, i) => {
+        tl.fromTo(c, { opacity: 0, scale: 0, rotation: -40 }, { opacity: 1, scale: 1, rotation: 0, duration: 0.4, ease: "back.out(2.4)" }, 22.8 + i * 0.07);
+        tl.to(c, { y: i % 2 ? -60 : -110, rotation: i % 2 ? 14 : -12, duration: 3.2, ease: "sine.inOut" }, 23.3);
+      });
+      tl.to("#f2", { scale: 1.05, duration: 0.18, yoyo: true, repeat: 1, ease: "power2.out" }, 23.6);
+      // troca de frase (24.45)
+      tl.to("#f3", { opacity: 0, y: -30, filter: "blur(10px)", duration: 0.25, ease: "power2.in" }, 24.45);
+      tl.fromTo("#f4", { opacity: 0, y: 30, filter: "blur(10px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.3, ease: "power3.out", immediateRender: false }, 24.62);
+      // transição 11 PAINEL DE VIDRO (25.9): um quadrado branco nasce no centro e toma a tela
+      tl.fromTo("#glass", { opacity: 1, scale: 0 }, { opacity: 1, scale: 1, duration: 0.28, ease: "back.out(1.7)", immediateRender: false }, 25.9);
+      tl.to("#glass", { scale: 6.2, borderRadius: 0, duration: 0.38, ease: "power3.in" }, 26.2);
+      tl.set("#glass", { opacity: 0 }, 26.62);
+
+      // ===== S8 (26–30): marca, lista de espera e clique
+      tl.fromTo("#brand", { opacity: 0, y: 40, scale: 0.8 }, { opacity: 1, y: 0, scale: 1, duration: 0.45, ease: "back.out(1.8)", immediateRender: false }, 26.65);
+      tl.set("#brand", { opacity: 0 }, 0);
+      const w8 = words("ct"); at(w8, [26.9, 27.0, 27.1, 27.2, 27.3]);
+      tl.fromTo("#ctaDashW", { opacity: 0, y: 260, scale: 0.85 }, { opacity: 1, y: 0, scale: 0.94, duration: 0.6, ease: "expo.out", immediateRender: false }, 27.05);
+      tl.set("#ctaDashW", { opacity: 0 }, 0);
+      tl.fromTo("#cbtn", { opacity: 0, scaleX: 0.2 }, { opacity: 1, scaleX: 1, duration: 0.5, ease: "expo.out", immediateRender: false }, 27.45);
+      tl.fromTo("#curs", { opacity: 0, x: 900, y: 1820 }, { opacity: 1, x: 560, y: 1520, duration: 0.6, ease: "power3.out", immediateRender: false }, 27.6);
+      tl.to("#curs", { scale: 0.85, duration: 0.07, transformOrigin: "10% 5%" }, 28.25);
+      tl.to("#curs", { scale: 1, duration: 0.12 }, 28.32);
+      tl.to("#cbtn", { scale: 0.94, duration: 0.07 }, 28.25);
+      tl.to("#cbtn", { scale: 1, backgroundColor: "#B8F25B", color: "#0E2614", duration: 0.3, ease: "back.out(2.4)" }, 28.32);
+      tl.to("#curs", { opacity: 0, y: 1700, duration: 0.5, ease: "power2.in" }, 29.1);
+
+      window.__timelines = window.__timelines || {};
+      window.__timelines["main"] = tl;
+      tl.seek(0);
+    </script>
+  </body>
+</html>
