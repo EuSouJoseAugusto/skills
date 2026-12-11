@@ -17,6 +17,7 @@ O estilo vem do estudo de um anúncio de app fintech: reproduza a **técnica e a
 | Ícones | Feitos em CSS/SVG com brilho, sombra e quique (ex.: ícone de planilha 3D); nunca emoji do sistema |
 | Som | SFX em toda transição e em cada pop/clique, volumes 20–55%, takes alternados; sem narração e sem música quando não pedidas (avise e ofereça a trilha) |
 | Texto | Fica na tela ≥ 0,5 s + 0,3 s por palavra (aviso `line_unread` do `check`) |
+| Referência | Se imita um vídeo, `measure` dos dois (`medir-referencia.md`): pausas, cortes, contraste |
 | Verificação | `check` com 0 erros, `snapshot` de ≥ 12 quadros (um por transição), render, `loudnorm` −14 LUFS |
 
 ## Peças prontas (tempos e eases do exemplo)

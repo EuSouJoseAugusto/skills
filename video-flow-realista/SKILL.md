@@ -14,7 +14,7 @@ Pilha:
 
 ## Nível-alvo: padrão fluxo
 
-O acabamento de `assets/exemplos/fluxo` é o nível que o dono da skill considera perfeito, e **todo vídeo feito com ela deve chegar a esse nível**: ritmo de uma transição a cada ~3 s com ≥ 7 famílias e SFX em cada, fundo vivo (nunca chapado), títulos com brilho, UI com cara de produto (números que contam, gráficos que se desenham), cards 3D com panorâmica. Leia `references/padrao-fluxo.md` (checklist, peças com tempos e eases, prompt e armadilhas) antes do briefing. Com mundo físico, some o ultrarrealismo do `gota-v2`.
+O acabamento de `assets/exemplos/fluxo` é o nível que o dono da skill considera perfeito, e **todo vídeo feito com ela deve chegar a esse nível**: ritmo de uma transição a cada ~3 s com ≥ 7 famílias e SFX em cada, fundo vivo (nunca chapado), títulos com brilho, UI com cara de produto (números que contam, gráficos que se desenham), cards 3D com panorâmica. Leia `references/padrao-fluxo.md` (checklist, peças com tempos e eases, prompt e armadilhas) antes do briefing. Com mundo físico, some o ultrarrealismo do `gota-v2`. Se o vídeo imita uma referência, **meça os dois com `hyperframes measure`** (`references/medir-referencia.md`) antes de entregar.
 
 ## Nível mínimo (piso, não teto)
 
@@ -230,6 +230,7 @@ Teste rápido: **"isso existe no mundo físico e a câmera filmaria?"** Se sim, 
 ## Arquivos
 
 - `references/padrao-fluxo.md`: **o nível-alvo de acabamento** (exemplo `assets/exemplos/fluxo`).
+- `references/medir-referencia.md`: comparar seu vídeo com a referência por medição (cortes, pausas, contraste), lições e render em notebook fraco.
 - `references/nivel-minimo.md`: **o piso de qualidade**, prompt detalhado modelo para o usuário e fluxo da narração sincronizada. `assets/exemplos/`: os vídeos de referência (`gota-v2` é o modelo de ultrarrealismo) (vídeo 540×960, timeline `index.html`, narração em frases).
 - `references/paletas.md`: **a etapa principal.** Leis medidas de paletas que "encaixam", papéis de cada cor, modos, como fazer o Flow obedecer, CSS e erros.
 - `references/estilos.md`: 10 estilos visuais (nicho → estilo → paleta, tipografia, câmera, ritmo) e prompt modelo.
